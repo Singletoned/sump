@@ -27,11 +27,13 @@ socket.create_connection = reject_connection
 socket.socket.connect = reject_connection
 socket.socket.connect_ex = reject_connection
 
-with sump.init("wheel-smoke", default_integrations=False):
-    try:
-        raise RuntimeError("installed wheel smoke exception")
-    except RuntimeError:
-        event_id = sentry_sdk.capture_exception()
+sump.init("wheel-smoke", default_integrations=False)
+try:
+    raise RuntimeError("installed wheel smoke exception")
+except RuntimeError:
+    event_id = sentry_sdk.capture_exception()
+finally:
+    sentry_sdk.get_client().close()
 
 if network_attempts:
     raise AssertionError(f"event delivery attempted network access: {network_attempts}")

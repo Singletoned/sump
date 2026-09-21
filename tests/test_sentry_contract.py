@@ -31,17 +31,19 @@ class FailingTransport(Transport):
 
 
 class SentryTransportContractTests(unittest.TestCase):
+    def _initialize_sentry(self, transport: Transport) -> None:
+        sentry_sdk.init(transport=transport, default_integrations=False)
+        self.addCleanup(sentry_sdk.get_client().close)
+
     def test_custom_transport_receives_event_without_dsn_or_network(self) -> None:
         transport = RecordingTransport()
 
-        with (
-            patch.object(
-                socket,
-                "create_connection",
-                side_effect=AssertionError("network access attempted"),
-            ),
-            sentry_sdk.init(transport=transport, default_integrations=False),
+        with patch.object(
+            socket,
+            "create_connection",
+            side_effect=AssertionError("network access attempted"),
         ):
+            self._initialize_sentry(transport)
             sentry_sdk.capture_message("contract event")
 
         self.assertIsNone(transport.parsed_dsn)
@@ -51,10 +53,8 @@ class SentryTransportContractTests(unittest.TestCase):
     def test_event_and_attachment_survive_envelope_serialization(self) -> None:
         transport = RecordingTransport()
 
-        with (
-            sentry_sdk.init(transport=transport, default_integrations=False),
-            sentry_sdk.isolation_scope() as scope,
-        ):
+        self._initialize_sentry(transport)
+        with sentry_sdk.isolation_scope() as scope:
             scope.add_attachment(
                 bytes=b"attachment contents",
                 filename="diagnostic.txt",
@@ -74,10 +74,8 @@ class SentryTransportContractTests(unittest.TestCase):
         self.assertEqual(attachments[0].get_bytes(), b"attachment contents")
 
     def test_transport_write_error_propagates_to_capture_caller(self) -> None:
-        with (
-            sentry_sdk.init(transport=FailingTransport(), default_integrations=False),
-            self.assertRaisesRegex(OSError, "local registry write failed"),
-        ):
+        self._initialize_sentry(FailingTransport())
+        with self.assertRaisesRegex(OSError, "local registry write failed"):
             sentry_sdk.capture_message("event that cannot be stored")
 
 

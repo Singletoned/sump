@@ -14,15 +14,15 @@ from sump._transport import LocalTransport
 
 class InitializationTests(unittest.TestCase):
     def test_initializes_real_sdk_with_project_transport_without_network(self) -> None:
-        with (
-            patch.object(
-                socket,
-                "create_connection",
-                side_effect=AssertionError("network access attempted"),
-            ),
-            sump.init("example-app", default_integrations=False),
+        with patch.object(
+            socket,
+            "create_connection",
+            side_effect=AssertionError("network access attempted"),
         ):
-            transport = sentry_sdk.get_client().transport
+            sump.init("example-app", default_integrations=False)
+            client = sentry_sdk.get_client()
+            self.addCleanup(client.close)
+            transport = client.transport
 
         self.assertIsInstance(transport, LocalTransport)
         self.assertEqual(transport.project, "example-app")

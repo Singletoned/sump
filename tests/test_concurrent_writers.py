@@ -22,9 +22,10 @@ import sump
 
 worker = os.environ["SUMP_TEST_WORKER"]
 count = int(os.environ["SUMP_TEST_EVENT_COUNT"])
-with sump.init("concurrent-app", default_integrations=False):
-    for sequence in range(count):
-        sentry_sdk.capture_message(f"{worker}:{sequence}")
+sump.init("concurrent-app", default_integrations=False)
+for sequence in range(count):
+    sentry_sdk.capture_message(f"{worker}:{sequence}")
+sentry_sdk.get_client().close()
 print(count)
 """
 

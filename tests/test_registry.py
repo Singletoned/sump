@@ -40,13 +40,17 @@ class ProjectRegistryTests(unittest.TestCase):
             return []
         return sorted(pending.iterdir())
 
+    def _initialize_sentry(self) -> None:
+        sump.init("example-app", default_integrations=False)
+        self.addCleanup(sentry_sdk.get_client().close)
+
     def test_captured_exception_and_message_create_separate_occurrences(self) -> None:
-        with sump.init("example-app", default_integrations=False):
-            try:
-                raise RuntimeError("example exception")
-            except RuntimeError:
-                sentry_sdk.capture_exception()
-            sentry_sdk.capture_message("example message")
+        self._initialize_sentry()
+        try:
+            raise RuntimeError("example exception")
+        except RuntimeError:
+            sentry_sdk.capture_exception()
+        sentry_sdk.capture_message("example message")
 
         pending_files = self.pending_files()
         self.assertEqual(len(pending_files), 2)
@@ -63,10 +67,8 @@ class ProjectRegistryTests(unittest.TestCase):
         self.assertFalse(self.state_root.exists())
 
     def test_stored_envelope_preserves_event_and_attachment(self) -> None:
-        with (
-            sump.init("example-app", default_integrations=False),
-            sentry_sdk.isolation_scope() as scope,
-        ):
+        self._initialize_sentry()
+        with sentry_sdk.isolation_scope() as scope:
             scope.add_attachment(
                 bytes=b"diagnostic contents",
                 filename="diagnostic.txt",
