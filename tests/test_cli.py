@@ -38,6 +38,7 @@ class CommandLineTests(unittest.TestCase):
         self.assertLessEqual(len(instructions.splitlines()), 65)
         self.assertNotIn("derive one stable project slug", instructions.lower())
         self.assertIn('project="PROJECT_SLUG"', instructions)
+        self.assertIn("defaults event environment metadata to development", instructions)
         self.assertIn("sump claim PROJECT_SLUG", instructions)
         self.assertIn("sump acknowledge PROJECT_SLUG CLAIM_ID", instructions)
         self.assertIn("metadata", instructions.lower())

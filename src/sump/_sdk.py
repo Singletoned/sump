@@ -10,6 +10,7 @@ import sentry_sdk
 from sump._transport import LocalTransport
 
 PROJECT_PATTERN = re.compile(r"^[a-z0-9](?:[a-z0-9._-]{0,61}[a-z0-9])?$")
+DEFAULT_ENVIRONMENT = "development"
 MANAGED_SENTRY_OPTIONS = frozenset({"dsn", "transport"})
 
 
@@ -33,6 +34,7 @@ def init(project: str, **sentry_options: Any) -> AbstractContextManager[Any]:
         names = ", ".join(sorted(conflicting_options))
         raise TypeError(f"sump.init manages these Sentry options: {names}")
 
+    sentry_options.setdefault("environment", DEFAULT_ENVIRONMENT)
     return sentry_sdk.init(
         transport=LocalTransport(project),
         **sentry_options,

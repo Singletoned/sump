@@ -49,7 +49,7 @@ except RuntimeError:
     sentry_sdk.capture_exception()
 ```
 
-Project slugs contain 1–63 lowercase ASCII letters, numbers, dots, underscores, or hyphens and must begin and end with a letter or number. Sump rejects invalid slugs and caller-supplied `dsn` or `transport` options. Storage failures propagate from synchronous capture calls rather than pretending an event was recorded.
+Project slugs contain 1–63 lowercase ASCII letters, numbers, dots, underscores, or hyphens and must begin and end with a letter or number. Sump rejects invalid slugs and caller-supplied `dsn` or `transport` options. When omitted, the Sentry `environment` defaults to `development`; pass an explicit value when another local environment label is useful. Storage failures propagate from synchronous capture calls rather than pretending an event was recorded.
 
 Sump stores message and error event envelopes, including attachments. Transactions, sessions, metrics, profiles, and check-ins are not collected.
 

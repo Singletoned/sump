@@ -28,6 +28,12 @@ class InitializationTests(unittest.TestCase):
         self.assertEqual(transport.project, "example-app")
         self.assertIsNone(transport.parsed_dsn)
 
+    def test_defaults_sentry_environment_to_development(self) -> None:
+        with patch("sump._sdk.sentry_sdk.init") as sdk_init:
+            sump.init("example-app", default_integrations=False)
+
+        self.assertEqual(sdk_init.call_args.kwargs["environment"], "development")
+
     def test_forwards_unmanaged_sentry_options(self) -> None:
         sentinel = object()
 
@@ -35,13 +41,13 @@ class InitializationTests(unittest.TestCase):
             result = sump.init(
                 "example-app",
                 default_integrations=False,
-                environment="development",
+                environment="staging",
             )
 
         self.assertIs(result, sentinel)
         options = sdk_init.call_args.kwargs
         self.assertEqual(options["default_integrations"], False)
-        self.assertEqual(options["environment"], "development")
+        self.assertEqual(options["environment"], "staging")
         self.assertIsInstance(options["transport"], LocalTransport)
         self.assertNotIn("dsn", options)
 

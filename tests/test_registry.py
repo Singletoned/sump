@@ -57,6 +57,7 @@ class ProjectRegistryTests(unittest.TestCase):
         messages = [Envelope.deserialize(path.read_bytes()).get_event() for path in pending_files]
         self.assertTrue(any(event.get("message") == "example message" for event in messages))
         self.assertTrue(any("exception" in event for event in messages))
+        self.assertTrue(all(event.get("environment") == "development" for event in messages))
 
     def test_non_event_envelope_is_ignored(self) -> None:
         transport = LocalTransport("example-app")
