@@ -23,6 +23,8 @@ make build
 make smoke
 ```
 
+The [`Makefile`](Makefile) is intended to remain compatible with [mate](https://github.com/Singletoned/make-mate) while continuing to work with plain `make`.
+
 `make smoke` first runs the checks and build, then installs the wheel into a clean temporary Python 3.10 environment. It captures a real exception with socket connections prohibited and verifies claim, identical redelivery, acknowledgement, retained records, and the final empty result through the installed command.
 
 ## Application setup
