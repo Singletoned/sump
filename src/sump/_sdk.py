@@ -11,6 +11,7 @@ from sump._transport import LocalTransport
 
 PROJECT_PATTERN = re.compile(r"^[a-z0-9](?:[a-z0-9._-]{0,61}[a-z0-9])?$")
 DEFAULT_ENVIRONMENT = "development"
+DEFAULT_INCLUDE_LOCAL_VARIABLES = False
 MANAGED_SENTRY_OPTIONS = frozenset({"dsn", "transport"})
 
 
@@ -35,6 +36,7 @@ def init(project: str, **sentry_options: Any) -> AbstractContextManager[Any]:
         raise TypeError(f"sump.init manages these Sentry options: {names}")
 
     sentry_options.setdefault("environment", DEFAULT_ENVIRONMENT)
+    sentry_options.setdefault("include_local_variables", DEFAULT_INCLUDE_LOCAL_VARIABLES)
     return sentry_sdk.init(
         transport=LocalTransport(project),
         **sentry_options,

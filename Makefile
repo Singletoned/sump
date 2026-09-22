@@ -13,7 +13,7 @@ test: ## Run the unittest suite
 	uv run python $(PYTHON_WARNINGS) -m unittest discover -s tests
 
 compatibility: ## Test the minimum and current Sentry SDK contracts
-	uv run --isolated --no-project --with . --with "sentry-sdk==2.0.0" python $(PYTHON_WARNINGS) -m unittest tests.test_sdk tests.test_sentry_contract
+	PYTHONPATH=src uv run --isolated --no-project --with . --with "sentry-sdk==2.0.0" python $(PYTHON_WARNINGS) -m unittest tests.test_sdk tests.test_sentry_contract
 	uv run python $(PYTHON_WARNINGS) -m unittest tests.test_sdk tests.test_sentry_contract
 
 check: ## Check formatting, lint, and tests

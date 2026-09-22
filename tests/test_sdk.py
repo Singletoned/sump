@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import sentry_sdk
+from sentry_sdk.envelope import Envelope
 
 import sump
 from sump._transport import LocalTransport
@@ -32,7 +33,27 @@ class InitializationTests(unittest.TestCase):
         with patch("sump._sdk.sentry_sdk.init") as sdk_init:
             sump.init("example-app", default_integrations=False)
 
-        self.assertEqual(sdk_init.call_args.kwargs["environment"], "development")
+        options = sdk_init.call_args.kwargs
+        self.assertEqual(options["environment"], "development")
+        self.assertIs(options["include_local_variables"], False)
+
+    def test_excludes_local_variables_from_captured_exceptions_by_default(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            registry = Path(temporary_directory) / "registry"
+            with patch.dict("os.environ", {"SUMP_STATE_DIR": str(registry)}):
+                sump.init("example-app", default_integrations=False)
+                self.addCleanup(sentry_sdk.get_client().close)
+                oversized_local = {"venues": list(range(1_000))}
+                try:
+                    raise RuntimeError(f"failed with {len(oversized_local)} registry")
+                except RuntimeError:
+                    sentry_sdk.capture_exception()
+
+            envelope_path = next((registry / "projects" / "example-app" / "pending").iterdir())
+            event = Envelope.deserialize(envelope_path.read_bytes()).get_event()
+
+        frames = event["exception"]["values"][0]["stacktrace"]["frames"]
+        self.assertNotIn("vars", frames[-1])
 
     def test_forwards_unmanaged_sentry_options(self) -> None:
         sentinel = object()
@@ -42,12 +63,14 @@ class InitializationTests(unittest.TestCase):
                 "example-app",
                 default_integrations=False,
                 environment="staging",
+                include_local_variables=True,
             )
 
         self.assertIs(result, sentinel)
         options = sdk_init.call_args.kwargs
         self.assertEqual(options["default_integrations"], False)
         self.assertEqual(options["environment"], "staging")
+        self.assertIs(options["include_local_variables"], True)
         self.assertIsInstance(options["transport"], LocalTransport)
         self.assertNotIn("dsn", options)
 

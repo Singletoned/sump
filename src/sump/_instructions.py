@@ -33,8 +33,9 @@ def integration_instructions() -> str:
            ```
 
            Keep existing options and integrations except `dsn` and `transport`, which Sump owns.
-           Sump defaults event environment metadata to development; pass `environment=` only when
-           another local label is useful. Keep using normal capture calls and integrations.
+           Sump defaults event environment metadata to development and excludes stack-frame local
+           variables to keep claims compact. Pass `include_local_variables=True` only when full
+           locals are worth the larger output. Keep using normal capture calls and integrations.
         4. Initialize Sump once, early in startup. For a non-Python process that cannot use the
            SDK, invoke `sump capture PROJECT_SLUG --message "..."` with `--context-json` set to a
            JSON object. Treat a non-zero exit as a capture failure.
