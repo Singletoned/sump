@@ -18,7 +18,7 @@ Captured errors are invisible until someone runs `sump claim`. Circuitry now rec
 When `SUMP_NOTIFY_COMMAND` is set (an empty value is rejected where it is read), `ProjectRegistry.store` (`src/sump/_registry.py`) does the following after an occurrence is durably pending:
 1. It computes `group_key(event)` (TASK-34).
 2. It creates `projects/<slug>/notified/<group_key>` with `O_CREAT | O_EXCL` and `FILE_MODE`. The `notified/` directory is created like the other private directories. Only the writer that creates the marker notifies, so concurrent writers notify once.
-3. It runs the command, split with `shlex.split` and no shell, with JSON on stdin: `{schema_version: 1, project, group_key, occurrence_id, captured_at, summary}`. `summary` comes from `summarize_event` (TASK-31). The run waits for at most a module constant `NOTIFY_TIMEOUT_SECONDS = 10`.
+3. It runs the command, split with `shlex.split` and no shell, with JSON on stdin: `{schema_version: 1, project, group_key, occurrence_id, captured_at, summary}`. `summary` comes from `summarize_event` in `src/sump/_events.py` (TASK-31). An event that `group_key` or `summarize_event` rejects makes `store` raise after the occurrence is stored, which is intentionally loud. The run waits for at most a module constant `NOTIFY_TIMEOUT_SECONDS = 10`.
 4. If the command exits non-zero or times out, store removes the marker (`missing_ok=True`) and raises. The occurrence stays stored.
 
 When a claim is acknowledged (`_acknowledge_claim_locked` in `src/sump/_claims.py`), remove the markers of all the claim's groups, computing keys from its envelopes. Occurrences of those groups captured while the claim was open do not notify. The next claim delivers them, and the group notifies again on its next occurrence. The store path takes no lock, so a race with acknowledgement costs at most one extra notification, never a lost occurrence.
@@ -44,3 +44,4 @@ No property test: the behaviour is process and filesystem state across a small f
 - 2026-11-27T11:03:17Z golden-khaki-heron: changed description
 - 2026-11-27T11:05:41Z golden-khaki-heron: changed dependencies, description, acceptance criteria
 - 2026-11-27T11:05:41Z golden-khaki-heron cold-read → todo
+- 2026-11-27T11:07:01Z golden-khaki-heron: changed description
