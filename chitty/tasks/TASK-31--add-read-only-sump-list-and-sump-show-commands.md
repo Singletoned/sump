@@ -1,6 +1,6 @@
 ---
 title: Add read-only `sump list` and `sump show` commands
-status: review
+status: done
 labels:
   - cli
 priority: medium
@@ -45,6 +45,13 @@ Decided: show output record placement -> top-level fields alongside state, becau
 
 Baseline verification: new inspection tests fail on the original checkout because the event and inspection modules are absent; the instructions assertion also fails. The full suite passes with the implementation.
 
+Reviewed: `make check` passes (65 tests); the complete diff and README were inspected.
+1: pass - `test_inspect.py` checks mixed states, ordering, summaries and the 20-read limit; on the merge base its test import fails with `ModuleNotFoundError: No module named 'sump._events'`.
+2: pass - `test_inspect.py` checks show records, missing IDs and duplicate IDs; the same merge-base test import fails without the new modules.
+3: pass - `test_inspect.py` snapshots the state tree around both commands with expired claimed, acknowledged, pending and staging data; the same merge-base test import fails without the new modules.
+4: pass - `EventSummaryTests.test_event_shapes` covers exception, logentry, message and missing cases; its merge-base import fails without `sump._events`.
+5: pass - `test_cli.py` checks both instruction strings; on the merge base `python -m unittest discover -s tests -p 'test_cli.py'` fails on the missing list instruction.
+
 ## Summary
 
 Added locked, read-only list and show commands, event summaries, documentation and tests covering ordering, limits, states, duplicate IDs and unchanged state. make check passes.
@@ -65,3 +72,5 @@ Added locked, read-only list and show commands, event summaries, documentation a
 - 2026-11-27T12:12:44Z kind-pearl-falcon: changed notes
 - 2026-11-27T12:12:45Z kind-pearl-falcon: changed summary
 - 2026-11-27T12:12:58Z kind-pearl-falcon doing → review
+- 2026-11-27T12:14:50Z zesty-yellow-stoat: changed notes
+- 2026-11-27T12:14:50Z zesty-yellow-stoat review → done
