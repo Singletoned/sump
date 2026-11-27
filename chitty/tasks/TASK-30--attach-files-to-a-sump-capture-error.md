@@ -1,6 +1,6 @@
 ---
 title: Attach files to a `sump capture` error
-status: todo
+status: doing
 labels:
   - cli
 priority: medium
@@ -33,3 +33,4 @@ No property test: this passes files through to existing storage with no logic of
 - 2026-11-27T11:01:56Z golden-khaki-heron planning → cold-read
 - 2026-11-27T11:04:26Z golden-khaki-heron: changed description, acceptance criteria
 - 2026-11-27T11:04:26Z golden-khaki-heron cold-read → todo
+- 2026-11-27T11:59:15Z jolly-navy-crane todo → doing
