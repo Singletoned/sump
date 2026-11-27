@@ -1,6 +1,6 @@
 ---
 title: Compute a stable group key for captured events
-status: todo
+status: doing
 labels:
   - claims
 priority: medium
@@ -34,3 +34,4 @@ Out of scope: using the key, which TASK-26 and TASK-29 do.
 
 - 2026-11-27T11:05:14Z golden-khaki-heron → todo
 - 2026-11-27T11:05:16Z golden-khaki-heron: renumbered from TASK-NVH3DX
+- 2026-11-27T12:26:18Z golden-teal-puffin todo → doing
