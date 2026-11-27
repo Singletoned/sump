@@ -39,6 +39,10 @@ No property test: `summarize_event` handles a small fixed set of event shapes, e
 
 Add isolated event summarization and locked read-only occurrence inspection, wire JSON CLI commands, and cover ordering, state, immutability, errors and instructions with tests; update README and run project checks.
 
+## Notes
+
+Decided: show output record placement -> top-level fields alongside state, because this matches the claim occurrence record plus the requested schema and project fields.
+
 ## History
 
 - 2026-11-27T10:59:26Z golden-khaki-heron → backlog
@@ -51,3 +55,4 @@ Add isolated event summarization and locked read-only occurrence inspection, wir
 - 2026-11-27T11:07:00Z golden-khaki-heron: changed description
 - 2026-11-27T12:09:51Z kind-pearl-falcon todo → doing
 - 2026-11-27T12:10:31Z kind-pearl-falcon: wrote the plan
+- 2026-11-27T12:11:15Z kind-pearl-falcon: changed notes
