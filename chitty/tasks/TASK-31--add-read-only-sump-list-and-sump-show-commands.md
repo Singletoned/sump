@@ -19,7 +19,7 @@ An agent that only needs to see what went wrong has to run `sump claim`, which t
 - `sump show PROJECT OCCURRENCE_ID` prints `schema_version`, `project`, `state` and the record `_read_occurrence` returns.
   - It searches those same directories for the parsed 32-character ID.
   - An unknown ID raises `FileNotFoundError`, as `sump acknowledge` does for an unknown claim. An ID found twice raises `RegistryCorruptionError`.
-- `summarize_event(event) -> str` is a pure function. For an exception, it returns `Type: value` from the last entry in `event["exception"]["values"]`, or just `Type` when the value is empty. Otherwise it returns `event["logentry"]["formatted"]`, falling back to `event["logentry"]["message"]`, and then `event["message"]`. It raises `ValueError` when none of these is present.
+- `summarize_event(event) -> str` is a pure function in a new `src/sump/_events.py` that imports nothing from the rest of Sump, so `_registry.py` can use it (TASK-29) without an import cycle. For an exception, it returns `Type: value` from the last entry in `event["exception"]["values"]`, or just `Type` when the value is empty. Otherwise it returns `event["logentry"]["formatted"]`, falling back to `event["logentry"]["message"]`, and then `event["message"]`. It raises `ValueError` when none of these is present.
 
 Read under `ProjectRegistry.claim_lock()` so a concurrent claim cannot move files mid-read. Never call the recovery or expiry helpers, because they move files. Skip `staging/` and `expired/`.
 
@@ -44,3 +44,4 @@ No property test: `summarize_event` handles a small fixed set of event shapes, e
 - 2026-11-27T11:01:47Z golden-khaki-heron planning → cold-read
 - 2026-11-27T11:04:58Z golden-khaki-heron: changed description, acceptance criteria
 - 2026-11-27T11:04:58Z golden-khaki-heron cold-read → todo
+- 2026-11-27T11:07:00Z golden-khaki-heron: changed description
