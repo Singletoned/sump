@@ -1,6 +1,6 @@
 ---
 title: Notify when a new error is captured
-status: todo
+status: planning
 labels:
   - notifications
 priority: medium
@@ -28,3 +28,4 @@ Backlog.md ID: TASK-29
 
 - 2026-10-26 → todo
 - 2026-11-27T10:42:02Z able-violet-heron: imported task
+- 2026-11-27T10:59:41Z golden-khaki-heron todo → planning
