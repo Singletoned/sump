@@ -1,6 +1,6 @@
 ---
 title: Give `sump.init` its own context manager
-status: review
+status: done
 labels:
   - sdk
 priority: high
@@ -21,7 +21,7 @@ No property test: one function with fixed behaviour and no varying input.
 
 ## Acceptance Criteria
 
-- [ ] Under `warnings.simplefilter("error")`, `with sump.init("example-app", default_integrations=False):` raises no warning with the locked sentry-sdk, and an event captured after the block is not stored
+- [x] Under `warnings.simplefilter("error")`, `with sump.init("example-app", default_integrations=False):` raises no warning with the locked sentry-sdk, and an event captured after the block is not stored
 
 ## Plan
 
@@ -30,6 +30,9 @@ Add a regression test for warning-free context use and post-close capture, then 
 ## Notes
 
 Regression test failed before the fix: the locked Sentry SDK raises DeprecationWarning on context entry.
+
+Reviewed:
+1: pass - `make check` and `make compatibility` pass. Applying the new test to the merge base and running `uv run python -W error::DeprecationWarning -m unittest tests.test_sdk.InitializationTests.test_context_closes_client_without_warnings` fails with the Sentry context guard DeprecationWarning.
 
 ## Summary
 
@@ -49,3 +52,5 @@ Sump now returns its own context manager, closing the initialized client on exit
 - 2026-11-27T11:37:08Z golden-khaki-adder: changed notes
 - 2026-11-27T11:38:05Z golden-khaki-adder: changed summary
 - 2026-11-27T11:38:21Z golden-khaki-adder doing → review
+- 2026-11-27T11:40:47Z vivid-ginger-falcon: changed notes; ticked acceptance criteria
+- 2026-11-27T11:40:47Z vivid-ginger-falcon review → done
