@@ -45,6 +45,10 @@ Decided: show output record placement -> top-level fields alongside state, becau
 
 Baseline verification: new inspection tests fail on the original checkout because the event and inspection modules are absent; the instructions assertion also fails. The full suite passes with the implementation.
 
+## Summary
+
+Added locked, read-only list and show commands, event summaries, documentation and tests covering ordering, limits, states, duplicate IDs and unchanged state. make check passes.
+
 ## History
 
 - 2026-11-27T10:59:26Z golden-khaki-heron → backlog
@@ -59,3 +63,4 @@ Baseline verification: new inspection tests fail on the original checkout becaus
 - 2026-11-27T12:10:31Z kind-pearl-falcon: wrote the plan
 - 2026-11-27T12:11:15Z kind-pearl-falcon: changed notes
 - 2026-11-27T12:12:44Z kind-pearl-falcon: changed notes
+- 2026-11-27T12:12:45Z kind-pearl-falcon: changed summary
