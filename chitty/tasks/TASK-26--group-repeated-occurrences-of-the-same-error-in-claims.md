@@ -40,6 +40,8 @@ Select the oldest distinct keys while reading all pending envelopes, preserve ve
 
 Decided: inspection schema remains version 1 independently of claim responses, because list and show are out of scope.
 
+Before-change checks: the mixed-group test fails with KeyError groups against the previous claims module; the instructions test fails against the previous instructions module. Regression coverage exercises version 1 metadata, acknowledgement retention and expiry regrouping.
+
 ## History
 
 - 2026-10-26 → todo
@@ -53,3 +55,4 @@ Decided: inspection schema remains version 1 independently of claim responses, b
 - 2026-11-27T12:35:54Z eager-jade-kestrel todo → doing
 - 2026-11-27T12:36:20Z eager-jade-kestrel: wrote the plan
 - 2026-11-27T12:37:55Z eager-jade-kestrel: changed notes
+- 2026-11-27T12:40:14Z eager-jade-kestrel: changed notes
