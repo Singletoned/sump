@@ -1,6 +1,6 @@
 ---
 title: Run `SUMP_NOTIFY_COMMAND` when an error group first appears
-status: todo
+status: doing
 labels:
   - notifications
 priority: medium
@@ -45,3 +45,4 @@ No property test: the behaviour is process and filesystem state across a small f
 - 2026-11-27T11:05:41Z golden-khaki-heron: changed dependencies, description, acceptance criteria
 - 2026-11-27T11:05:41Z golden-khaki-heron cold-read → todo
 - 2026-11-27T11:07:01Z golden-khaki-heron: changed description
+- 2026-11-27T12:45:16Z kind-umber-raven todo → doing
