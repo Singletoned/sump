@@ -130,8 +130,27 @@ class IngestTests(unittest.TestCase):
                 make_server(value)
             server.assert_not_called()
 
+    def test_invalid_hostname_rejected_before_binding(self) -> None:
+        for value in ("bad/host:0", "bad@host:0", "-host:0", "host..name:0"):
+            with (
+                self.subTest(value=value),
+                patch("sump._server.ThreadingHTTPServer") as server,
+                self.assertRaisesRegex(ValueError, "SUMP_LISTEN"),
+            ):
+                make_server(value)
+            server.assert_not_called()
+
     def test_listen_setting_rejected_before_binding(self) -> None:
-        for value in (None, "", "localhost", ":123", "localhost:-1", "localhost:65536", " :0"):
+        for value in (
+            None,
+            "",
+            "localhost",
+            ":123",
+            "localhost:-1",
+            "localhost:65536",
+            " :0",
+            "bad/host:0",
+        ):
             env = os.environ.copy()
             env.pop("SUMP_LISTEN", None)
             if value is not None:

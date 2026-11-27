@@ -13,6 +13,7 @@ from sump._sdk import validate_project
 
 MAX_BODY_BYTES = 20 * 1024 * 1024
 ROUTE = re.compile(r"/projects/([^/]+)/envelopes\Z")
+HOST_LABEL = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\Z")
 
 
 class BadRequest(ValueError):
@@ -77,8 +78,8 @@ def make_server(listen: str) -> ThreadingHTTPServer:
     if (
         not separator
         or not host
-        or ":" in host
-        or any(char.isspace() or not char.isprintable() for char in host)
+        or len(host.rstrip(".")) > 253
+        or any(not HOST_LABEL.fullmatch(label) for label in host.removesuffix(".").split("."))
         or not port.isascii()
         or not port.isdecimal()
     ):
