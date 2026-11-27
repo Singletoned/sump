@@ -1,6 +1,6 @@
 ---
 title: Add read-only `sump list` and `sump show` commands
-status: doing
+status: review
 labels:
   - cli
 priority: medium
@@ -64,3 +64,4 @@ Added locked, read-only list and show commands, event summaries, documentation a
 - 2026-11-27T12:11:15Z kind-pearl-falcon: changed notes
 - 2026-11-27T12:12:44Z kind-pearl-falcon: changed notes
 - 2026-11-27T12:12:45Z kind-pearl-falcon: changed summary
+- 2026-11-27T12:12:58Z kind-pearl-falcon doing → review
