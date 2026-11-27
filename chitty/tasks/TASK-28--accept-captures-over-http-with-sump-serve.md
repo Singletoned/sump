@@ -1,6 +1,6 @@
 ---
 title: Accept captures over HTTP with `sump serve`
-status: review
+status: doing
 labels:
   - transport
   - cli
@@ -44,6 +44,12 @@ Implement the HTTP ingestion boundary and threaded server, wire the required lis
 
 Decided: non-decimal Content-Length -> 400, because it is a malformed request; HOST:PORT uses an IPv4 or hostname host, because the specified unbracketed format does not define IPv6 literals. Baseline test run against HEAD failed with ModuleNotFoundError for sump._server, before the implementation.
 
+Review failed (tests): malformed host syntax is not covered and reaches binding instead of producing the required configuration error.
+1: pass - `make check` passes `test_event_and_non_event`; applying `tests/test_server.py` at the merge base and running `python -m unittest discover -s tests -p test_server.py` fails with `ModuleNotFoundError: No module named sump._server`.
+2: pass - `make check` passes the Hypothesis arbitrary-bytes test; the merge-base test run fails on the missing server module.
+3: pass - `make check` passes `test_rejected_requests_do_not_store`; the merge-base test run fails on the missing server module.
+4: fail - `SUMP_LISTEN=' :0' uv run python -m sump.cli serve` reaches `socket.bind` and exits with `socket.gaierror`, without naming `SUMP_LISTEN`. Validate malformed hosts before binding and add a test covering whitespace in the host and checking that binding is not attempted.
+
 ## Summary
 
 Implemented threaded HTTP envelope ingestion and the serve CLI, with network exposure guidance and integration and Hypothesis tests. make check passes; baseline tests failed because the server module did not exist.
@@ -63,3 +69,5 @@ Implemented threaded HTTP envelope ingestion and the serve CLI, with network exp
 - 2026-11-27T11:44:50Z lively-umber-badger: changed notes
 - 2026-11-27T11:45:07Z lively-umber-badger: changed summary
 - 2026-11-27T11:45:22Z lively-umber-badger doing → review
+- 2026-11-27T11:48:06Z plucky-silver-urchin: changed acceptance criteria, notes
+- 2026-11-27T11:48:06Z plucky-silver-urchin review → doing
