@@ -1,6 +1,6 @@
 ---
 title: Attach files to a `sump capture` error
-status: review
+status: done
 labels:
   - cli
 priority: medium
@@ -20,9 +20,9 @@ No property test: this passes files through to existing storage with no logic of
 
 ## Acceptance Criteria
 
-- [ ] `sump capture PROJECT --message M --context-json {} --attach a.log --attach b.bin` (with `b.bin` holding non-UTF-8 bytes) stores both files, and `sump claim PROJECT` returns their exact bytes and basenames in `attachments`
-- [ ] An `--attach` path that does not exist or cannot be read exits non-zero before anything is captured, leaving no pending occurrence
-- [ ] `--instructions` (integration step 4) and `README.md` mention `--attach`
+- [x] `sump capture PROJECT --message M --context-json {} --attach a.log --attach b.bin` (with `b.bin` holding non-UTF-8 bytes) stores both files, and `sump claim PROJECT` returns their exact bytes and basenames in `attachments`
+- [x] An `--attach` path that does not exist or cannot be read exits non-zero before anything is captured, leaving no pending occurrence
+- [x] `--instructions` (integration step 4) and `README.md` mention `--attach`
 
 ## Plan
 
@@ -36,6 +36,11 @@ Review failed (tests): The bad-path test also passes without attachment support,
 3: pass - `README.md` and integration step 4 mention `--attach`; the merge-base test run fails `test_instructions_need_no_project_and_cover_the_agent_workflow` because the instructions lack it.
 
 The strengthened bad-path test fails at the merge base because argparse reports an unrecognized option rather than a file-reading error; it passes with attachment support. Both missing files and directory paths are checked, with no pending occurrence.
+
+Reviewed: The earlier bad-path test finding is resolved.
+1: pass - `make check` passes; applying branch tests at the merge base and running `uv run python -m unittest discover -s tests -p test_cli.py` fails on unrecognized `--attach`.
+2: pass - `make check` passes; the same merge-base run fails the strengthened bad-path test because the expected file-reading error is absent.
+3: pass - `README.md` and integration step 4 mention `--attach`; the same merge-base test run fails the instructions assertion.
 
 ## Summary
 
@@ -60,3 +65,5 @@ Added repeatable capture attachments and documentation. Strengthened the bad-pat
 - 2026-11-27T12:06:30Z vivid-bronze-toad: changed notes
 - 2026-11-27T12:06:32Z vivid-bronze-toad: changed summary
 - 2026-11-27T12:06:48Z vivid-bronze-toad doing → review
+- 2026-11-27T12:08:30Z tidy-hazel-jay: changed notes; ticked acceptance criteria
+- 2026-11-27T12:08:30Z tidy-hazel-jay review → done
