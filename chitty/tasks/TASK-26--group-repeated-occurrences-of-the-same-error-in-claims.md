@@ -1,6 +1,6 @@
 ---
 title: Group repeated occurrences of the same error in claims
-status: todo
+status: planning
 labels:
   - claims
 priority: medium
@@ -26,3 +26,4 @@ Backlog.md ID: TASK-26
 
 - 2026-10-26 → todo
 - 2026-11-27T10:42:02Z able-violet-heron: imported task
+- 2026-11-27T10:59:35Z golden-khaki-heron todo → planning
