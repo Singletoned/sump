@@ -1,7 +1,9 @@
 """Tests for the Sump command-line entry point."""
 
 import base64
+import errno
 import json
+import os
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -128,7 +130,7 @@ class CommandLineTests(unittest.TestCase):
     def test_capture_rejects_unreadable_attachment_before_capture(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
-            for path in (root / "missing", root):
+            for path, error_number in ((root / "missing", errno.ENOENT), (root, errno.EISDIR)):
                 with (
                     self.subTest(path=path),
                     patch.dict("os.environ", {"SUMP_STATE_DIR": str(root / "state")}),
@@ -149,6 +151,7 @@ class CommandLineTests(unittest.TestCase):
                     )
                 self.assertNotEqual(exit_context.exception.code, 0)
                 self.assertIn(str(path), errors.getvalue())
+                self.assertIn(os.strerror(error_number), errors.getvalue())
                 with patch.dict("os.environ", {"SUMP_STATE_DIR": str(root / "state")}):
                     self.assertEqual(claim_project("example-app")["occurrences"], [])
 
