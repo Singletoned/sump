@@ -40,6 +40,10 @@ Out of scope: the client transport (TASK-33), TLS, authentication and daemonizin
 
 Implement the HTTP ingestion boundary and threaded server, wire the required listen setting into the CLI, and document network exposure. Add integration and property tests for ingestion, routing, storage failures, and listen validation; run formatting and checks.
 
+## Notes
+
+Decided: non-decimal Content-Length -> 400, because it is a malformed request; HOST:PORT uses an IPv4 or hostname host, because the specified unbracketed format does not define IPv6 literals. Baseline test run against HEAD failed with ModuleNotFoundError for sump._server, before the implementation.
+
 ## History
 
 - 2026-10-26 → todo
@@ -52,3 +56,4 @@ Implement the HTTP ingestion boundary and threaded server, wire the required lis
 - 2026-11-27T11:06:03Z golden-khaki-heron cold-read → todo
 - 2026-11-27T11:42:02Z lively-umber-badger todo → doing
 - 2026-11-27T11:42:41Z lively-umber-badger: wrote the plan
+- 2026-11-27T11:44:50Z lively-umber-badger: changed notes
