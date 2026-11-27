@@ -30,8 +30,17 @@ Out of scope: using the key, which TASK-26 and TASK-29 do.
 - [ ] A fingerprint of `["{{ default }}"]` gives the same key as no fingerprint, a custom fingerprint gives a different key, and an empty list counts as absent
 - [ ] An event with neither an exception nor a message raises `ValueError`
 
+## Plan
+
+Stub the grouping function, add property and example tests for exception, message and fingerprint behavior, verify tests fail against the stub, then implement deterministic SHA-256 grouping and run project checks.
+
+## Notes
+
+Decided: hypothesis dependency -> retain the existing dev dependency, because it is already declared.
+
 ## History
 
 - 2026-11-27T11:05:14Z golden-khaki-heron → todo
 - 2026-11-27T11:05:16Z golden-khaki-heron: renumbered from TASK-NVH3DX
 - 2026-11-27T12:26:18Z golden-teal-puffin todo → doing
+- 2026-11-27T12:28:21Z golden-teal-puffin: changed notes; wrote the plan
