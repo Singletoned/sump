@@ -27,6 +27,10 @@ No property test: one function with fixed behaviour and no varying input.
 
 Add a regression test for warning-free context use and post-close capture, then return a Sump-owned context manager bound to the initialized client. Update the option-forwarding test and run project checks and compatibility.
 
+## Notes
+
+Regression test failed before the fix: the locked Sentry SDK raises DeprecationWarning on context entry.
+
 ## History
 
 - 2026-10-26 → todo
@@ -38,3 +42,4 @@ Add a regression test for warning-free context use and post-close capture, then 
 - 2026-11-27T11:04:57Z golden-khaki-heron cold-read → todo
 - 2026-11-27T11:36:26Z golden-khaki-adder todo → doing
 - 2026-11-27T11:36:51Z golden-khaki-adder: wrote the plan
+- 2026-11-27T11:37:08Z golden-khaki-adder: changed notes
