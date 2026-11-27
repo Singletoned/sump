@@ -1,6 +1,6 @@
 ---
 title: Add read-only `sump list` and `sump show` commands
-status: cold-read
+status: todo
 labels:
   - cli
 priority: medium
@@ -10,24 +10,30 @@ created: 2026-11-27
 
 ## Description
 
-An agent that only needs to see what went wrong has to run `sump claim`, which takes ownership. On 2026-11-26 an agent tried `sump list chitty`, got `invalid choice: 'list'`, and reran five minutes of checks instead. Add two read-only commands to `src/sump/cli.py`, implemented in a new `src/sump/_inspect.py`. Stub its exported names first so tests fail independently.
+An agent that only needs to see what went wrong has to run `sump claim`, which takes ownership. On 2026-11-26 an agent tried `sump list chitty`, got `invalid choice: 'list'`, and reran five minutes of checks instead. Add two read-only commands to `src/sump/cli.py`, implemented in a new `src/sump/_inspect.py` (stub its names first). The output is compact JSON, formatted as `claim` does.
 
-- `sump list PROJECT` prints `{"schema_version": 1, "project": ..., "occurrences": [...]}`. Each record has `occurrence_id`, `captured_at`, `state` (`pending`, `claimed` or `acknowledged`) and `summary`. Records are newest first and capped at a module constant `LIST_LIMIT = 20`.
-- `sump show PROJECT OCCURRENCE_ID` prints `schema_version`, `project`, `state` and the same record a claim returns. Reuse `_read_occurrence` in `src/sump/_claims.py`, which gives `occurrence_id`, `captured_at`, `envelope_headers`, `event` and `attachments`. An unknown ID raises `FileNotFoundError`, as `sump acknowledge` does for an unknown claim.
-- `summarize_event(event) -> str` is a pure function. For an exception event it returns `Type: value` of the last entry in `event["exception"]["values"]`; otherwise it returns `event["message"]` or `event["logentry"]["message"]`.
+- `sump list PROJECT` prints `{"schema_version": 1, "project", "occurrences": [...]}`. Each record has `occurrence_id`, `captured_at`, `state` (`pending`, `claimed` or `acknowledged`) and `summary`, and records are newest first, capped at a module constant `LIST_LIMIT = 20`.
+  - Collect the envelope paths in `pending/`, `claimed/*/` and `acknowledged/*/`, and sort them together by `captured_at` from `_parse_occurrence_filename` (`src/sump/_claims.py`).
+  - Read only the newest `LIST_LIMIT` with `_read_occurrence`. Do not call `_read_active_claim`, which reads every envelope.
+  - An expired claim that has not yet been recovered is listed as `claimed`.
+- `sump show PROJECT OCCURRENCE_ID` prints `schema_version`, `project`, `state` and the record `_read_occurrence` returns.
+  - It searches those same directories for the parsed 32-character ID.
+  - An unknown ID raises `FileNotFoundError`, as `sump acknowledge` does for an unknown claim. An ID found twice raises `RegistryCorruptionError`.
+- `summarize_event(event) -> str` is a pure function. For an exception, it returns `Type: value` from the last entry in `event["exception"]["values"]`, or just `Type` when the value is empty. Otherwise it returns `event["logentry"]["formatted"]`, falling back to `event["logentry"]["message"]`, and then `event["message"]`. It raises `ValueError` when none of these is present.
 
-Read the registry under `ProjectRegistry.claim_lock()` so a concurrent claim cannot move files mid-read. Never call the recovery or expiry helpers, because they move files. Skip `staging/` and `expired/`: `expired/` holds only claim metadata, and staged envelopes return to pending on the next claim. The project stays in the command because the registry is stored per project.
+Read under `ProjectRegistry.claim_lock()` so a concurrent claim cannot move files mid-read. Never call the recovery or expiry helpers, because they move files. Skip `staging/` and `expired/`.
 
-Fit both commands into `--instructions` (`src/sump/_instructions.py`) as one line under "Process errors", within the 65-line cap in `tests/test_cli.py`, by tightening existing wording.
+Add one line naming both commands under "Process errors" in `src/sump/_instructions.py`, within the 65-line cap in `tests/test_cli.py`, which currently leaves one line spare. Also describe both commands in `README.md`.
 
-No property test: `summarize_event` has a small fixed set of event shapes (exception, `message`, `logentry`), and each one is tested directly.
+No property test: `summarize_event` handles a small fixed set of event shapes, each tested directly.
 
 ## Acceptance Criteria
 
-- [ ] `sump list PROJECT` returns at most `LIST_LIMIT` records newest first, drawn from pending occurrences, the active claim and acknowledged claims, each with the right `state` and `summary`
-- [ ] `sump show PROJECT OCCURRENCE_ID` returns the claim-format record plus `state`; an unknown ID exits non-zero with a traceback
-- [ ] Neither command changes the registry: the files under the state root, apart from `project.lock`, are identical before and after
-- [ ] `--instructions` and `README.md` describe both commands
+- [ ] `sump list PROJECT` returns at most `LIST_LIMIT` records, newest first across pending, claimed and acknowledged occurrences, each with the right `state` and `summary`
+- [ ] `sump show PROJECT OCCURRENCE_ID` returns the claim-format record plus `state`; an unknown ID raises `FileNotFoundError`
+- [ ] Against a fixture with pending occurrences, an already-expired active claim, a populated `staging/` directory and an acknowledged claim, neither command changes any file path or content under the state root, apart from `project.lock`
+- [ ] `summarize_event` returns the documented text for an exception (with and without a value), a `logentry` event and a `message` event, and raises `ValueError` for an event with none of them
+- [ ] `--instructions` names both commands
 
 ## History
 
@@ -36,3 +42,5 @@ No property test: `summarize_event` has a small fixed set of event shapes (excep
 - 2026-11-27T10:59:45Z golden-khaki-heron backlog → planning
 - 2026-11-27T11:01:47Z golden-khaki-heron: replaced notes; changed title, labels, priority, difficulty, description, acceptance criteria
 - 2026-11-27T11:01:47Z golden-khaki-heron planning → cold-read
+- 2026-11-27T11:04:58Z golden-khaki-heron: changed description, acceptance criteria
+- 2026-11-27T11:04:58Z golden-khaki-heron cold-read → todo
