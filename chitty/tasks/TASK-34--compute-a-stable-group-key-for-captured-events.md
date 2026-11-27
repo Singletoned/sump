@@ -38,9 +38,12 @@ Stub the grouping function, add property and example tests for exception, messag
 
 Decided: hypothesis dependency -> retain the existing dev dependency, because it is already declared.
 
+The new grouping tests fail against the stub: all eight error with NotImplementedError. Decided: exception component separator -> colon, because the ticket leaves the representation open and a simple readable separator suffices.
+
 ## History
 
 - 2026-11-27T11:05:14Z golden-khaki-heron → todo
 - 2026-11-27T11:05:16Z golden-khaki-heron: renumbered from TASK-NVH3DX
 - 2026-11-27T12:26:18Z golden-teal-puffin todo → doing
 - 2026-11-27T12:28:21Z golden-teal-puffin: changed notes; wrote the plan
+- 2026-11-27T12:30:04Z golden-teal-puffin: changed notes
