@@ -1,6 +1,6 @@
 ---
 title: Accept captures over HTTP with `sump serve`
-status: review
+status: doing
 labels:
   - transport
   - cli
@@ -52,6 +52,12 @@ Review failed (tests): malformed host syntax is not covered and reaches binding 
 
 Regression test failed before the fix: whitespace hosts reached ThreadingHTTPServer. Decided: reject whitespace and non-printable host characters before binding, while leaving hostname resolution to the operating system.
 
+Review failed (tests): malformed host syntax still reaches binding; the earlier review identified the same configuration-boundary gap.
+1: pass - `make check` passes the event and non-event HTTP and claim test; running `tests/test_server.py` against the merge base fails with `ModuleNotFoundError: No module named sump._server`.
+2: pass - `make check` passes the Hypothesis arbitrary-bytes test; the merge-base test run fails on the missing server module.
+3: pass - `make check` passes the rejected request test; the merge-base test run fails on the missing server module.
+4: fail - `SUMP_LISTEN='bad/host:0' .venv/bin/python -m sump.cli serve` reaches `socket.bind` and reports `socket.gaierror` without naming `SUMP_LISTEN`. A slash is not valid in an IPv4 address or hostname. Validate malformed host syntax before binding and add a test asserting no bind and an error naming the variable; the earlier review raised the same issue for whitespace hosts.
+
 ## Summary
 
 Addressed review feedback: malformed whitespace hosts fail with a SUMP_LISTEN error before binding. Added regression and CLI tests; make check passes.
@@ -77,3 +83,5 @@ Addressed review feedback: malformed whitespace hosts fail with a SUMP_LISTEN er
 - 2026-11-27T11:50:10Z plucky-coral-yellowhammer: changed notes
 - 2026-11-27T11:50:27Z plucky-coral-yellowhammer: changed summary
 - 2026-11-27T11:50:39Z plucky-coral-yellowhammer doing → review
+- 2026-11-27T11:53:22Z brisk-umber-gannet: changed acceptance criteria, notes
+- 2026-11-27T11:53:22Z brisk-umber-gannet review → doing
