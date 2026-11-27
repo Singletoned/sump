@@ -23,7 +23,7 @@ When `SUMP_NOTIFY_COMMAND` is set, `ProjectRegistry.store` (`src/sump/_registry.
 
 When a claim is acknowledged (`_acknowledge_claim_locked` in `src/sump/_claims.py`), remove the marker of each of the claim's groups that has no occurrence left in pending. That re-arms the notification for the group's next occurrence.
 
-The command runs wherever the event is stored: in the application process, or in `sump serve` (TASK-28) for containers. Reject an empty `SUMP_NOTIFY_COMMAND` at `sump.init`. Notification is configured by a human, so it goes in `README.md` and stays out of `--instructions`.
+The command runs wherever the event is stored: in the application process, or in `sump serve` (TASK-28) for containers. Reject an empty `SUMP_NOTIFY_COMMAND` where it is read. Notification is configured by a human, so it goes in `README.md` and stays out of `--instructions`.
 
 No property test: the behaviour is process and filesystem state across a small fixed set of scenarios.
 
@@ -41,3 +41,4 @@ No property test: the behaviour is process and filesystem state across a small f
 - 2026-11-27T10:59:41Z golden-khaki-heron todo → planning
 - 2026-11-27T11:03:09Z golden-khaki-heron: replaced notes; changed title, difficulty, dependencies, description, acceptance criteria
 - 2026-11-27T11:03:09Z golden-khaki-heron planning → cold-read
+- 2026-11-27T11:03:17Z golden-khaki-heron: changed description
