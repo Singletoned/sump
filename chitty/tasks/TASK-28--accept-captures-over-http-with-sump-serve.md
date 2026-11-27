@@ -1,6 +1,6 @@
 ---
 title: Accept captures over HTTP with `sump serve`
-status: doing
+status: review
 labels:
   - transport
   - cli
@@ -76,3 +76,4 @@ Addressed review feedback: malformed whitespace hosts fail with a SUMP_LISTEN er
 - 2026-11-27T11:49:36Z plucky-coral-yellowhammer: wrote the plan
 - 2026-11-27T11:50:10Z plucky-coral-yellowhammer: changed notes
 - 2026-11-27T11:50:27Z plucky-coral-yellowhammer: changed summary
+- 2026-11-27T11:50:39Z plucky-coral-yellowhammer doing → review
