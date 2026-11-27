@@ -1,6 +1,6 @@
 ---
 title: Accept captures over HTTP with `sump serve`
-status: doing
+status: review
 labels:
   - transport
   - cli
@@ -62,3 +62,4 @@ Implemented threaded HTTP envelope ingestion and the serve CLI, with network exp
 - 2026-11-27T11:42:41Z lively-umber-badger: wrote the plan
 - 2026-11-27T11:44:50Z lively-umber-badger: changed notes
 - 2026-11-27T11:45:07Z lively-umber-badger: changed summary
+- 2026-11-27T11:45:22Z lively-umber-badger doing → review
