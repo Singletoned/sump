@@ -6,7 +6,7 @@ labels:
 priority: medium
 difficulty: low
 created: 2026-11-27
-provisional: true
+moved_from: TASK-NVH3DX
 ---
 
 ## Description
@@ -33,3 +33,4 @@ Out of scope: using the key, which TASK-26 and TASK-29 do.
 ## History
 
 - 2026-11-27T11:05:14Z golden-khaki-heron → todo
+- 2026-11-27T11:05:16Z golden-khaki-heron: renumbered from TASK-NVH3DX
