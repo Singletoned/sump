@@ -45,6 +45,8 @@ class CommandLineTests(unittest.TestCase):
         self.assertRegex(instructions, r"excludes stack-frame local\s+variables")
         self.assertIn("include_local_variables=True", instructions)
         self.assertIn("sump claim PROJECT_SLUG", instructions)
+        self.assertIn("sump list PROJECT_SLUG", instructions)
+        self.assertIn("sump show PROJECT_SLUG OCCURRENCE_ID", instructions)
         self.assertIn("--attach", instructions)
         self.assertIn("affected project's tracker", instructions)
         self.assertIn("`chitty guide`", instructions)

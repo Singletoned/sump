@@ -126,6 +126,11 @@ A successful command writes exactly one schema-version-1 JSON document to stdout
 }
 ```
 
+To inspect errors without claiming them, run `sump list example-app` for the 20 newest
+pending, claimed, and acknowledged occurrences with summaries. Use
+`sump show example-app OCCURRENCE_ID` for the full occurrence, including its state and
+attachments. Neither command recovers expired claims or changes occurrence state.
+
 Before acknowledging the claim, group or deduplicate related occurrences and save them as durable work in the affected project's tracker. For a Chitty project, run `chitty guide` and create or update tickets in that project.
 
 ### 2. Retry safely

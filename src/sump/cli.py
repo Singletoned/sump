@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import NoReturn
 
 from sump._claims import acknowledge_claim, claim_project
+from sump._inspect import list_project, show_occurrence
 from sump._instructions import integration_instructions
 from sump._sdk import capture_message
 from sump._server import make_server
@@ -73,6 +74,11 @@ def create_parser() -> argparse.ArgumentParser:
     )
     acknowledge_parser.add_argument("project", help="Project slug that owns the claim")
     acknowledge_parser.add_argument("claim_id", help="Claim ID returned by sump claim")
+    list_parser = commands.add_parser("list", help="List recent errors without claiming them")
+    list_parser.add_argument("project", help="Project slug to inspect")
+    show_parser = commands.add_parser("show", help="Show an error without claiming it")
+    show_parser.add_argument("project", help="Project slug to inspect")
+    show_parser.add_argument("occurrence_id", help="Occurrence ID returned by sump list")
     capture_parser = commands.add_parser(
         "capture",
         help="Capture a local error message from a non-Python process",
@@ -116,6 +122,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         result = claim_project(arguments.project)
     elif arguments.command == "acknowledge":
         result = acknowledge_claim(arguments.project, arguments.claim_id)
+    elif arguments.command == "list":
+        result = list_project(arguments.project)
+    elif arguments.command == "show":
+        result = show_occurrence(arguments.project, arguments.occurrence_id)
     elif arguments.command == "capture":
         result = {
             "event_id": capture_message(

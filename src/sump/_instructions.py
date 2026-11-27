@@ -45,7 +45,7 @@ def integration_instructions() -> str:
            application and CLI must use the same value.
 
         ## Process errors
-
+        Inspect: `sump list PROJECT_SLUG` or `sump show PROJECT_SLUG OCCURRENCE_ID` (no claim).
         1. Run `sump claim PROJECT_SLUG`.
         2. Read the schema-version-1 JSON from stdout. A claim contains up to 100 oldest-first
            occurrences. Inspect each raw `event`, `envelope_headers`, and Base64 `attachments`.
