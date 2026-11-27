@@ -1,6 +1,6 @@
 ---
 title: Accept captures over HTTP with `sump serve`
-status: review
+status: done
 labels:
   - transport
   - cli
@@ -60,6 +60,12 @@ Review failed (tests): malformed host syntax still reaches binding; the earlier 
 
 Regression test for invalid hostname syntax fails before the fix: bad/host reaches ThreadingHTTPServer. Decided: accept ASCII DNS hostname labels with an optional trailing dot, because the specified host is an IPv4 address or hostname and DNS labels exclude slash and other punctuation.
 
+Reviewed: implementation and complete diff inspected; make check passes (60 tests).
+1: pass - make check passes test_event_and_non_event; copied tests/test_server.py to a merge-base worktree and ran python -m unittest discover -s tests -p test_server.py, which failed with ModuleNotFoundError: No module named sump._server.
+2: pass - make check passes the Hypothesis arbitrary-bytes test; the same merge-base test command failed on the missing server module.
+3: pass - make check passes test_rejected_requests_do_not_store; the same merge-base test command failed on the missing server module.
+4: pass - make check passes malformed and unset listen tests, including no-bind hostname assertions; the same merge-base test command failed on the missing server module.
+
 ## Summary
 
 Validated listen hostnames before binding, including slash and invalid DNS labels. Regression failed before the fix; make check passes.
@@ -91,3 +97,5 @@ Validated listen hostnames before binding, including slash and invalid DNS label
 - 2026-11-27T11:55:20Z eager-zinc-crane: changed notes
 - 2026-11-27T11:55:47Z eager-zinc-crane: changed summary
 - 2026-11-27T11:55:59Z eager-zinc-crane doing → review
+- 2026-11-27T11:57:55Z quick-ginger-zander: changed notes
+- 2026-11-27T11:57:55Z quick-ginger-zander review → done
