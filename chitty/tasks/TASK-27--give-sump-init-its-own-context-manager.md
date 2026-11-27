@@ -1,6 +1,6 @@
 ---
 title: Give `sump.init` its own context manager
-status: todo
+status: doing
 labels:
   - sdk
 priority: high
@@ -32,3 +32,4 @@ No property test: one function with fixed behaviour and no varying input.
 - 2026-11-27T11:01:22Z golden-khaki-heron planning → cold-read
 - 2026-11-27T11:04:57Z golden-khaki-heron: changed description, acceptance criteria
 - 2026-11-27T11:04:57Z golden-khaki-heron cold-read → todo
+- 2026-11-27T11:36:26Z golden-khaki-adder todo → doing
