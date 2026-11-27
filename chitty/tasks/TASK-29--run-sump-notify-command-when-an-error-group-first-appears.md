@@ -1,6 +1,6 @@
 ---
 title: Run `SUMP_NOTIFY_COMMAND` when an error group first appears
-status: doing
+status: review
 labels:
   - notifications
 priority: medium
@@ -61,3 +61,4 @@ Implemented exclusive group notification hooks, acknowledgement reset, retry on 
 - 2026-11-27T12:45:45Z kind-umber-raven: wrote the plan
 - 2026-11-27T12:47:40Z kind-umber-raven: changed notes
 - 2026-11-27T12:47:43Z kind-umber-raven: changed summary
+- 2026-11-27T12:48:12Z kind-umber-raven doing → review
