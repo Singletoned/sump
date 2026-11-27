@@ -8,7 +8,7 @@ difficulty: medium
 depends_on:
   - TASK-28
 created: 2026-11-27
-provisional: true
+moved_from: TASK-R62C56
 ---
 
 ## Description
@@ -34,3 +34,4 @@ No property test: the transport's behaviour is a small fixed set of response cas
 ## History
 
 - 2026-11-27T11:02:39Z golden-khaki-heron → cold-read
+- 2026-11-27T11:02:49Z golden-khaki-heron: renumbered from TASK-R62C56
