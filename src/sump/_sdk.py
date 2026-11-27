@@ -56,7 +56,9 @@ def init(project: str, **sentry_options: Any) -> _InitContext:
     return _InitContext(sentry_sdk.get_client())
 
 
-def capture_message(project: str, message: str, context: Mapping[str, Any]) -> str:
+def capture_message(
+    project: str, message: str, context: Mapping[str, Any], attachments: list[tuple[str, bytes]]
+) -> str:
     """Capture a local error-level message for non-Python SDK callers."""
     if not isinstance(message, str):
         raise TypeError("message must be a string")
@@ -66,6 +68,8 @@ def capture_message(project: str, message: str, context: Mapping[str, Any]) -> s
     init(project, default_integrations=False, environment="development")
     with sentry_sdk.isolation_scope() as scope:
         scope.set_context("sump", dict(context))
+        for filename, contents in attachments:
+            scope.add_attachment(bytes=contents, filename=filename)
         event_id = sentry_sdk.capture_message(message, level="error")
 
     if event_id is None:

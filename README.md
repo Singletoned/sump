@@ -70,9 +70,11 @@ installed CLI. Pass a JSON object with the relevant structured diagnostic contex
 ```console
 sump capture example-app \
   --message "SQLite I/O error" \
-  --context-json '{"tool":"ctx_batch_execute"}'
+  --context-json '{"tool":"ctx_batch_execute"}' \
+  --attach tmp/error.log
 ```
 
+Use `--attach PATH` repeatedly to include files; each is stored with its basename and exact bytes.
 The command writes `{"event_id":"..."}` to stdout after synchronous local capture. A non-zero
 exit means the error was not recorded and must be surfaced to the calling tool. This bridge records
 a message rather than replacing native SDK initialization or framework exception integrations.

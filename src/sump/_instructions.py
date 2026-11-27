@@ -38,7 +38,8 @@ def integration_instructions() -> str:
            locals are worth the larger output. Keep using normal capture calls and integrations.
         4. Initialize Sump once, early in startup. For a non-Python process that cannot use the
            SDK, invoke `sump capture PROJECT_SLUG --message "..."` with `--context-json` set to a
-           JSON object. Treat a non-zero exit as a capture failure.
+           JSON object. Use repeatable `--attach PATH` to include files. Treat a non-zero exit
+           as a capture failure.
         5. Run the project's checks and verify a local captured error when practical. Do not add
            this setup to production. Leave `SUMP_STATE_DIR` unset unless already configured; the
            application and CLI must use the same value.

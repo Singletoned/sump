@@ -5,6 +5,7 @@ import json
 import os
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 from typing import NoReturn
 
 from sump._claims import acknowledge_claim, claim_project
@@ -37,6 +38,15 @@ def parse_context_json(value: str) -> dict[str, object]:
     if not isinstance(context, dict):
         raise argparse.ArgumentTypeError("context JSON must be an object")
     return context
+
+
+def parse_attachment(value: str) -> tuple[str, bytes]:
+    """Read an attachment before capturing an event."""
+    path = Path(value)
+    try:
+        return path.name, path.read_bytes()
+    except OSError as error:
+        raise argparse.ArgumentTypeError(str(error)) from error
 
 
 def create_parser() -> argparse.ArgumentParser:
@@ -75,6 +85,14 @@ def create_parser() -> argparse.ArgumentParser:
         type=parse_context_json,
         help="Structured JSON object stored as Sentry context",
     )
+    capture_parser.add_argument(
+        "--attach",
+        action="append",
+        type=parse_attachment,
+        default=[],
+        metavar="PATH",
+        help="Attach a file (repeatable)",
+    )
     commands.add_parser("serve", help="Accept envelopes over HTTP")
     return parser
 
@@ -104,6 +122,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 arguments.project,
                 arguments.message,
                 arguments.context_json,
+                arguments.attach,
             )
         }
     else:

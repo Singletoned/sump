@@ -1,5 +1,6 @@
 """Tests for the Sump command-line entry point."""
 
+import base64
 import json
 import tempfile
 import unittest
@@ -42,6 +43,7 @@ class CommandLineTests(unittest.TestCase):
         self.assertRegex(instructions, r"excludes stack-frame local\s+variables")
         self.assertIn("include_local_variables=True", instructions)
         self.assertIn("sump claim PROJECT_SLUG", instructions)
+        self.assertIn("--attach", instructions)
         self.assertIn("affected project's tracker", instructions)
         self.assertIn("`chitty guide`", instructions)
         self.assertIn("sump acknowledge PROJECT_SLUG CLAIM_ID", instructions)
@@ -84,6 +86,71 @@ class CommandLineTests(unittest.TestCase):
             claimed["occurrences"][0]["event"]["contexts"]["sump"]["tool"],
             "ctx_batch_execute",
         )
+
+    def test_capture_attaches_files_and_claim_returns_exact_bytes(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            log = root / "a.log"
+            binary = root / "b.bin"
+            log.write_bytes(b"log contents\n")
+            binary.write_bytes(b"\xff\x00\x80")
+            output = StringIO()
+            with (
+                patch.dict("os.environ", {"SUMP_STATE_DIR": str(root / "state")}),
+                redirect_stdout(output),
+            ):
+                main(
+                    [
+                        "capture",
+                        "example-app",
+                        "--message",
+                        "error",
+                        "--context-json",
+                        "{}",
+                        "--attach",
+                        str(log),
+                        "--attach",
+                        str(binary),
+                    ]
+                )
+                output.seek(0)
+                output.truncate()
+                main(["claim", "example-app"])
+            attachments = json.loads(output.getvalue())["occurrences"][0]["attachments"]
+            self.assertEqual(
+                [
+                    (item["filename"], base64.b64decode(item["content_base64"]))
+                    for item in attachments
+                ],
+                [("a.log", b"log contents\n"), ("b.bin", b"\xff\x00\x80")],
+            )
+
+    def test_capture_rejects_unreadable_attachment_before_capture(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            for path in (root / "missing", root):
+                with (
+                    self.subTest(path=path),
+                    patch.dict("os.environ", {"SUMP_STATE_DIR": str(root / "state")}),
+                    redirect_stderr(StringIO()) as errors,
+                    self.assertRaises(SystemExit) as exit_context,
+                ):
+                    main(
+                        [
+                            "capture",
+                            "example-app",
+                            "--message",
+                            "error",
+                            "--context-json",
+                            "{}",
+                            "--attach",
+                            str(path),
+                        ]
+                    )
+                self.assertNotEqual(exit_context.exception.code, 0)
+                self.assertIn(str(path), errors.getvalue())
+                with patch.dict("os.environ", {"SUMP_STATE_DIR": str(root / "state")}):
+                    self.assertEqual(claim_project("example-app")["occurrences"], [])
 
     def test_instructions_subcommand_is_rejected(self) -> None:
         errors = StringIO()
