@@ -28,6 +28,10 @@ No property test: this passes files through to existing storage with no logic of
 
 Add boundary parsing for repeatable file attachments, pass the bytes and basenames into the SDK isolation scope, cover capture and error paths with CLI tests, and document the option in integration instructions and README.
 
+## Summary
+
+Added repeatable attachment paths to capture, preserving basenames and binary bytes through claims; documented the option and tested missing and unreadable paths. make check passes (62 tests). The new attachment and instruction tests failed before implementation.
+
 ## History
 
 - 2026-11-27T10:59:25Z golden-khaki-heron → backlog
@@ -39,3 +43,4 @@ Add boundary parsing for repeatable file attachments, pass the bytes and basenam
 - 2026-11-27T11:04:26Z golden-khaki-heron cold-read → todo
 - 2026-11-27T11:59:15Z jolly-navy-crane todo → doing
 - 2026-11-27T11:59:41Z jolly-navy-crane: wrote the plan
+- 2026-11-27T12:00:56Z jolly-navy-crane: changed summary
