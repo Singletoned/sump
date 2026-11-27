@@ -6,6 +6,7 @@ from contextlib import AbstractContextManager
 from typing import Any
 
 import sentry_sdk
+from sentry_sdk.client import Client
 
 from sump._transport import LocalTransport
 
@@ -26,7 +27,18 @@ def validate_project(project: str) -> None:
         )
 
 
-def init(project: str, **sentry_options: Any) -> AbstractContextManager[Any]:
+class _InitContext(AbstractContextManager["_InitContext"]):
+    def __init__(self, client: Client) -> None:
+        self._client = client
+
+    def __enter__(self) -> "_InitContext":  # noqa: PYI034
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        self._client.close()
+
+
+def init(project: str, **sentry_options: Any) -> _InitContext:
     """Initialize the Sentry SDK with Sump's local-only transport."""
     validate_project(project)
 
@@ -37,10 +49,11 @@ def init(project: str, **sentry_options: Any) -> AbstractContextManager[Any]:
 
     sentry_options.setdefault("environment", DEFAULT_ENVIRONMENT)
     sentry_options.setdefault("include_local_variables", DEFAULT_INCLUDE_LOCAL_VARIABLES)
-    return sentry_sdk.init(
+    sentry_sdk.init(
         transport=LocalTransport(project),
         **sentry_options,
     )
+    return _InitContext(sentry_sdk.get_client())
 
 
 def capture_message(project: str, message: str, context: Mapping[str, Any]) -> str:

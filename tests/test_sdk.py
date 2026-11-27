@@ -3,6 +3,7 @@
 import socket
 import tempfile
 import unittest
+import warnings
 from pathlib import Path
 from unittest.mock import patch
 
@@ -14,6 +15,26 @@ from sump._transport import LocalTransport
 
 
 class InitializationTests(unittest.TestCase):
+    def test_context_closes_client_without_warnings(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            registry = Path(temporary_directory) / "registry"
+            with (
+                patch.dict("os.environ", {"SUMP_STATE_DIR": str(registry)}),
+                warnings.catch_warnings(),
+            ):
+                warnings.simplefilter("error")
+                context = sump.init("example-app", default_integrations=False)
+                with context as manager:
+                    self.assertIs(manager, context)
+                    sentry_sdk.capture_message("inside")
+                sentry_sdk.capture_message("after")
+
+            pending = registry / "projects" / "example-app" / "pending"
+            events = [
+                Envelope.deserialize(path.read_bytes()).get_event() for path in pending.iterdir()
+            ]
+            self.assertEqual([event["message"] for event in events], ["inside"])
+
     def test_initializes_real_sdk_with_project_transport_without_network(self) -> None:
         with patch.object(
             socket,
@@ -56,17 +77,14 @@ class InitializationTests(unittest.TestCase):
         self.assertNotIn("vars", frames[-1])
 
     def test_forwards_unmanaged_sentry_options(self) -> None:
-        sentinel = object()
-
-        with patch("sump._sdk.sentry_sdk.init", return_value=sentinel) as sdk_init:
-            result = sump.init(
+        with patch("sump._sdk.sentry_sdk.init") as sdk_init:
+            sump.init(
                 "example-app",
                 default_integrations=False,
                 environment="staging",
                 include_local_variables=True,
             )
 
-        self.assertIs(result, sentinel)
         options = sdk_init.call_args.kwargs
         self.assertEqual(options["default_integrations"], False)
         self.assertEqual(options["environment"], "staging")
