@@ -36,6 +36,10 @@ Out of scope: the client transport (TASK-33), TLS, authentication and daemonizin
 - [ ] A URL-legal but invalid slug (for example `Example`) gets 400, a missing `Content-Length` 411, a body over `MAX_BODY_BYTES` 413, an unknown path 404 and a `GET` on the envelopes path 405, and none of them creates a pending occurrence
 - [ ] `sump serve` with `SUMP_LISTEN` unset or malformed exits non-zero with an error naming the variable, before binding
 
+## Plan
+
+Implement the HTTP ingestion boundary and threaded server, wire the required listen setting into the CLI, and document network exposure. Add integration and property tests for ingestion, routing, storage failures, and listen validation; run formatting and checks.
+
 ## History
 
 - 2026-10-26 → todo
@@ -47,3 +51,4 @@ Out of scope: the client transport (TASK-33), TLS, authentication and daemonizin
 - 2026-11-27T11:06:03Z golden-khaki-heron: changed description, acceptance criteria
 - 2026-11-27T11:06:03Z golden-khaki-heron cold-read → todo
 - 2026-11-27T11:42:02Z lively-umber-badger todo → doing
+- 2026-11-27T11:42:41Z lively-umber-badger: wrote the plan
