@@ -42,6 +42,10 @@ Add exclusive per-group notification markers after durable storage, run the conf
 
 Baseline verification: notification tests fail against the original registry and claims implementation; the completed implementation passes make check (80 tests). The first format run reported a lint error, fixed before rerunning format and checks.
 
+## Summary
+
+Implemented exclusive group notification hooks, acknowledgement reset, retry on failure, documentation, and multiprocessing and failure tests. make check passes.
+
 ## History
 
 - 2026-10-26 → todo
@@ -56,3 +60,4 @@ Baseline verification: notification tests fail against the original registry and
 - 2026-11-27T12:45:16Z kind-umber-raven todo → doing
 - 2026-11-27T12:45:45Z kind-umber-raven: wrote the plan
 - 2026-11-27T12:47:40Z kind-umber-raven: changed notes
+- 2026-11-27T12:47:43Z kind-umber-raven: changed summary
