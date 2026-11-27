@@ -43,6 +43,8 @@ Add isolated event summarization and locked read-only occurrence inspection, wir
 
 Decided: show output record placement -> top-level fields alongside state, because this matches the claim occurrence record plus the requested schema and project fields.
 
+Baseline verification: new inspection tests fail on the original checkout because the event and inspection modules are absent; the instructions assertion also fails. The full suite passes with the implementation.
+
 ## History
 
 - 2026-11-27T10:59:26Z golden-khaki-heron → backlog
@@ -56,3 +58,4 @@ Decided: show output record placement -> top-level fields alongside state, becau
 - 2026-11-27T12:09:51Z kind-pearl-falcon todo → doing
 - 2026-11-27T12:10:31Z kind-pearl-falcon: wrote the plan
 - 2026-11-27T12:11:15Z kind-pearl-falcon: changed notes
+- 2026-11-27T12:12:44Z kind-pearl-falcon: changed notes
