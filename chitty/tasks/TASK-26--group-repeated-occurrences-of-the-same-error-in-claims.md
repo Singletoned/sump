@@ -36,6 +36,10 @@ No new property test: TASK-34 covers the key. Criterion 1's invariants are check
 
 Select the oldest distinct keys while reading all pending envelopes, preserve version 1 metadata and acknowledgements, and construct version 2 groups in the shared response path. Update consumers and documentation, with coverage for mixed groups, legacy claims, acknowledgement and expiry.
 
+## Notes
+
+Decided: inspection schema remains version 1 independently of claim responses, because list and show are out of scope.
+
 ## History
 
 - 2026-10-26 → todo
@@ -48,3 +52,4 @@ Select the oldest distinct keys while reading all pending envelopes, preserve ve
 - 2026-11-27T11:07:03Z golden-khaki-heron: changed description
 - 2026-11-27T12:35:54Z eager-jade-kestrel todo → doing
 - 2026-11-27T12:36:20Z eager-jade-kestrel: wrote the plan
+- 2026-11-27T12:37:55Z eager-jade-kestrel: changed notes
