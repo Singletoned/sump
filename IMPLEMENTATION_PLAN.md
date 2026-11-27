@@ -2,15 +2,15 @@
 
 ## Project Context
 
-Sump is a local-development Python package that reuses the official Sentry Python SDK and its framework integrations while replacing network delivery with a durable machine-local error registry. Its primary consumer is a coding agent that claims errors for one project, creates durable Backlog tasks, and then acknowledges the claim.
+Sump is a local-development Python package that reuses the official Sentry Python SDK and its framework integrations while replacing network delivery with a durable machine-local error registry. Its primary consumer is a coding agent that claims errors for one project, creates durable tickets in the affected project's tracker, and then acknowledges the claim.
 
 The delivery contract is intentionally at-least-once: duplicate delivery is acceptable, but silently losing an error is not. Sump stores every error/message occurrence without grouping it.
 
 ## Current State
 
 - `PROJECT.md` records the approved project goals and boundaries.
-- The repository contains project and Backlog configuration but no Python package, build configuration, tests, or user documentation yet.
-- The working tree contains a new `Backburner` Backlog status and two deferred integration tasks:
+- At the start of the plan the repository contained project and task-tracker configuration but no Python package, build configuration, tests, or user documentation.
+- Two deferred integration tickets are now in Chitty:
   - `TASK-1`: Capture unhandled Django request errors through Sump
   - `TASK-2`: Capture unhandled Flask request errors through Sump
 - The first release targets macOS and Linux with Python 3.10 or newer.
@@ -55,7 +55,7 @@ The alpha is complete when this workflow works from an installed wheel, survives
 - Allow at most one active claim per project.
 - Redeliver the active claim when `sump claim PROJECT` is repeated.
 - Expire claims after 30 minutes and make their occurrences eligible for a new claim.
-- Acknowledge after backlog tasks have been created, not after fixes are completed.
+- Acknowledge after tickets have been saved, not after fixes are completed.
 - Retain acknowledged records indefinitely in the initial release.
 - Prefer duplicate delivery over event loss.
 - Surface storage and registry failures plainly rather than reporting false success.
@@ -260,7 +260,7 @@ References:
 
 ## Task Breakdown
 
-Create the core Backlog tasks only after this plan is approved. Use outcome-based tasks with real dependencies rather than one task per internal layer.
+The core work was organized into outcome-based tickets with dependencies, rather than one ticket per internal layer.
 
 1. **Install Sump and run its development checks**
    - Outcome: a clean checkout can be synced, checked, tested, and built using documented Make targets.
@@ -291,8 +291,8 @@ Create the core Backlog tasks only after this plan is approved. Use outcome-base
 
 Deferred tasks already created:
 
-- `TASK-1`: Capture unhandled Django request errors through Sump (`Backburner`)
-- `TASK-2`: Capture unhandled Flask request errors through Sump (`Backburner`)
+- `TASK-1`: Capture unhandled Django request errors through Sump (`backlog`)
+- `TASK-2`: Capture unhandled Flask request errors through Sump (`backlog`)
 
 ## Testing and Validation
 

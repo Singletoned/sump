@@ -2,13 +2,13 @@
 
 ## Problem Statement
 
-Coding agents working on local Python web applications need access to runtime errors so they can turn those errors into backlog tasks and fix them. Hosted Sentry is unnecessary for this development-only workflow, while application-specific log locations and formats make automated collection inconsistent.
+Coding agents working on local Python web applications need access to runtime errors so they can turn those errors into tickets in the affected project's tracker and fix them. Hosted Sentry is unnecessary for this development-only workflow, while application-specific log locations and formats make automated collection inconsistent.
 
 Sump provides a Sentry-like local error workflow: applications continue to use the Sentry Python SDK and its integrations, while events are recorded in a machine-local central registry that coding agents can consume reliably without applications knowing where that registry lives.
 
 ## Target Audience
 
-The primary users are coding agents that inspect errors from locally running Python web applications, create backlog tasks, and implement fixes. Developers configure the applications and may inspect or operate the collection workflow, but interactive human use is secondary to a stable machine-readable interface.
+The primary users are coding agents that inspect errors from locally running Python web applications, create tickets, and implement fixes. Developers configure the applications and may inspect or operate the collection workflow, but interactive human use is secondary to a stable machine-readable interface.
 
 ## Goals
 
@@ -44,7 +44,7 @@ The primary users are coding agents that inspect errors from locally running Pyt
 - Replacing Sentry as a hosted monitoring, alerting, search, or collaboration platform.
 - Sending or forwarding events to hosted or self-hosted Sentry, including dual delivery.
 - Supporting non-Python SDKs in the initial scope.
-- Grouping, deduplicating, prioritizing, or automatically converting errors into backlog tasks.
+- Grouping, deduplicating, prioritizing, or automatically converting errors into tickets.
 - Hiding project identity through automatic working-directory inference.
 - Automatically deleting or expiring acknowledged events in the initial scope.
 - Building a graphical user interface.

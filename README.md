@@ -27,6 +27,13 @@ The [`Makefile`](Makefile) is intended to remain compatible with [mate](https://
 
 `make smoke` first runs the checks and build, then installs the wheel into a clean temporary Python 3.10 environment. It captures a real exception with socket connections prohibited and verifies claim, identical redelivery, acknowledgement, retained records, and the final empty result through the installed command.
 
+## Repository tickets
+
+Sump tracks development work with Chitty in [`chitty/tasks/`](chitty/tasks/). With the `chitty`
+CLI installed, run `chitty guide` for the workflow, `chitty list` for active tickets, or
+`chitty list --all` to include deferred and completed tickets. Use `chitty check` to validate them.
+Chitty is not required to run Sump.
+
 ## Application setup
 
 Initialize Sump once with an explicit, stable project slug, then use normal `sentry_sdk` capture APIs and integrations:
@@ -115,7 +122,7 @@ A successful command writes exactly one schema-version-1 JSON document to stdout
 }
 ```
 
-Create durable downstream work, such as Backlog tasks, before acknowledging the claim. The agent is responsible for grouping or deduplicating occurrences.
+Before acknowledging the claim, group or deduplicate related occurrences and save them as durable work in the affected project's tracker. For a Chitty project, run `chitty guide` and create or update tickets in that project.
 
 ### 2. Retry safely
 

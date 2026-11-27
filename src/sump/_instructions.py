@@ -48,8 +48,9 @@ def integration_instructions() -> str:
         1. Run `sump claim PROJECT_SLUG`.
         2. Read the schema-version-1 JSON from stdout. A claim contains up to 100 oldest-first
            occurrences. Inspect each raw `event`, `envelope_headers`, and Base64 `attachments`.
-        3. Diagnose the errors and save durable backlog work. Group or deduplicate related
-           occurrences yourself.
+        3. Diagnose the errors, group or deduplicate related occurrences, and save durable work
+           in the affected project's tracker. If it uses Chitty, run `chitty guide` before
+           creating or updating tickets.
         4. Once that work is saved, run `sump acknowledge PROJECT_SLUG CLAIM_ID` with the returned
            claim ID. Acknowledgement is idempotent; the fixes do not need to be finished first.
         5. Repeat until `sump claim PROJECT_SLUG` returns:
