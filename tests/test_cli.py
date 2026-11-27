@@ -54,6 +54,8 @@ class CommandLineTests(unittest.TestCase):
         self.assertIn("metadata", instructions.lower())
         self.assertIn("ambiguous", instructions.lower())
         self.assertIn('"claim_id": null', instructions)
+        self.assertIn('"groups": []', instructions)
+        self.assertNotIn("deduplicate", instructions.lower())
         self.assertIn("100", instructions)
         self.assertIn("30 minutes", instructions)
         self.assertIn("at-least-once", instructions)
@@ -84,10 +86,10 @@ class CommandLineTests(unittest.TestCase):
         result = json.loads(output.getvalue())
         self.assertEqual(exit_code, 0)
         self.assertRegex(result["event_id"], r"^[0-9a-f]{32}$")
-        self.assertEqual(claimed["occurrences"][0]["event"]["message"], "SQLite I/O error")
-        self.assertEqual(claimed["occurrences"][0]["event"]["environment"], "development")
+        self.assertEqual(claimed["groups"][0]["occurrence"]["event"]["message"], "SQLite I/O error")
+        self.assertEqual(claimed["groups"][0]["occurrence"]["event"]["environment"], "development")
         self.assertEqual(
-            claimed["occurrences"][0]["event"]["contexts"]["sump"]["tool"],
+            claimed["groups"][0]["occurrence"]["event"]["contexts"]["sump"]["tool"],
             "ctx_batch_execute",
         )
 
@@ -120,7 +122,7 @@ class CommandLineTests(unittest.TestCase):
                 output.seek(0)
                 output.truncate()
                 main(["claim", "example-app"])
-            attachments = json.loads(output.getvalue())["occurrences"][0]["attachments"]
+            attachments = json.loads(output.getvalue())["groups"][0]["occurrence"]["attachments"]
             self.assertEqual(
                 [
                     (item["filename"], base64.b64decode(item["content_base64"]))
@@ -155,7 +157,7 @@ class CommandLineTests(unittest.TestCase):
                 self.assertIn(str(path), errors.getvalue())
                 self.assertIn(os.strerror(error_number), errors.getvalue())
                 with patch.dict("os.environ", {"SUMP_STATE_DIR": str(root / "state")}):
-                    self.assertEqual(claim_project("example-app")["occurrences"], [])
+                    self.assertEqual(claim_project("example-app")["groups"], [])
 
     def test_instructions_subcommand_is_rejected(self) -> None:
         errors = StringIO()

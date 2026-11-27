@@ -17,7 +17,7 @@ from unittest.mock import patch
 
 from sentry_sdk.envelope import Envelope, Item
 
-from sump._claims import CLAIM_METADATA_FILENAME, claim_project
+from sump._claims import CLAIM_METADATA_FILENAME, acknowledge_claim, claim_project
 from sump._registry import ProjectRegistry, RegistryCorruptionError
 from sump.cli import main
 
@@ -75,14 +75,14 @@ class ClaimTests(unittest.TestCase):
 
         result = json.loads(output.getvalue())
         self.assertEqual(exit_code, 0)
-        self.assertEqual(result["schema_version"], 1)
+        self.assertEqual(result["schema_version"], 2)
         self.assertEqual(result["project"], "example-app")
         self.assertIsInstance(result["claim_id"], str)
         self.assertIsInstance(result["claimed_at"], str)
         self.assertIsInstance(result["expires_at"], str)
-        self.assertEqual(len(result["occurrences"]), 1)
+        self.assertEqual(len(result["groups"]), 1)
 
-        occurrence = result["occurrences"][0]
+        occurrence = result["groups"][0]["occurrence"]
         self.assertEqual(occurrence["occurrence_id"], uuid.UUID(int=8).hex)
         self.assertEqual(occurrence["captured_at"], "2026-01-02T03:04:05.006000Z")
         self.assertEqual(occurrence["envelope_headers"], {"event_id": "event-7"})
@@ -118,15 +118,49 @@ class ClaimTests(unittest.TestCase):
 
         result = claim_project("example-app")
 
-        self.assertEqual(len(result["occurrences"]), 100)
+        self.assertEqual(len(result["groups"]), 100)
         self.assertEqual(
-            [occurrence["event"]["sequence"] for occurrence in result["occurrences"]],
+            [group["occurrence"]["event"]["sequence"] for group in result["groups"]],
             list(range(100)),
         )
         example_pending = self.state_root / "projects" / "example-app" / "pending"
         other_pending = self.state_root / "projects" / "other-app" / "pending"
         self.assertEqual(len(list(example_pending.iterdir())), 1)
         self.assertEqual(len(list(other_pending.iterdir())), 1)
+
+    def test_groups_include_late_repeats_beyond_group_limit(self) -> None:
+        start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        for index in range(102):
+            message = "event-0" if index == 101 else f"event-{index}"
+            self.store_occurrence("example-app", message, start + timedelta(seconds=index), index)
+        claim = claim_project("example-app")
+        groups = claim["groups"]
+        self.assertEqual(len(groups), 100)
+        self.assertEqual(
+            [g["occurrence"]["event"]["message"] for g in groups],
+            [f"event-{i}" for i in range(100)],
+        )
+        self.assertEqual(groups[0]["count"], 2)
+        self.assertEqual(groups[0]["occurrence"]["event"]["sequence"], 101)
+        self.assertLess(groups[0]["first_captured_at"], groups[0]["last_captured_at"])
+        ids = [item for group in groups for item in group["occurrence_ids"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(all(group["count"] == len(group["occurrence_ids"]) for group in groups))
+        self.assertEqual(len(ids), 101)
+
+    def test_version_one_metadata_redelivers_and_acknowledges_all_group_members(self) -> None:
+        start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        self.store_occurrence("example-app", "repeat", start, 1)
+        self.store_occurrence("example-app", "repeat", start + timedelta(seconds=1), 2)
+        claim = claim_project("example-app")
+        directory = self.state_root / "projects" / "example-app" / "claimed" / claim["claim_id"]
+        metadata = json.loads((directory / CLAIM_METADATA_FILENAME).read_text())
+        self.assertEqual(metadata["schema_version"], 1)
+        self.assertEqual(claim_project("example-app"), claim)
+        self.assertEqual(claim["groups"][0]["count"], 2)
+        self.assertEqual(acknowledge_claim("example-app", claim["claim_id"])["schema_version"], 1)
+        retained = directory.parent.parent / "acknowledged" / claim["claim_id"]
+        self.assertEqual(len(list(retained.glob("*.envelope"))), 2)
 
     def test_active_claim_is_redelivered_unchanged_and_new_event_stays_pending(self) -> None:
         first_capture = datetime(2026, 1, 1, tzinfo=timezone.utc)
@@ -154,7 +188,7 @@ class ClaimTests(unittest.TestCase):
 
         self.assertEqual(redelivered_claim, original_claim)
         self.assertEqual(
-            [occurrence["event"]["message"] for occurrence in redelivered_claim["occurrences"]],
+            [group["occurrence"]["event"]["message"] for group in redelivered_claim["groups"]],
             ["first event", "second event"],
         )
         pending_directory = self.state_root / "projects" / "example-app" / "pending"
@@ -247,8 +281,8 @@ class ClaimTests(unittest.TestCase):
                 recovered_claim = claim_project("example-app")
                 self.assertEqual(
                     [
-                        occurrence["event"]["message"]
-                        for occurrence in recovered_claim["occurrences"]
+                        group["occurrence"]["event"]["message"]
+                        for group in recovered_claim["groups"]
                     ],
                     ["event-0", "event-1", "event-2"],
                 )
@@ -263,12 +297,12 @@ class ClaimTests(unittest.TestCase):
         self.assertEqual(
             claim_project("empty-project"),
             {
-                "schema_version": 1,
+                "schema_version": 2,
                 "project": "empty-project",
                 "claim_id": None,
                 "claimed_at": None,
                 "expires_at": None,
-                "occurrences": [],
+                "groups": [],
             },
         )
 

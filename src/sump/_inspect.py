@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Any
 
-from sump._claims import SCHEMA_VERSION, _parse_occurrence_filename, _read_occurrence
+from sump._claims import _parse_occurrence_filename, _read_occurrence
 from sump._events import summarize_event
 from sump._registry import ProjectRegistry, RegistryCorruptionError
 from sump._sdk import validate_project
@@ -41,7 +41,7 @@ def list_project(project: str) -> dict[str, Any]:
                     "summary": summarize_event(record["event"]),
                 }
             )
-    return {"schema_version": SCHEMA_VERSION, "project": project, "occurrences": occurrences}
+    return {"schema_version": 1, "project": project, "occurrences": occurrences}
 
 
 def show_occurrence(project: str, occurrence_id: str) -> dict[str, Any]:
@@ -60,4 +60,4 @@ def show_occurrence(project: str, occurrence_id: str) -> dict[str, Any]:
             raise RegistryCorruptionError(f"duplicate occurrence ID: {occurrence_id}")
         path, state = matches[0]
         record = _read_occurrence(path)
-    return {"schema_version": SCHEMA_VERSION, "project": project, "state": state, **record}
+    return {"schema_version": 1, "project": project, "state": state, **record}

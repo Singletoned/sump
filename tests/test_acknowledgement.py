@@ -74,8 +74,8 @@ class AcknowledgementTests(unittest.TestCase):
         self.assertEqual(retained_files, original_files)
 
         next_claim = claim_project("example-app")
-        self.assertEqual(len(next_claim["occurrences"]), 1)
-        self.assertEqual(next_claim["occurrences"][0]["event"]["message"], "later event")
+        self.assertEqual(len(next_claim["groups"]), 1)
+        self.assertEqual(next_claim["groups"][0]["occurrence"]["event"]["message"], "later event")
 
     def test_repeated_acknowledgement_returns_same_success(self) -> None:
         self.store_occurrence(

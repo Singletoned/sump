@@ -60,7 +60,18 @@ class ClaimExpiryTests(unittest.TestCase):
             replacement_claim = claim_project("example-app")
 
         self.assertNotEqual(replacement_claim["claim_id"], original_claim["claim_id"])
-        self.assertEqual(replacement_claim["occurrences"], original_claim["occurrences"])
+        self.assertEqual(replacement_claim["groups"], original_claim["groups"])
+
+    def test_expiry_regroups_with_new_pending_occurrence(self) -> None:
+        self.store_occurrence("repeated", 1)
+        self.store_occurrence("repeated", 2)
+        original = self.create_claim()
+        self.store_occurrence("repeated", 3)
+        with patch("sump._claims._now", return_value=self.claimed_at + timedelta(minutes=30)):
+            replacement = claim_project("example-app")
+        self.assertEqual(original["groups"][0]["count"], 2)
+        self.assertEqual(replacement["groups"][0]["count"], 3)
+        self.assertEqual(len(replacement["groups"]), 1)
 
     def test_expired_claim_is_recovered_and_old_id_is_stale(self) -> None:
         self.store_occurrence("first expired event", 1)
@@ -100,12 +111,12 @@ class ClaimExpiryTests(unittest.TestCase):
 
         self.assertNotEqual(replacement_claim["claim_id"], original_claim["claim_id"])
         self.assertEqual(
-            [item["occurrence_id"] for item in replacement_claim["occurrences"]],
-            [item["occurrence_id"] for item in original_claim["occurrences"]],
+            [item["occurrence_ids"] for item in replacement_claim["groups"]],
+            [item["occurrence_ids"] for item in original_claim["groups"]],
         )
         self.assertEqual(
-            [item["event"] for item in replacement_claim["occurrences"]],
-            [item["event"] for item in original_claim["occurrences"]],
+            [item["occurrence"]["event"] for item in replacement_claim["groups"]],
+            [item["occurrence"]["event"] for item in original_claim["groups"]],
         )
 
         with (

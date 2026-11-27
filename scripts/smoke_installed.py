@@ -63,13 +63,13 @@ def require(condition, message):
 
 
 def validate_claim(claim):
-    require(claim["schema_version"] == 1, "claim schema version changed")
+    require(claim["schema_version"] == 2, "claim schema version changed")
     require(claim["project"] == "wheel-smoke", "claim project changed")
     require(isinstance(claim["claim_id"], str), "claim ID is missing")
     require(isinstance(claim["claimed_at"], str), "claim timestamp is missing")
     require(isinstance(claim["expires_at"], str), "claim expiry is missing")
-    require(len(claim["occurrences"]) == 1, "claim did not contain exactly one occurrence")
-    occurrence = claim["occurrences"][0]
+    require(len(claim["groups"]) == 1, "claim did not contain exactly one occurrence")
+    occurrence = claim["groups"][0]["occurrence"]
     require(isinstance(occurrence["occurrence_id"], str), "occurrence ID is missing")
     require(isinstance(occurrence["captured_at"], str), "capture timestamp is missing")
     require(isinstance(occurrence["envelope_headers"], dict), "envelope headers are missing")
@@ -147,7 +147,7 @@ def main():
         cli_claim = json.loads(
             run_for_output([sump_command, "claim", "wheel-smoke-cli"], root, environment)
         )
-        cli_event = cli_claim["occurrences"][0]["event"]
+        cli_event = cli_claim["groups"][0]["occurrence"]["event"]
         require(cli_event["message"] == "installed wheel CLI bridge", "CLI bridge message changed")
         require(
             cli_event["contexts"]["sump"] == {"source": "smoke"},
@@ -212,12 +212,12 @@ def main():
         require(
             empty_claim
             == {
-                "schema_version": 1,
+                "schema_version": 2,
                 "project": "wheel-smoke",
                 "claim_id": None,
                 "claimed_at": None,
                 "expires_at": None,
-                "occurrences": [],
+                "groups": [],
             },
             "post-acknowledgement claim was not empty",
         )

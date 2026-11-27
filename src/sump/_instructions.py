@@ -47,9 +47,9 @@ def integration_instructions() -> str:
         ## Process errors
         Inspect: `sump list PROJECT_SLUG` or `sump show PROJECT_SLUG OCCURRENCE_ID` (no claim).
         1. Run `sump claim PROJECT_SLUG`.
-        2. Read the schema-version-1 JSON from stdout. A claim contains up to 100 oldest-first
-           occurrences. Inspect each raw `event`, `envelope_headers`, and Base64 `attachments`.
-        3. Diagnose the errors, group or deduplicate related occurrences, and save durable work
+        2. Read schema-version-2 JSON from stdout. A claim contains up to 100 oldest-first groups.
+           Inspect each group's newest `occurrence`, including its event, headers and attachments.
+        3. Diagnose the errors and save durable work
            in the affected project's tracker. If it uses Chitty, run `chitty guide` before
            creating or updating tickets.
         4. Once that work is saved, run `sump acknowledge PROJECT_SLUG CLAIM_ID` with the returned
@@ -58,7 +58,7 @@ def integration_instructions() -> str:
 
            ```json
            "claim_id": null,
-           "occurrences": []
+           "groups": []
            ```
 
         Claims last 30 minutes. Claiming again before expiry returns the identical claim so work

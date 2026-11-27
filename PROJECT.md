@@ -28,7 +28,6 @@ The primary users are coding agents that inspect errors from locally running Pyt
 - Explicit acknowledgement of claimed errors after downstream work succeeds.
 - Recovery of abandoned claims so errors become available to collectors again.
 - Retention of acknowledged records for later inspection, while excluding them from normal collection.
-- Delivery of every captured occurrence; deduplication and issue grouping are left to the consuming coding agent.
 
 ## Constraints and Assumptions
 
@@ -44,7 +43,7 @@ The primary users are coding agents that inspect errors from locally running Pyt
 - Replacing Sentry as a hosted monitoring, alerting, search, or collaboration platform.
 - Sending or forwarding events to hosted or self-hosted Sentry, including dual delivery.
 - Supporting non-Python SDKs in the initial scope.
-- Grouping, deduplicating, prioritizing, or automatically converting errors into tickets.
+- Prioritizing or automatically converting errors into tickets.
 - Hiding project identity through automatic working-directory inference.
 - Automatically deleting or expiring acknowledged events in the initial scope.
 - Building a graphical user interface.

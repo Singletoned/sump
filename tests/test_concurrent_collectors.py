@@ -89,9 +89,13 @@ class ConcurrentCollectorTests(unittest.TestCase):
         self.assertTrue(all(result == claim_results[0] for result in claim_results))
         claim_id = claim_results[0]["claim_id"]
         self.assertIsInstance(claim_id, str)
-        self.assertEqual(len(claim_results[0]["occurrences"]), OCCURRENCE_COUNT)
+        self.assertEqual(len(claim_results[0]["groups"]), OCCURRENCE_COUNT)
         occurrence_orders = [
-            [occurrence["occurrence_id"] for occurrence in result["occurrences"]]
+            [
+                occurrence_id
+                for group in result["groups"]
+                for occurrence_id in group["occurrence_ids"]
+            ]
             for result in claim_results
         ]
         self.assertTrue(all(order == occurrence_orders[0] for order in occurrence_orders))

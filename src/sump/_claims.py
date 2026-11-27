@@ -10,6 +10,7 @@ from typing import Any
 
 from sentry_sdk.envelope import Envelope
 
+from sump._grouping import group_key
 from sump._registry import (
     FILE_MODE,
     ProjectRegistry,
@@ -19,7 +20,8 @@ from sump._registry import (
 )
 from sump._sdk import validate_project
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+CLAIM_METADATA_VERSION = 1
 CLAIM_LIMIT = 100
 CLAIM_DURATION = timedelta(minutes=30)
 CLAIM_METADATA_FILENAME = "claim.json"
@@ -101,7 +103,7 @@ def _empty_claim(project: str) -> dict[str, Any]:
         "claim_id": None,
         "claimed_at": None,
         "expires_at": None,
-        "occurrences": [],
+        "groups": [],
     }
 
 
@@ -119,13 +121,30 @@ def _claim_response(
     metadata: dict[str, Any],
     occurrences: list[dict[str, Any]],
 ) -> dict[str, Any]:
+    groups: dict[str, dict[str, Any]] = {}
+    for occurrence in occurrences:
+        key = group_key(occurrence["event"])
+        if key not in groups:
+            groups[key] = {
+                "group_key": key,
+                "count": 0,
+                "first_captured_at": occurrence["captured_at"],
+                "last_captured_at": occurrence["captured_at"],
+                "occurrence_ids": [],
+                "occurrence": occurrence,
+            }
+        group = groups[key]
+        group["count"] += 1
+        group["last_captured_at"] = occurrence["captured_at"]
+        group["occurrence_ids"].append(occurrence["occurrence_id"])
+        group["occurrence"] = occurrence
     return {
         "schema_version": SCHEMA_VERSION,
         "project": project,
         "claim_id": metadata["claim_id"],
         "claimed_at": metadata["claimed_at"],
         "expires_at": metadata["expires_at"],
-        "occurrences": occurrences,
+        "groups": list(groups.values()),
     }
 
 
@@ -161,7 +180,7 @@ def _read_active_claim(registry: ProjectRegistry, project: str) -> dict[str, Any
     claim_directory = claim_directories[0]
     metadata_path = claim_directory / CLAIM_METADATA_FILENAME
     metadata = _load_claim_metadata(metadata_path)
-    if metadata.get("schema_version") != SCHEMA_VERSION:
+    if metadata.get("schema_version") != CLAIM_METADATA_VERSION:
         raise RegistryCorruptionError(f"unsupported claim metadata schema: {metadata_path}")
     if metadata.get("project") != project:
         raise RegistryCorruptionError(
@@ -321,7 +340,7 @@ def _expire_active_claim(
 
 def _acknowledgement_response(project: str, claim_id: str) -> dict[str, Any]:
     return {
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": CLAIM_METADATA_VERSION,
         "project": project,
         "claim_id": claim_id,
         "acknowledged": True,
@@ -383,7 +402,7 @@ def _acknowledge_claim_locked(
 
 
 def claim_project(project: str) -> dict[str, Any]:
-    """Return an active claim or claim up to the oldest 100 pending occurrences."""
+    """Return an active claim or claim all occurrences of the oldest 100 groups."""
     validate_project(project)
     registry = ProjectRegistry.from_environment(project)
     with registry.claim_lock():
@@ -405,11 +424,19 @@ def _claim_project_locked(
     if not pending_directory.exists():
         return _empty_claim(project)
 
-    pending_paths = sorted(pending_directory.iterdir())[:CLAIM_LIMIT]
+    pending_paths = []
+    occurrences = []
+    selected_keys: set[str] = set()
+    for path in sorted(pending_directory.iterdir()):
+        occurrence = _read_occurrence(path)
+        key = group_key(occurrence["event"])
+        if key not in selected_keys and len(selected_keys) == CLAIM_LIMIT:
+            continue
+        selected_keys.add(key)
+        pending_paths.append(path)
+        occurrences.append(occurrence)
     if not pending_paths:
         return _empty_claim(project)
-
-    occurrences = [_read_occurrence(path) for path in pending_paths]
     claimed_at = current_time
     claim_id = uuid.uuid4().hex
     staging_claim = registry.paths.staging / claim_id
@@ -419,7 +446,7 @@ def _claim_project_locked(
         _ensure_private_directory(directory)
 
     metadata = {
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": CLAIM_METADATA_VERSION,
         "project": project,
         "claim_id": claim_id,
         "claimed_at": _format_timestamp(claimed_at),

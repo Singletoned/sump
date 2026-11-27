@@ -97,30 +97,37 @@ The Markdown output tells an agent how to derive a stable project slug, install 
 sump claim example-app
 ```
 
-A successful command writes exactly one schema-version-1 JSON document to stdout. A non-empty response contains at most the 100 oldest pending occurrences for that project:
+A successful command writes one schema-version-2 JSON document to stdout. A non-empty response contains the 100 oldest pending groups at most, including every pending occurrence in each group:
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "example-app",
   "claim_id": "15cc282473f74ef49d205f333e2d6592",
   "claimed_at": "2026-02-03T04:05:06Z",
   "expires_at": "2026-02-03T04:35:06Z",
-  "occurrences": [
+  "groups": [
     {
-      "occurrence_id": "af085e126c9e4bd6a3de86313a6537ab",
-      "captured_at": "2026-02-03T04:00:00.000000Z",
-      "envelope_headers": {},
-      "event": {
-        "message": "Example failure"
-      },
-      "attachments": [
-        {
-          "filename": "diagnostic.txt",
-          "content_type": "text/plain",
-          "content_base64": "ZXhhbXBsZSBjb250ZW50cw=="
-        }
-      ]
+      "group_key": "example-key",
+      "count": 1,
+      "first_captured_at": "2026-02-03T04:00:00.000000Z",
+      "last_captured_at": "2026-02-03T04:00:00.000000Z",
+      "occurrence_ids": ["af085e126c9e4bd6a3de86313a6537ab"],
+      "occurrence": {
+        "occurrence_id": "af085e126c9e4bd6a3de86313a6537ab",
+        "captured_at": "2026-02-03T04:00:00.000000Z",
+        "envelope_headers": {},
+        "event": {
+          "message": "Example failure"
+        },
+        "attachments": [
+          {
+            "filename": "diagnostic.txt",
+            "content_type": "text/plain",
+            "content_base64": "ZXhhbXBsZSBjb250ZW50cw=="
+          }
+        ]
+      }
     }
   ]
 }
@@ -131,7 +138,7 @@ pending, claimed, and acknowledged occurrences with summaries. Use
 `sump show example-app OCCURRENCE_ID` for the full occurrence, including its state and
 attachments. Neither command recovers expired claims or changes occurrence state.
 
-Before acknowledging the claim, group or deduplicate related occurrences and save them as durable work in the affected project's tracker. For a Chitty project, run `chitty guide` and create or update tickets in that project.
+Before acknowledging the claim, save the groups as durable work in the affected project's tracker. For a Chitty project, run `chitty guide` and create or update tickets in that project.
 
 ### 2. Retry safely
 
@@ -141,7 +148,7 @@ If processing is interrupted, run the same claim command again:
 sump claim example-app
 ```
 
-For 30 minutes from `claimed_at`, Sump returns the same active `claim_id`, immutable timestamps, and ordered occurrences. Events captured after that claim was created stay pending for a later claim.
+For 30 minutes from `claimed_at`, Sump returns the same active `claim_id`, immutable timestamps, and ordered groups. Events captured after that claim was created stay pending for a later claim.
 
 At `expires_at`, the claim is abandoned. Its occurrences become eligible immediately and the next claim returns them under a new claim ID. Delivery is therefore **at least once**: agents must tolerate duplicate occurrences, particularly after expiry or an uncertain interruption. Sump favors duplicates over silently losing captured errors.
 
@@ -174,27 +181,29 @@ After acknowledgement, claim again to receive the next batch. When no occurrence
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "example-app",
   "claim_id": null,
   "claimed_at": null,
   "expires_at": null,
-  "occurrences": []
+  "groups": []
 }
 ```
 
-## Schema version 1
+## Claim schema version 2
 
 Claim documents contain:
 
-- `schema_version`: integer `1`.
+- `schema_version`: integer `2`.
 - `project`: the requested project slug.
 - `claim_id`: a lowercase UUID string, or `null` for an empty result.
 - `claimed_at`: the UTC claim timestamp, or `null` for an empty result.
 - `expires_at`: the UTC timestamp 30 minutes after `claimed_at`, or `null` for an empty result.
-- `occurrences`: an oldest-first array containing no more than 100 records.
+- `groups`: an oldest-first array containing no more than 100 groups.
 
-Each occurrence contains:
+Each group contains `group_key`, `count`, `first_captured_at`, `last_captured_at`,
+`occurrence_ids` in capture order, and `occurrence`, the newest full record. Group
+size is unbounded. Each occurrence record contains:
 
 - `occurrence_id`: the stable lowercase UUID assigned at capture.
 - `captured_at`: the UTC capture timestamp assigned at capture.

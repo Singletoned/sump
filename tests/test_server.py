@@ -61,7 +61,7 @@ class ServerTests(unittest.TestCase):
         )
         import json
 
-        occurrences = json.loads(result.stdout)["occurrences"]
+        occurrences = [g["occurrence"] for g in json.loads(result.stdout)["groups"]]
         self.assertEqual(len(occurrences), 1)
         self.assertEqual(occurrences[0]["event"]["message"], "hello")
 
