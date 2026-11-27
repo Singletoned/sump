@@ -1,6 +1,6 @@
 ---
 title: Accept captures over HTTP with `sump serve`
-status: doing
+status: review
 labels:
   - transport
   - cli
@@ -90,3 +90,4 @@ Validated listen hostnames before binding, including slash and invalid DNS label
 - 2026-11-27T11:55:04Z eager-zinc-crane: wrote the plan
 - 2026-11-27T11:55:20Z eager-zinc-crane: changed notes
 - 2026-11-27T11:55:47Z eager-zinc-crane: changed summary
+- 2026-11-27T11:55:59Z eager-zinc-crane doing → review
