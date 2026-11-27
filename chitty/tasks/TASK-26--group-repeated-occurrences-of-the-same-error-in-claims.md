@@ -1,6 +1,6 @@
 ---
 title: Group repeated occurrences of the same error in claims
-status: todo
+status: doing
 labels:
   - claims
 priority: medium
@@ -42,3 +42,4 @@ No new property test: TASK-34 covers the key. Criterion 1's invariants are check
 - 2026-11-27T11:05:39Z golden-khaki-heron: changed difficulty, dependencies, description, acceptance criteria
 - 2026-11-27T11:05:39Z golden-khaki-heron cold-read → todo
 - 2026-11-27T11:07:03Z golden-khaki-heron: changed description
+- 2026-11-27T12:35:54Z eager-jade-kestrel todo → doing
