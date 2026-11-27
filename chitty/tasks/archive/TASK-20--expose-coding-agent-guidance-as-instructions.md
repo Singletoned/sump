@@ -47,3 +47,4 @@ Moved the coding-agent guide from sump instructions to the explicit sump --instr
 
 - 2026-09-21 → done
 - 2026-11-27T10:42:02Z able-violet-heron: imported task
+- 2026-11-27T11:07:30Z golden-khaki-heron done → archived

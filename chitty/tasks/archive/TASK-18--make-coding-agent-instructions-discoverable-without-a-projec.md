@@ -50,3 +50,4 @@ Made sump instructions argument-free and taught agents to derive, validate, and 
 
 - 2026-09-13 → done
 - 2026-11-27T10:42:02Z able-violet-heron: imported task
+- 2026-11-27T11:07:30Z golden-khaki-heron done → archived

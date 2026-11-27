@@ -51,3 +51,4 @@ Defined and tested the Sentry SDK 2.x custom transport contract, including no-DS
 
 - 2026-09-12 → done
 - 2026-11-27T10:42:02Z able-violet-heron: imported task
+- 2026-11-27T11:07:28Z golden-khaki-heron done → archived

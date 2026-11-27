@@ -43,3 +43,4 @@ Defaulted Sump event metadata to the development environment while preserving ex
 
 - 2026-09-21 → done
 - 2026-11-27T10:42:02Z able-violet-heron: imported task
+- 2026-11-27T11:07:30Z golden-khaki-heron done → archived
