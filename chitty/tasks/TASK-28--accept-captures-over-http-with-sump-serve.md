@@ -44,6 +44,10 @@ Implement the HTTP ingestion boundary and threaded server, wire the required lis
 
 Decided: non-decimal Content-Length -> 400, because it is a malformed request; HOST:PORT uses an IPv4 or hostname host, because the specified unbracketed format does not define IPv6 literals. Baseline test run against HEAD failed with ModuleNotFoundError for sump._server, before the implementation.
 
+## Summary
+
+Implemented threaded HTTP envelope ingestion and the serve CLI, with network exposure guidance and integration and Hypothesis tests. make check passes; baseline tests failed because the server module did not exist.
+
 ## History
 
 - 2026-10-26 → todo
@@ -57,3 +61,4 @@ Decided: non-decimal Content-Length -> 400, because it is a malformed request; H
 - 2026-11-27T11:42:02Z lively-umber-badger todo → doing
 - 2026-11-27T11:42:41Z lively-umber-badger: wrote the plan
 - 2026-11-27T11:44:50Z lively-umber-badger: changed notes
+- 2026-11-27T11:45:07Z lively-umber-badger: changed summary
