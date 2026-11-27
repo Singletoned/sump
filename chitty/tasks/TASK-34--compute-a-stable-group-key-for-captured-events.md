@@ -1,6 +1,6 @@
 ---
 title: Compute a stable group key for captured events
-status: review
+status: done
 labels:
   - claims
 priority: medium
@@ -26,9 +26,9 @@ Out of scope: using the key, which TASK-26 and TASK-29 do.
 
 ## Acceptance Criteria
 
-- [ ] Hypothesis property tests: `group_key` is unchanged when `event_id`, timestamps, line numbers, the exception value or contexts vary, and changes when the exception type or the last in-app frame's module or function changes
-- [ ] A fingerprint of `["{{ default }}"]` gives the same key as no fingerprint, a custom fingerprint gives a different key, and an empty list counts as absent
-- [ ] An event with neither an exception nor a message raises `ValueError`
+- [x] Hypothesis property tests: `group_key` is unchanged when `event_id`, timestamps, line numbers, the exception value or contexts vary, and changes when the exception type or the last in-app frame's module or function changes
+- [x] A fingerprint of `["{{ default }}"]` gives the same key as no fingerprint, a custom fingerprint gives a different key, and an empty list counts as absent
+- [x] An event with neither an exception nor a message raises `ValueError`
 
 ## Plan
 
@@ -39,6 +39,11 @@ Stub the grouping function, add property and example tests for exception, messag
 Decided: hypothesis dependency -> retain the existing dev dependency, because it is already declared.
 
 The new grouping tests fail against the stub: all eight error with NotImplementedError. Decided: exception component separator -> colon, because the ticket leaves the representation open and a simple readable separator suffices.
+
+Reviewed: Complete diff inspected; make check passes (74 tests). In a temporary merge-base worktree, copied the new tests and supplied a grouping stub; unittest discover -s tests -p test_grouping.py failed with nine NotImplementedError errors.
+1: pass - Hypothesis properties cover irrelevant fields and changes to type, module and function; all pass in make check and fail against the stub.
+2: pass - test_fingerprints covers default, custom, empty and mixed fingerprints; passes in make check and fails against the stub.
+3: pass - test_missing_exception_and_message checks ValueError; passes in make check and fails against the stub.
 
 ## Summary
 
@@ -53,3 +58,5 @@ Implemented deterministic event grouping with exception, message and fingerprint
 - 2026-11-27T12:30:04Z golden-teal-puffin: changed notes
 - 2026-11-27T12:30:53Z golden-teal-puffin: changed summary
 - 2026-11-27T12:31:19Z golden-teal-puffin doing → review
+- 2026-11-27T12:34:35Z open-coral-newt: changed notes; ticked acceptance criteria
+- 2026-11-27T12:34:35Z open-coral-newt review → done
