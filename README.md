@@ -56,6 +56,8 @@ except RuntimeError:
     sentry_sdk.capture_exception()
 ```
 
+`sump serve` reads `SUMP_LISTEN=HOST:PORT` and accepts writes from anything that can reach it; bind to loopback (Docker Desktop on macOS reaches it through `host.docker.internal`) or the Docker bridge address on Linux.
+
 Project slugs contain 1–63 lowercase ASCII letters, numbers, dots, underscores, or hyphens and must begin and end with a letter or number. Sump rejects invalid slugs and caller-supplied `dsn` or `transport` options. When omitted, the Sentry `environment` defaults to `development`; pass an explicit value when another local environment label is useful. Sump also excludes stack-frame local variables by default to keep stored events and claim output compact; pass `include_local_variables=True` to opt into full locals. Storage failures propagate from synchronous capture calls rather than pretending an event was recorded.
 
 Sump stores message and error event envelopes, including attachments. Transactions, sessions, metrics, profiles, and check-ins are not collected.

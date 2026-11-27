@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sys
 from collections.abc import Sequence
 from typing import NoReturn
@@ -9,6 +10,7 @@ from typing import NoReturn
 from sump._claims import acknowledge_claim, claim_project
 from sump._instructions import integration_instructions
 from sump._sdk import capture_message
+from sump._server import make_server
 
 
 class _InstructionsAction(argparse.Action):
@@ -73,12 +75,25 @@ def create_parser() -> argparse.ArgumentParser:
         type=parse_context_json,
         help="Structured JSON object stored as Sentry context",
     )
+    commands.add_parser("serve", help="Accept envelopes over HTTP")
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the Sump command-line interface."""
-    arguments = create_parser().parse_args(argv)
+    parser = create_parser()
+    arguments = parser.parse_args(argv)
+    if arguments.command == "serve":
+        listen = os.environ.get("SUMP_LISTEN", "")
+        try:
+            server = make_server(listen)
+        except ValueError as error:
+            parser.error(str(error))
+        with server:
+            host, port = server.server_address
+            print(f"listening on {host}:{port}", file=sys.stderr, flush=True)
+            server.serve_forever()
+        return 0
     if arguments.command == "claim":
         result = claim_project(arguments.project)
     elif arguments.command == "acknowledge":

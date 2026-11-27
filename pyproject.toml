@@ -32,7 +32,10 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [dependency-groups]
-dev = ["ruff>=0.16.7"]
+dev = [
+    "hypothesis>=6.168.5",
+    "ruff>=0.16.7",
+]
 
 [tool.ruff]
 fix = true
