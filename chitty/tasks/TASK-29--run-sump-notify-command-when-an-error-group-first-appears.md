@@ -34,6 +34,10 @@ No property test: the behaviour is process and filesystem state across a small f
 - [ ] When the command exits non-zero or exceeds `NOTIFY_TIMEOUT_SECONDS`, a direct `sentry_sdk.capture_message` raises, the occurrence stays stored, and the next occurrence of that group retries the notification
 - [ ] `README.md` describes `SUMP_NOTIFY_COMMAND` and its JSON
 
+## Plan
+
+Add exclusive per-group notification markers after durable storage, run the configured argv with JSON stdin, clear markers on failure and acknowledgement, and cover concurrent writers, retries, claim cycles and configuration in tests and README.
+
 ## History
 
 - 2026-10-26 → todo
@@ -46,3 +50,4 @@ No property test: the behaviour is process and filesystem state across a small f
 - 2026-11-27T11:05:41Z golden-khaki-heron cold-read → todo
 - 2026-11-27T11:07:01Z golden-khaki-heron: changed description
 - 2026-11-27T12:45:16Z kind-umber-raven todo → doing
+- 2026-11-27T12:45:45Z kind-umber-raven: wrote the plan
