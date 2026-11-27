@@ -54,7 +54,7 @@ Regression test failed before the fix: whitespace hosts reached ThreadingHTTPSer
 
 ## Summary
 
-Implemented threaded HTTP envelope ingestion and the serve CLI, with network exposure guidance and integration and Hypothesis tests. make check passes; baseline tests failed because the server module did not exist.
+Addressed review feedback: malformed whitespace hosts fail with a SUMP_LISTEN error before binding. Added regression and CLI tests; make check passes.
 
 ## History
 
@@ -75,3 +75,4 @@ Implemented threaded HTTP envelope ingestion and the serve CLI, with network exp
 - 2026-11-27T11:48:06Z plucky-silver-urchin review → doing
 - 2026-11-27T11:49:36Z plucky-coral-yellowhammer: wrote the plan
 - 2026-11-27T11:50:10Z plucky-coral-yellowhammer: changed notes
+- 2026-11-27T11:50:27Z plucky-coral-yellowhammer: changed summary
