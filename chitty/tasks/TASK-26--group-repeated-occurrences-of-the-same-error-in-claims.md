@@ -32,6 +32,10 @@ No new property test: TASK-34 covers the key. Criterion 1's invariants are check
 - [ ] Regression tests: acknowledging a grouped claim retains all of its occurrences; after expiry, with a new occurrence also pending, the next claim regroups them all
 - [ ] `--instructions` describes `groups` and no longer contains "deduplicate"
 
+## Plan
+
+Select the oldest distinct keys while reading all pending envelopes, preserve version 1 metadata and acknowledgements, and construct version 2 groups in the shared response path. Update consumers and documentation, with coverage for mixed groups, legacy claims, acknowledgement and expiry.
+
 ## History
 
 - 2026-10-26 → todo
@@ -43,3 +47,4 @@ No new property test: TASK-34 covers the key. Criterion 1's invariants are check
 - 2026-11-27T11:05:39Z golden-khaki-heron cold-read → todo
 - 2026-11-27T11:07:03Z golden-khaki-heron: changed description
 - 2026-11-27T12:35:54Z eager-jade-kestrel todo → doing
+- 2026-11-27T12:36:20Z eager-jade-kestrel: wrote the plan
