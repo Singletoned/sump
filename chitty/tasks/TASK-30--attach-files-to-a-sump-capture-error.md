@@ -1,6 +1,6 @@
 ---
 title: Attach files to a `sump capture` error
-status: doing
+status: review
 labels:
   - cli
 priority: medium
@@ -44,3 +44,4 @@ Added repeatable attachment paths to capture, preserving basenames and binary by
 - 2026-11-27T11:59:15Z jolly-navy-crane todo → doing
 - 2026-11-27T11:59:41Z jolly-navy-crane: wrote the plan
 - 2026-11-27T12:00:56Z jolly-navy-crane: changed summary
+- 2026-11-27T12:01:11Z jolly-navy-crane doing → review
