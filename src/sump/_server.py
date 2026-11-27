@@ -74,7 +74,14 @@ class _Handler(BaseHTTPRequestHandler):
 def make_server(listen: str) -> ThreadingHTTPServer:
     """Parse HOST:PORT and bind a threaded HTTP server."""
     host, separator, port = listen.rpartition(":")
-    if not separator or not host or ":" in host or not port.isascii() or not port.isdecimal():
+    if (
+        not separator
+        or not host
+        or ":" in host
+        or any(char.isspace() or not char.isprintable() for char in host)
+        or not port.isascii()
+        or not port.isdecimal()
+    ):
         raise ValueError("SUMP_LISTEN must be HOST:PORT")
     normalized = port.lstrip("0") or "0"
     if len(normalized) > 5:
