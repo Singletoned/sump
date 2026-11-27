@@ -31,6 +31,10 @@ Add a regression test for warning-free context use and post-close capture, then 
 
 Regression test failed before the fix: the locked Sentry SDK raises DeprecationWarning on context entry.
 
+## Summary
+
+Sump now returns its own context manager, closing the initialized client on exit. Regression test confirms warning-free use and no stored events after exit; make check and make compatibility pass.
+
 ## History
 
 - 2026-10-26 → todo
@@ -43,3 +47,4 @@ Regression test failed before the fix: the locked Sentry SDK raises DeprecationW
 - 2026-11-27T11:36:26Z golden-khaki-adder todo → doing
 - 2026-11-27T11:36:51Z golden-khaki-adder: wrote the plan
 - 2026-11-27T11:37:08Z golden-khaki-adder: changed notes
+- 2026-11-27T11:38:05Z golden-khaki-adder: changed summary
