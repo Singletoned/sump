@@ -1,6 +1,6 @@
 ---
 title: Attach files to a `sump capture` error
-status: cold-read
+status: todo
 labels:
   - cli
 priority: medium
@@ -12,7 +12,7 @@ created: 2026-11-27
 
 Chitty's `make release` captures failures with `sump capture`, and passes the last 60 log lines in `--context-json` because the bridge cannot store a file. The full log lives in the checkout's `tmp/release/`, which can be cleaned away.
 
-Add a repeatable `--attach PATH` option to `sump capture` (`src/sump/cli.py`). Read each file's bytes at the argument boundary with an argparse `type=`, so a bad path fails before capture. Pass them to `capture_message` (`src/sump/_sdk.py`), which adds each one with `scope.add_attachment(bytes=..., filename=<basename>)` inside its isolation scope. Claims already return attachments as Base64 (`_attachment_record` in `src/sump/_claims.py`), and `sump show` (TASK-31) reuses that record.
+Add a repeatable `--attach PATH` option to `sump capture` (`src/sump/cli.py`). An argparse `type=` reads each file at the boundary and returns `(basename, bytes)`. It raises `ArgumentTypeError` on `OSError`, as `parse_context_json` does, so a bad path fails cleanly before capture. `capture_message` takes the list as a new parameter with no default. Pass them to `capture_message` (`src/sump/_sdk.py`), which adds each one with `scope.add_attachment(bytes=..., filename=<basename>)` inside its isolation scope. Claims already return attachments as Base64 (`_attachment_record` in `src/sump/_claims.py`), and `sump show` (TASK-31) reuses that record.
 
 Out of scope: Python SDK callers, who can already call `scope.add_attachment`, and size limits.
 
@@ -20,7 +20,7 @@ No property test: this passes files through to existing storage with no logic of
 
 ## Acceptance Criteria
 
-- [ ] `sump capture PROJECT --message M --context-json {} --attach a.log --attach b.txt` stores both files, and `sump claim PROJECT` returns their exact bytes and basenames in `attachments`
+- [ ] `sump capture PROJECT --message M --context-json {} --attach a.log --attach b.bin` (with `b.bin` holding non-UTF-8 bytes) stores both files, and `sump claim PROJECT` returns their exact bytes and basenames in `attachments`
 - [ ] An `--attach` path that does not exist or cannot be read exits non-zero before anything is captured, leaving no pending occurrence
 - [ ] `--instructions` (integration step 4) and `README.md` mention `--attach`
 
@@ -31,3 +31,5 @@ No property test: this passes files through to existing storage with no logic of
 - 2026-11-27T10:59:43Z golden-khaki-heron backlog → planning
 - 2026-11-27T11:01:56Z golden-khaki-heron: replaced notes; changed title, labels, priority, difficulty, description, acceptance criteria
 - 2026-11-27T11:01:56Z golden-khaki-heron planning → cold-read
+- 2026-11-27T11:04:26Z golden-khaki-heron: changed description, acceptance criteria
+- 2026-11-27T11:04:26Z golden-khaki-heron cold-read → todo
