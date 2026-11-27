@@ -1,6 +1,6 @@
 ---
 title: Attach files to a `sump capture` error
-status: doing
+status: review
 labels:
   - cli
 priority: medium
@@ -59,3 +59,4 @@ Added repeatable capture attachments and documentation. Strengthened the bad-pat
 - 2026-11-27T12:05:28Z vivid-bronze-toad: wrote the plan
 - 2026-11-27T12:06:30Z vivid-bronze-toad: changed notes
 - 2026-11-27T12:06:32Z vivid-bronze-toad: changed summary
+- 2026-11-27T12:06:48Z vivid-bronze-toad doing → review
