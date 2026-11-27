@@ -19,7 +19,7 @@ Make these changes in `src/sump/_claims.py`:
 - **Response.** Use `SCHEMA_VERSION = 2` in the claim and empty-claim responses, with `groups` replacing `occurrences`. Each group is `{group_key, count, first_captured_at, last_captured_at, occurrence_ids, occurrence}`. `count` is the number of occurrences in this claim. `occurrence` is today's record for the newest occurrence, by greatest filename. An empty claim has `"groups": []`. Build groups only in `_claim_response`, so redelivery, acknowledgement and expiry keep a single code path. Update the `claim_project` docstring.
 - **On disk.** Keep `claim.json` as it is under a new `CLAIM_METADATA_VERSION = 1`, which both the write and the check in `_read_active_claim` use. The acknowledgement response keeps `schema_version` 1.
 
-Update every consumer of `occurrences`: `tests/`, `scripts/smoke_installed.py`, `README.md` and `src/sump/_instructions.py`. In `PROJECT.md`, drop grouping and deduplication from the non-goals and the key features.
+Update every consumer of `occurrences`: `tests/`, `scripts/smoke_installed.py`, `README.md` and `src/sump/_instructions.py`. Reword the instructions in place with no net new lines, because TASK-31 uses the one spare line under the 65-line cap. In `PROJECT.md`, drop grouping and deduplication from the non-goals and the key features.
 
 Out of scope: `sump list` and `sump show` (TASK-31) stay per occurrence.
 
@@ -41,3 +41,4 @@ No new property test: TASK-34 covers the key. Criterion 1's invariants are check
 - 2026-11-27T11:02:14Z golden-khaki-heron planning → cold-read
 - 2026-11-27T11:05:39Z golden-khaki-heron: changed difficulty, dependencies, description, acceptance criteria
 - 2026-11-27T11:05:39Z golden-khaki-heron cold-read → todo
+- 2026-11-27T11:07:03Z golden-khaki-heron: changed description
