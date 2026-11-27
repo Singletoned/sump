@@ -38,6 +38,10 @@ No property test: the behaviour is process and filesystem state across a small f
 
 Add exclusive per-group notification markers after durable storage, run the configured argv with JSON stdin, clear markers on failure and acknowledgement, and cover concurrent writers, retries, claim cycles and configuration in tests and README.
 
+## Notes
+
+Baseline verification: notification tests fail against the original registry and claims implementation; the completed implementation passes make check (80 tests). The first format run reported a lint error, fixed before rerunning format and checks.
+
 ## History
 
 - 2026-10-26 → todo
@@ -51,3 +55,4 @@ Add exclusive per-group notification markers after durable storage, run the conf
 - 2026-11-27T11:07:01Z golden-khaki-heron: changed description
 - 2026-11-27T12:45:16Z kind-umber-raven todo → doing
 - 2026-11-27T12:45:45Z kind-umber-raven: wrote the plan
+- 2026-11-27T12:47:40Z kind-umber-raven: changed notes
