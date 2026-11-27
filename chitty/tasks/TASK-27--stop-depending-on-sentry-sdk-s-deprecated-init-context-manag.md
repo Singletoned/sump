@@ -1,6 +1,6 @@
 ---
 title: Stop depending on sentry_sdk's deprecated init context manager
-status: todo
+status: planning
 labels:
   - sdk
 priority: high
@@ -25,3 +25,4 @@ Backlog.md ID: TASK-27
 
 - 2026-10-26 → todo
 - 2026-11-27T10:42:02Z able-violet-heron: imported task
+- 2026-11-27T10:59:37Z golden-khaki-heron todo → planning
