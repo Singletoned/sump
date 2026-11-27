@@ -39,7 +39,7 @@ The strengthened bad-path test fails at the merge base because argparse reports 
 
 ## Summary
 
-Added repeatable attachment paths to capture, preserving basenames and binary bytes through claims; documented the option and tested missing and unreadable paths. make check passes (62 tests). The new attachment and instruction tests failed before implementation.
+Added repeatable capture attachments and documentation. Strengthened the bad-path test after review to require the underlying file-reading errors; verified it fails at the merge base and passes with the implementation. make check passes (62 tests).
 
 ## History
 
@@ -58,3 +58,4 @@ Added repeatable attachment paths to capture, preserving basenames and binary by
 - 2026-11-27T12:03:27Z vivid-dusky-stoat review → doing
 - 2026-11-27T12:05:28Z vivid-bronze-toad: wrote the plan
 - 2026-11-27T12:06:30Z vivid-bronze-toad: changed notes
+- 2026-11-27T12:06:32Z vivid-bronze-toad: changed summary
