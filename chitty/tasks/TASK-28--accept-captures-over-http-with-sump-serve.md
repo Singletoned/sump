@@ -62,7 +62,7 @@ Regression test for invalid hostname syntax fails before the fix: bad/host reach
 
 ## Summary
 
-Addressed review feedback: malformed whitespace hosts fail with a SUMP_LISTEN error before binding. Added regression and CLI tests; make check passes.
+Validated listen hostnames before binding, including slash and invalid DNS labels. Regression failed before the fix; make check passes.
 
 ## History
 
@@ -89,3 +89,4 @@ Addressed review feedback: malformed whitespace hosts fail with a SUMP_LISTEN er
 - 2026-11-27T11:53:22Z brisk-umber-gannet review → doing
 - 2026-11-27T11:55:04Z eager-zinc-crane: wrote the plan
 - 2026-11-27T11:55:20Z eager-zinc-crane: changed notes
+- 2026-11-27T11:55:47Z eager-zinc-crane: changed summary
