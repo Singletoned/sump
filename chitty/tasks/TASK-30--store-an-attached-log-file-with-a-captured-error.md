@@ -1,6 +1,6 @@
 ---
 title: Store an attached log file with a captured error
-status: backlog
+status: planning
 created: 2026-11-27
 ---
 
@@ -18,3 +18,4 @@ Suggestion origin: chitty
 
 - 2026-11-27T10:59:25Z golden-khaki-heron → backlog
 - 2026-11-27T10:59:26Z golden-khaki-heron: changed notes
+- 2026-11-27T10:59:43Z golden-khaki-heron backlog → planning
