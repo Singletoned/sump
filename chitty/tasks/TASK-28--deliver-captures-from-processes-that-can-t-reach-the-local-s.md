@@ -1,6 +1,6 @@
 ---
 title: Deliver captures from processes that can't reach the local store
-status: todo
+status: planning
 labels:
   - transport
 priority: medium
@@ -26,3 +26,4 @@ Backlog.md ID: TASK-28
 
 - 2026-10-26 → todo
 - 2026-11-27T10:42:02Z able-violet-heron: imported task
+- 2026-11-27T10:59:39Z golden-khaki-heron todo → planning
