@@ -38,7 +38,7 @@ Out of scope: the client transport (TASK-33), TLS, authentication and daemonizin
 
 ## Plan
 
-Implement the HTTP ingestion boundary and threaded server, wire the required listen setting into the CLI, and document network exposure. Add integration and property tests for ingestion, routing, storage failures, and listen validation; run formatting and checks.
+Add a regression test proving whitespace in the listen host fails before binding, then validate host syntax at the configuration boundary and run the project checks.
 
 ## Notes
 
@@ -71,3 +71,4 @@ Implemented threaded HTTP envelope ingestion and the serve CLI, with network exp
 - 2026-11-27T11:45:22Z lively-umber-badger doing → review
 - 2026-11-27T11:48:06Z plucky-silver-urchin: changed acceptance criteria, notes
 - 2026-11-27T11:48:06Z plucky-silver-urchin review → doing
+- 2026-11-27T11:49:36Z plucky-coral-yellowhammer: wrote the plan
