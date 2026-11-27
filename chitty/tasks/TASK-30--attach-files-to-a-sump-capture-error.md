@@ -35,6 +35,8 @@ Review failed (tests): The bad-path test also passes without attachment support,
 2: fail - The same merge-base test run passes `test_capture_rejects_unreadable_attachment_before_capture`: argparse rejects the unknown option and includes the path in its error, satisfying the current assertions. Assert a file-reading error rather than merely the path, and verify the test fails at the merge base while still checking no occurrence is captured.
 3: pass - `README.md` and integration step 4 mention `--attach`; the merge-base test run fails `test_instructions_need_no_project_and_cover_the_agent_workflow` because the instructions lack it.
 
+The strengthened bad-path test fails at the merge base because argparse reports an unrecognized option rather than a file-reading error; it passes with attachment support. Both missing files and directory paths are checked, with no pending occurrence.
+
 ## Summary
 
 Added repeatable attachment paths to capture, preserving basenames and binary bytes through claims; documented the option and tested missing and unreadable paths. make check passes (62 tests). The new attachment and instruction tests failed before implementation.
@@ -55,3 +57,4 @@ Added repeatable attachment paths to capture, preserving basenames and binary by
 - 2026-11-27T12:03:27Z vivid-dusky-stoat: changed acceptance criteria, notes
 - 2026-11-27T12:03:27Z vivid-dusky-stoat review → doing
 - 2026-11-27T12:05:28Z vivid-bronze-toad: wrote the plan
+- 2026-11-27T12:06:30Z vivid-bronze-toad: changed notes
