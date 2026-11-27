@@ -1,6 +1,6 @@
 ---
 title: Attach files to a `sump capture` error
-status: review
+status: doing
 labels:
   - cli
 priority: medium
@@ -28,6 +28,13 @@ No property test: this passes files through to existing storage with no logic of
 
 Add boundary parsing for repeatable file attachments, pass the bytes and basenames into the SDK isolation scope, cover capture and error paths with CLI tests, and document the option in integration instructions and README.
 
+## Notes
+
+Review failed (tests): The bad-path test also passes without attachment support, so it does not establish the required boundary behavior.
+1: pass - `make check` passes; applying the branch tests at the merge base and running `uv run python -m unittest discover -s tests -p test_cli.py` fails `test_capture_attaches_files_and_claim_returns_exact_bytes` with unrecognized `--attach`.
+2: fail - The same merge-base test run passes `test_capture_rejects_unreadable_attachment_before_capture`: argparse rejects the unknown option and includes the path in its error, satisfying the current assertions. Assert a file-reading error rather than merely the path, and verify the test fails at the merge base while still checking no occurrence is captured.
+3: pass - `README.md` and integration step 4 mention `--attach`; the merge-base test run fails `test_instructions_need_no_project_and_cover_the_agent_workflow` because the instructions lack it.
+
 ## Summary
 
 Added repeatable attachment paths to capture, preserving basenames and binary bytes through claims; documented the option and tested missing and unreadable paths. make check passes (62 tests). The new attachment and instruction tests failed before implementation.
@@ -45,3 +52,5 @@ Added repeatable attachment paths to capture, preserving basenames and binary by
 - 2026-11-27T11:59:41Z jolly-navy-crane: wrote the plan
 - 2026-11-27T12:00:56Z jolly-navy-crane: changed summary
 - 2026-11-27T12:01:11Z jolly-navy-crane doing → review
+- 2026-11-27T12:03:27Z vivid-dusky-stoat: changed acceptance criteria, notes
+- 2026-11-27T12:03:27Z vivid-dusky-stoat review → doing
