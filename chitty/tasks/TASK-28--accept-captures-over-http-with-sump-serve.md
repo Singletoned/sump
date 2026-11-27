@@ -50,6 +50,8 @@ Review failed (tests): malformed host syntax is not covered and reaches binding 
 3: pass - `make check` passes `test_rejected_requests_do_not_store`; the merge-base test run fails on the missing server module.
 4: fail - `SUMP_LISTEN=' :0' uv run python -m sump.cli serve` reaches `socket.bind` and exits with `socket.gaierror`, without naming `SUMP_LISTEN`. Validate malformed hosts before binding and add a test covering whitespace in the host and checking that binding is not attempted.
 
+Regression test failed before the fix: whitespace hosts reached ThreadingHTTPServer. Decided: reject whitespace and non-printable host characters before binding, while leaving hostname resolution to the operating system.
+
 ## Summary
 
 Implemented threaded HTTP envelope ingestion and the serve CLI, with network exposure guidance and integration and Hypothesis tests. make check passes; baseline tests failed because the server module did not exist.
@@ -72,3 +74,4 @@ Implemented threaded HTTP envelope ingestion and the serve CLI, with network exp
 - 2026-11-27T11:48:06Z plucky-silver-urchin: changed acceptance criteria, notes
 - 2026-11-27T11:48:06Z plucky-silver-urchin review → doing
 - 2026-11-27T11:49:36Z plucky-coral-yellowhammer: wrote the plan
+- 2026-11-27T11:50:10Z plucky-coral-yellowhammer: changed notes
