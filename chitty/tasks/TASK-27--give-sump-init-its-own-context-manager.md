@@ -1,6 +1,6 @@
 ---
 title: Give `sump.init` its own context manager
-status: doing
+status: review
 labels:
   - sdk
 priority: high
@@ -48,3 +48,4 @@ Sump now returns its own context manager, closing the initialized client on exit
 - 2026-11-27T11:36:51Z golden-khaki-adder: wrote the plan
 - 2026-11-27T11:37:08Z golden-khaki-adder: changed notes
 - 2026-11-27T11:38:05Z golden-khaki-adder: changed summary
+- 2026-11-27T11:38:21Z golden-khaki-adder doing → review
