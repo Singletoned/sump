@@ -1,6 +1,6 @@
 ---
 title: Accept captures over HTTP with `sump serve`
-status: todo
+status: doing
 labels:
   - transport
   - cli
@@ -46,3 +46,4 @@ Out of scope: the client transport (TASK-33), TLS, authentication and daemonizin
 - 2026-11-27T11:02:57Z golden-khaki-heron: changed description
 - 2026-11-27T11:06:03Z golden-khaki-heron: changed description, acceptance criteria
 - 2026-11-27T11:06:03Z golden-khaki-heron cold-read → todo
+- 2026-11-27T11:42:02Z lively-umber-badger todo → doing
