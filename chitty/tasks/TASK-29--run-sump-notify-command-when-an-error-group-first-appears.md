@@ -1,6 +1,6 @@
 ---
 title: Run `SUMP_NOTIFY_COMMAND` when an error group first appears
-status: review
+status: done
 labels:
   - notifications
 priority: medium
@@ -29,10 +29,10 @@ No property test: the behaviour is process and filesystem state across a small f
 
 ## Acceptance Criteria
 
-- [ ] With `SUMP_NOTIFY_COMMAND` set to a script that appends its stdin to a file, capturing one error three times (including from concurrent writer processes, using `multiprocessing`) runs the command once with the documented JSON; an error in a different group runs it again
-- [ ] After the claim containing a group is acknowledged, the next occurrence of that group notifies again
-- [ ] When the command exits non-zero or exceeds `NOTIFY_TIMEOUT_SECONDS`, a direct `sentry_sdk.capture_message` raises, the occurrence stays stored, and the next occurrence of that group retries the notification
-- [ ] `README.md` describes `SUMP_NOTIFY_COMMAND` and its JSON
+- [x] With `SUMP_NOTIFY_COMMAND` set to a script that appends its stdin to a file, capturing one error three times (including from concurrent writer processes, using `multiprocessing`) runs the command once with the documented JSON; an error in a different group runs it again
+- [x] After the claim containing a group is acknowledged, the next occurrence of that group notifies again
+- [x] When the command exits non-zero or exceeds `NOTIFY_TIMEOUT_SECONDS`, a direct `sentry_sdk.capture_message` raises, the occurrence stays stored, and the next occurrence of that group retries the notification
+- [x] `README.md` describes `SUMP_NOTIFY_COMMAND` and its JSON
 
 ## Plan
 
@@ -41,6 +41,12 @@ Add exclusive per-group notification markers after durable storage, run the conf
 ## Notes
 
 Baseline verification: notification tests fail against the original registry and claims implementation; the completed implementation passes make check (80 tests). The first format run reported a lint error, fixed before rerunning format and checks.
+
+Reviewed: complete diff inspected; `make check` passes 80 tests.
+1: pass - `test_concurrent_groups_and_acknowledgement` passes; applying tests to merge-base and running `python -m unittest discover -s tests -p test_notifications.py` fails with missing notification output.
+2: pass - the same test passes; removing marker cleanup in a temporary worktree makes it fail with `AssertionError: 2 != 3`.
+3: pass - `test_failed_command_retries_and_keeps_occurrences` passes; on merge-base with the timeout constant supplied, both subtests fail with `CalledProcessError not raised` and `TimeoutExpired not raised`.
+4: pass - `README.md` documents the command, JSON fields, timeout, retries and acknowledgement cycle.
 
 ## Summary
 
@@ -62,3 +68,5 @@ Implemented exclusive group notification hooks, acknowledgement reset, retry on 
 - 2026-11-27T12:47:40Z kind-umber-raven: changed notes
 - 2026-11-27T12:47:43Z kind-umber-raven: changed summary
 - 2026-11-27T12:48:12Z kind-umber-raven doing → review
+- 2026-11-27T13:17:40Z nimble-navy-heron: changed notes; ticked acceptance criteria
+- 2026-11-27T13:17:40Z nimble-navy-heron review → done
