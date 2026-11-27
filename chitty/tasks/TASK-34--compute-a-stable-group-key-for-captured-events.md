@@ -1,6 +1,6 @@
 ---
 title: Compute a stable group key for captured events
-status: doing
+status: review
 labels:
   - claims
 priority: medium
@@ -52,3 +52,4 @@ Implemented deterministic event grouping with exception, message and fingerprint
 - 2026-11-27T12:28:21Z golden-teal-puffin: changed notes; wrote the plan
 - 2026-11-27T12:30:04Z golden-teal-puffin: changed notes
 - 2026-11-27T12:30:53Z golden-teal-puffin: changed summary
+- 2026-11-27T12:31:19Z golden-teal-puffin doing → review
