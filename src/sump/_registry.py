@@ -1,7 +1,10 @@
 """Durable filesystem storage for captured Sentry envelopes."""
 
 import fcntl
+import json
 import os
+import shlex
+import subprocess
 import uuid
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -12,9 +15,14 @@ from pathlib import Path
 from platformdirs import user_state_path
 from sentry_sdk.envelope import Envelope
 
+from sump._events import summarize_event
+from sump._grouping import group_key
+
 STATE_DIRECTORY_ENVIRONMENT_VARIABLE = "SUMP_STATE_DIR"
 DIRECTORY_MODE = 0o700
 FILE_MODE = 0o600
+NOTIFY_TIMEOUT_SECONDS = 10
+NOTIFY_COMMAND_ENVIRONMENT_VARIABLE = "SUMP_NOTIFY_COMMAND"
 
 
 class RegistryCorruptionError(ValueError):
@@ -35,6 +43,7 @@ class ProjectPaths:
     claimed: Path
     acknowledged: Path
     expired: Path
+    notified: Path
 
 
 def resolve_state_root() -> Path:
@@ -66,6 +75,7 @@ def project_paths(root: Path, project: str) -> ProjectPaths:
         claimed=project_directory / "claimed",
         acknowledged=project_directory / "acknowledged",
         expired=project_directory / "expired",
+        notified=project_directory / "notified",
     )
 
 
@@ -119,7 +129,8 @@ class ProjectRegistry:
 
     def store(self, envelope: Envelope) -> Path | None:
         """Store an event envelope durably, or ignore a non-event envelope."""
-        if envelope.get_event() is None:
+        event = envelope.get_event()
+        if event is None:
             return None
 
         self._ensure_directories()
@@ -139,7 +150,53 @@ class ProjectRegistry:
 
         os.replace(temporary_path, pending_path)
         _fsync_directory(self.paths.pending)
+        self._notify(event, filename)
         return pending_path
+
+    def _notify(self, event: dict, filename: str) -> None:
+        command = os.environ.get(NOTIFY_COMMAND_ENVIRONMENT_VARIABLE)
+        if command is None:
+            return
+        if not command.strip():
+            raise ValueError(f"{NOTIFY_COMMAND_ENVIRONMENT_VARIABLE} must not be empty")
+        argv = shlex.split(command)
+        if not argv:
+            raise ValueError(f"{NOTIFY_COMMAND_ENVIRONMENT_VARIABLE} must not be empty")
+        key = group_key(event)
+        summary = summarize_event(event)
+        _ensure_private_directory(self.paths.notified)
+        marker = self.paths.notified / key
+        try:
+            descriptor = os.open(marker, os.O_WRONLY | os.O_CREAT | os.O_EXCL, FILE_MODE)
+        except FileExistsError:
+            return
+        os.close(descriptor)
+        timestamp, occurrence_id = filename.removesuffix(".envelope").rsplit("-", 1)
+        captured_at = (
+            datetime.strptime(timestamp, "%Y%m%dT%H%M%S.%fZ")
+            .replace(tzinfo=timezone.utc)
+            .isoformat()
+            .replace("+00:00", "Z")
+        )
+        payload = {
+            "schema_version": 1,
+            "project": self.paths.project.name,
+            "group_key": key,
+            "occurrence_id": occurrence_id,
+            "captured_at": captured_at,
+            "summary": summary,
+        }
+        try:
+            subprocess.run(
+                argv,
+                input=json.dumps(payload),
+                text=True,
+                check=True,
+                timeout=NOTIFY_TIMEOUT_SECONDS,
+            )
+        except Exception:
+            marker.unlink(missing_ok=True)
+            raise
 
     def _ensure_directories(self) -> None:
         for directory in (

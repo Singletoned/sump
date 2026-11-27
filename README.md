@@ -215,6 +215,25 @@ Acknowledgement documents contain `schema_version`, `project`, `claim_id`, and t
 
 Successful claim and acknowledgement commands reserve stdout for JSON; `sump --instructions` writes Markdown. Invalid input, malformed registry data, permission failures, stale claims, and storage failures exit non-zero with a traceback on stderr.
 
+## Notifications
+
+Set `SUMP_NOTIFY_COMMAND` in the process storing events (the application or
+`sump serve`) to run a notification command once per error group until its claim
+is acknowledged. The command is split like shell arguments but runs without a
+shell. Empty values are rejected. It receives a JSON object on standard input:
+
+```json
+{"schema_version": 1, "project": "example", "group_key": "<sha256>",
+ "occurrence_id": "<uuid>", "captured_at": "2026-01-01T00:00:00Z",
+ "summary": "Error description"}
+```
+
+The command has ten seconds to finish. A non-zero exit or timeout raises a
+storage error while retaining the occurrence; the next occurrence retries.
+Occurrences captured while a claim is open do not notify again until after
+acknowledgement. Direct captures propagate failures; integrations such as
+logging may swallow them.
+
 ## Registry storage and security
 
 The default registry root is selected by `platformdirs`:

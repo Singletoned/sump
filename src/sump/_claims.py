@@ -398,6 +398,8 @@ def _acknowledge_claim_locked(
     os.replace(active_path, acknowledged_path)
     _fsync_directory(registry.paths.claimed)
     _fsync_directory(registry.paths.acknowledged)
+    for group in active_claim["groups"]:
+        (registry.paths.notified / group["group_key"]).unlink(missing_ok=True)
     return _acknowledgement_response(project, claim_id)
 
 
