@@ -1,6 +1,6 @@
 ---
 title: Group repeated occurrences of the same error in claims
-status: doing
+status: review
 labels:
   - claims
 priority: medium
@@ -61,3 +61,4 @@ Claims return oldest-first error groups with all matching pending occurrences an
 - 2026-11-27T12:37:55Z eager-jade-kestrel: changed notes
 - 2026-11-27T12:40:14Z eager-jade-kestrel: changed notes
 - 2026-11-27T12:40:19Z eager-jade-kestrel: changed summary
+- 2026-11-27T12:40:33Z eager-jade-kestrel doing → review
