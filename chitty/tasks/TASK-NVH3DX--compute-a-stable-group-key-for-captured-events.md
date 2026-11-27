@@ -1,0 +1,35 @@
+---
+title: Compute a stable group key for captured events
+status: todo
+labels:
+  - claims
+priority: medium
+difficulty: low
+created: 2026-11-27
+provisional: true
+---
+
+## Description
+
+Grouping claims (TASK-26) and notifications (TASK-29) both need a key that identifies "the same error". Add a pure function `group_key(event) -> str` in a new `src/sump/_grouping.py` (stub it first), and add `hypothesis` to the `dev` dependency group.
+
+The key is the SHA-256 hex digest of `json.dumps(parts)`, which makes it safe to use as a filename. `parts` is:
+- `event["fingerprint"]`, when it is a non-empty list, with each `"{{ default }}"` entry replaced by the default string. Callers set it with `scope.fingerprint`.
+- Otherwise, `[default]`.
+
+The default string is built as follows:
+- For an exception, take the last entry in `event["exception"]["values"]` (sentry-sdk orders them oldest first). The string is its `type` plus the `module` (or, failing that, `filename`) and `function` of the last frame in its `stacktrace.frames` with a truthy `in_app`, falling back to the last frame. When the entry has no stacktrace, the string is the type alone. Line numbers are left out, so edits do not split groups.
+- For a message, use `event["logentry"]["message"]` (the unformatted template, so parameters do not split groups), falling back to `event["message"]`.
+- An event with neither raises `ValueError`.
+
+Out of scope: using the key, which TASK-26 and TASK-29 do.
+
+## Acceptance Criteria
+
+- [ ] Hypothesis property tests: `group_key` is unchanged when `event_id`, timestamps, line numbers, the exception value or contexts vary, and changes when the exception type or the last in-app frame's module or function changes
+- [ ] A fingerprint of `["{{ default }}"]` gives the same key as no fingerprint, a custom fingerprint gives a different key, and an empty list counts as absent
+- [ ] An event with neither an exception nor a message raises `ValueError`
+
+## History
+
+- 2026-11-27T11:05:14Z golden-khaki-heron → todo
