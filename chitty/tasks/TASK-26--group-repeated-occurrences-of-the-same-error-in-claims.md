@@ -1,6 +1,6 @@
 ---
 title: Group repeated occurrences of the same error in claims
-status: review
+status: done
 labels:
   - claims
 priority: medium
@@ -42,6 +42,12 @@ Decided: inspection schema remains version 1 independently of claim responses, b
 
 Before-change checks: the mixed-group test fails with KeyError groups against the previous claims module; the instructions test fails against the previous instructions module. Regression coverage exercises version 1 metadata, acknowledgement retention and expiry regrouping.
 
+Reviewed: `make check` and `make smoke` pass.
+1: pass - mixed-group and limit test passes; running `test_claims.ClaimTests.test_groups_include_late_repeats_beyond_group_limit` against merge-base code fails with `KeyError: 'groups'`.
+2: pass - version 1 metadata redelivery and acknowledgement test and expiry tests pass; `test_claims.ClaimTests.test_version_one_metadata_redelivers_and_acknowledges_all_group_members` against merge-base code fails with `KeyError: 'groups'`. Metadata format and expiry path remain compatible.
+3: pass - grouped acknowledgement retention and expiry regrouping regression tests pass in `make check`.
+4: pass - instructions test passes; `test_cli.CommandLineTests.test_instructions_need_no_project_and_cover_the_agent_workflow` against merge-base code fails because `"groups": []` is absent.
+
 ## Summary
 
 Claims return oldest-first error groups with all matching pending occurrences and version 2 responses. Version 1 claim metadata and acknowledgements remain compatible; list and show retain their schema. Updated documentation, instructions, consumers and regression coverage. make check and make smoke passed.
@@ -62,3 +68,5 @@ Claims return oldest-first error groups with all matching pending occurrences an
 - 2026-11-27T12:40:14Z eager-jade-kestrel: changed notes
 - 2026-11-27T12:40:19Z eager-jade-kestrel: changed summary
 - 2026-11-27T12:40:33Z eager-jade-kestrel doing → review
+- 2026-11-27T12:43:39Z mellow-coral-wren: changed notes
+- 2026-11-27T12:43:39Z mellow-coral-wren review → done
