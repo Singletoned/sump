@@ -38,7 +38,7 @@ Out of scope: the client transport (TASK-33), TLS, authentication and daemonizin
 
 ## Plan
 
-Add a regression test proving whitespace in the listen host fails before binding, then validate host syntax at the configuration boundary and run the project checks.
+Add a failing regression for slash and other invalid hostname syntax before binding, validate IPv4 and hostname syntax at the configuration boundary, then run checks and hand off for review.
 
 ## Notes
 
@@ -85,3 +85,4 @@ Addressed review feedback: malformed whitespace hosts fail with a SUMP_LISTEN er
 - 2026-11-27T11:50:39Z plucky-coral-yellowhammer doing → review
 - 2026-11-27T11:53:22Z brisk-umber-gannet: changed acceptance criteria, notes
 - 2026-11-27T11:53:22Z brisk-umber-gannet review → doing
+- 2026-11-27T11:55:04Z eager-zinc-crane: wrote the plan
