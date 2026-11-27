@@ -1,6 +1,6 @@
 ---
 title: Add read-only `sump list` and `sump show` commands
-status: todo
+status: doing
 labels:
   - cli
 priority: medium
@@ -45,3 +45,4 @@ No property test: `summarize_event` handles a small fixed set of event shapes, e
 - 2026-11-27T11:04:58Z golden-khaki-heron: changed description, acceptance criteria
 - 2026-11-27T11:04:58Z golden-khaki-heron cold-read → todo
 - 2026-11-27T11:07:00Z golden-khaki-heron: changed description
+- 2026-11-27T12:09:51Z kind-pearl-falcon todo → doing
