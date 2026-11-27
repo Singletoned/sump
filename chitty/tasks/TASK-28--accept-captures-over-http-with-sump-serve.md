@@ -58,6 +58,8 @@ Review failed (tests): malformed host syntax still reaches binding; the earlier 
 3: pass - `make check` passes the rejected request test; the merge-base test run fails on the missing server module.
 4: fail - `SUMP_LISTEN='bad/host:0' .venv/bin/python -m sump.cli serve` reaches `socket.bind` and reports `socket.gaierror` without naming `SUMP_LISTEN`. A slash is not valid in an IPv4 address or hostname. Validate malformed host syntax before binding and add a test asserting no bind and an error naming the variable; the earlier review raised the same issue for whitespace hosts.
 
+Regression test for invalid hostname syntax fails before the fix: bad/host reaches ThreadingHTTPServer. Decided: accept ASCII DNS hostname labels with an optional trailing dot, because the specified host is an IPv4 address or hostname and DNS labels exclude slash and other punctuation.
+
 ## Summary
 
 Addressed review feedback: malformed whitespace hosts fail with a SUMP_LISTEN error before binding. Added regression and CLI tests; make check passes.
@@ -86,3 +88,4 @@ Addressed review feedback: malformed whitespace hosts fail with a SUMP_LISTEN er
 - 2026-11-27T11:53:22Z brisk-umber-gannet: changed acceptance criteria, notes
 - 2026-11-27T11:53:22Z brisk-umber-gannet review → doing
 - 2026-11-27T11:55:04Z eager-zinc-crane: wrote the plan
+- 2026-11-27T11:55:20Z eager-zinc-crane: changed notes
