@@ -1,18 +1,22 @@
 format = 1
+prefix = "TASK"
 default_context = "tasks"
 project = "sump"
-chitty_version = "0.9.0"
+chitty_version = "0.12.0"
+workflow = "runner"
 autocommit = true
 review = true
+
 # autoformat = "taidy format" # run on every written task file
 setup = "make setup"
 check = "make check"
 # Print-mode Pi, without its interface or extensions, as in Chitty's own config.
 agent_command = "pi -p --no-extensions --no-skills --skill ~/.pi/agent/skills/python-dev {prompt}"
+
 work_model = "openai-codex/gpt-6.1-terra" # default for work sessions
 review_model = "openai-codex/gpt-6.1-terra" # default for review sessions
 # rebase_model = "provider/model" # default for rebase sessions when the command has no model
-workflow = "runner"
+
 archive = "move" # or "delete"; retain completed files or delete them
 
 [contexts.tasks]
