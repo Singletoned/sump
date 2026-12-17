@@ -1,8 +1,9 @@
 ---
 title: 'Tidy the top level: move planning documents to docs/'
-status: to-plan
+status: planning
 labels:
   - epic:public-repo
+  - owner:plan-loop
 priority: medium
 created: 2026-12-17
 moved_from: TASK-Q2T82R
@@ -29,3 +30,5 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T18:46:25Z friendly-dusky-dormouse backlog → to-plan
 - 2026-12-17T18:46:50Z friendly-dusky-dormouse: changed description
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-Q2T82R
+- 2026-12-17T19:05:56Z plan-loop: changed owner
+- 2026-12-17T19:05:56Z plan-loop to-plan → planning
