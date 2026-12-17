@@ -1,6 +1,6 @@
 ---
 title: 'README demo: show a real capture-and-claim run first'
-status: todo
+status: done
 labels:
   - epic:public-repo
   - untestable
@@ -37,6 +37,22 @@ Out of scope: rewriting other README sections, badges, the GitHub About box, and
 - [ ] `grep -n '^## ' README.md` lists `Demo`, `Install` and `Quick start` first, in that order, and `Development` straight before `Releasing`; no `make` command or "Repository tickets" text remains above `Development`.
 - [ ] The demo block shows `sump.init`, a raised exception, and `sump list`, `sump claim` and `sump acknowledge` with real output.
 
+## Plan
+
+Record an isolated real capture, list, claim and acknowledgement; reorganize the README and ignore demo state; verify headings and project checks.
+
+## Notes
+
+### 2026-12-17T21:26:06Z tidy-indigo-crane
+
+Reviewed: README demo and development section verified; `make check` passed (89 tests).
+1: pass - `grep -n '^## ' README.md` confirms heading order; diff confirms development content moved intact below all other sections.
+2: pass - Ran the documented capture, list, claim and acknowledgement in an isolated temporary directory; list showed the RuntimeError, claim returned one group and an ID, and acknowledgement returned true for that ID.
+
+## Summary
+
+Added a real isolated capture-and-claim transcript, reorganized README sections, and ignored demo state. Verified the recorded commands, heading order, and make check.
+
 ## History
 
 - 2026-12-17T18:45:25Z friendly-dusky-dormouse → backlog
@@ -56,3 +72,12 @@ Out of scope: rewriting other README sections, badges, the GitHub About box, and
 - 2026-12-17T19:27:37Z plan-loop: changed description, acceptance criteria
 - 2026-12-17T19:27:59Z plan-loop: changed owner
 - 2026-12-17T20:40:22Z human to-approve → todo
+- 2026-12-17T21:22:05Z nimble-amber-lapwing todo → doing
+- 2026-12-17T21:22:23Z nimble-amber-lapwing: ran work with agent_command
+- 2026-12-17T21:22:35Z nimble-amber-lapwing: wrote the plan
+- 2026-12-17T21:23:28Z nimble-amber-lapwing: changed summary
+- 2026-12-17T21:24:06Z nimble-amber-lapwing: changed owner
+- 2026-12-17T21:24:06Z nimble-amber-lapwing doing → review
+- 2026-12-17T21:25:26Z tidy-indigo-crane: ran review with agent_command
+- 2026-12-17T21:26:06Z tidy-indigo-crane: changed notes
+- 2026-12-17T21:26:06Z tidy-indigo-crane review → done
