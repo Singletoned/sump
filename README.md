@@ -1,6 +1,6 @@
 # Sump
 
-Sump records Python Sentry SDK errors in a private machine-local registry for coding agents to collect during local development. It replaces Sentry's network transport; it is not a production monitoring service and does not send events to hosted or self-hosted Sentry.
+A Sentry SDK transport that records Python errors in a machine-local registry for coding agents to collect. It replaces Sentry's network transport; it is not a production monitoring service and does not send events to hosted or self-hosted Sentry.
 
 ## Compatibility and installation
 
