@@ -1,6 +1,6 @@
 ---
 title: Claim group `variants` list distinct errors and tags
-status: todo
+status: done
 labels:
   - claims
 priority: medium
@@ -41,11 +41,34 @@ Out of scope: compact claim output (TASK-44, which reshapes the same group recor
 
   A: list the distinct exception values and tags in each group, with counts, and document `scope.fingerprint` in the README.
 
+## Plan
+
+Build ordered summary-and-tags variants from group events, validate tags, add property and claim integration tests, and update claim documentation and instructions. Run formatting and checks before handoff.
+
 ## Notes
 
 ### 2026-12-17T18:45:24Z friendly-dusky-dormouse
 
 Suggestion origin: circuitry
+
+### 2026-12-17T20:46:49Z daring-russet-kestrel
+
+Before implementation, uv run python -m unittest tests.test_claims fails: event_variants cannot be imported. The project setup uses the configured shared uv environment rather than a local .venv.
+
+### 2026-12-17T20:46:59Z daring-russet-kestrel
+
+Before wiring variants into claims, the integration test fails with KeyError: variants; the property and invalid-tags tests pass against the new pure function.
+
+### 2026-12-17T20:50:48Z youthful-russet-otter
+
+Reviewed: implementation and complete diff meet the criteria.
+1: pass - `make check` passes; on the base, `uv run python -m unittest tests.test_claims.VariantTests` fails to import `event_variants`. With the implementation and a count-increment fault, the property test fails with `AssertionError: 1 != 2`.
+2: pass - `make check` passes the claim integration test; on the base, `uv run python -m unittest tests.test_claims.ClaimTests.test_claim_includes_distinct_group_variants` fails with `KeyError: 'variants'`.
+3: pass - inspected README and instructions; `make check` passes all 83 tests, including the instructions line cap.
+
+## Summary
+
+Claim groups now include first-seen summary and tags variants with counts; invalid tags fail explicitly. Added property and CLI integration tests, fingerprint guidance, and agent instructions. make check passes (83 tests).
 
 ## History
 
@@ -66,3 +89,14 @@ Suggestion origin: circuitry
 - 2026-12-17T19:10:22Z plan-loop cold-read → to-approve
 - 2026-12-17T19:10:43Z plan-loop: changed owner
 - 2026-12-17T20:39:10Z human to-approve → todo
+- 2026-12-17T20:45:50Z daring-russet-kestrel todo → doing
+- 2026-12-17T20:46:09Z daring-russet-kestrel: ran work with agent_command
+- 2026-12-17T20:46:17Z daring-russet-kestrel: wrote the plan
+- 2026-12-17T20:46:49Z daring-russet-kestrel: changed notes
+- 2026-12-17T20:46:59Z daring-russet-kestrel: changed notes
+- 2026-12-17T20:47:36Z daring-russet-kestrel: changed summary
+- 2026-12-17T20:47:50Z daring-russet-kestrel: changed owner
+- 2026-12-17T20:47:50Z daring-russet-kestrel doing → review
+- 2026-12-17T20:49:27Z youthful-russet-otter: ran review with agent_command
+- 2026-12-17T20:50:48Z youthful-russet-otter: changed notes
+- 2026-12-17T20:50:48Z youthful-russet-otter review → done
