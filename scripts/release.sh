@@ -19,6 +19,9 @@ printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+((a|b|rc)[0-9]+)?$' 
 [ "$(git branch --show-current)" = "main" ] || fail "release must run on the main branch"
 [ -z "$(git status --porcelain)" ] || fail "working tree must be clean"
 
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+python3 "$script_dir/changelog_section.py" "$version" >/dev/null
+
 if git rev-parse --verify --quiet "refs/tags/${tag}" >/dev/null; then
     fail "tag ${tag} already exists locally"
 fi

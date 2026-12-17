@@ -272,13 +272,13 @@ Acknowledged envelopes and metadata are retained indefinitely for audit and debu
 
 Releases are published from version tags by [the GitHub Actions release workflow](.github/workflows/release.yml). The repository must have a `pypi` environment and a matching PyPI Trusted Publisher for the `release.yml` workflow. No PyPI token is stored in GitHub.
 
-Create and push a release from a clean, synchronized `main` branch:
+Move the relevant `Unreleased` entries into a non-empty version section in `CHANGELOG.md` and commit it. Then create and push a release from a clean, synchronized `main` branch:
 
 ```console
 mate release 0.1.1
 ```
 
-The command updates `pyproject.toml` and `uv.lock`, runs compatibility and smoke verification, creates the release commit and annotated tag, then atomically pushes `main` and the tag. A failed release restores the original local version, commit, and tag. The GitHub workflow verifies the distributions again before publishing and gives OIDC permission only to the final publish job.
+The command updates `pyproject.toml` and `uv.lock`, runs compatibility and smoke verification, creates the release commit and annotated tag, then atomically pushes `main` and the tag. A failed release restores the original local version, commit, and tag. The GitHub workflow verifies the distributions again before publishing, gives OIDC permission only to the publish job, and creates a GitHub Release using the changelog section.
 
 ## License
 

@@ -30,7 +30,13 @@ class ReleaseCommandTests(unittest.TestCase):
             '[project]\nname = "sump"\nversion = "0.1.0"\n'
         )
         (self.repository / "uv.lock").write_text('version = "0.1.0"\n')
-        self._git("add", "pyproject.toml", "uv.lock")
+        (self.repository / "CHANGELOG.md").write_text(
+            "".join(
+                f"## [{version}] - 2026-01-01\n\n- Notes\n\n"
+                for version in ("0.1.0", "0.2.0", "0.2.0a1", "0.2.0b2", "0.2.0rc3")
+            )
+        )
+        self._git("add", "pyproject.toml", "uv.lock", "CHANGELOG.md")
         self._git("commit", "-m", "Initial release state")
         self._git("push", "-u", "origin", "main")
         self.initial_commit = self._git_output("rev-parse", "HEAD")
@@ -65,6 +71,18 @@ class ReleaseCommandTests(unittest.TestCase):
         self.assertNotEqual(release_commit, self.initial_commit)
         self.assertEqual(self._remote_output("rev-parse", "refs/heads/main"), release_commit)
         self.assertEqual(self._remote_output("rev-parse", "refs/tags/v0.1.0^{}"), release_commit)
+
+    def test_release_rejects_missing_changelog_before_mutation(self) -> None:
+        completed = self._release("0.3.0")
+
+        self.assertNotEqual(completed.returncode, 0)
+        self.assertIn("no section", completed.stderr)
+        self.assertEqual(self._git_output("rev-parse", "HEAD"), self.initial_commit)
+        self.assertEqual(self._git_output("status", "--porcelain"), "")
+        self.assertEqual(self._git_output("tag", "--list"), "")
+        self.assertEqual(self._remote_output("rev-parse", "refs/heads/main"), self.initial_commit)
+        self.assertEqual(self._remote_output("tag", "--list"), "")
+        self.assertFalse(self.command_log.exists())
 
     def test_release_rejects_invalid_versions_before_mutation(self) -> None:
         for version in ("next", "0.2", "0.2.0.post1"):
