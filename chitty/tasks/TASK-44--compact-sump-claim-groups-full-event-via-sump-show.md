@@ -1,6 +1,6 @@
 ---
 title: Compact `sump claim` groups; full event via `sump show`
-status: to-approve
+status: todo
 labels:
   - claims
 priority: medium
@@ -76,3 +76,4 @@ Suggestion origin: circuitry
 - 2026-12-17T19:23:09Z plan-loop: changed description
 - 2026-12-17T19:23:14Z plan-loop cold-read → to-approve
 - 2026-12-17T19:23:38Z plan-loop: changed owner
+- 2026-12-17T20:39:45Z human to-approve → todo
