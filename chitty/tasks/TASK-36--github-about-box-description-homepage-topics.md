@@ -1,6 +1,6 @@
 ---
 title: 'GitHub About box: description, homepage, topics'
-status: todo
+status: done
 labels:
   - epic:public-repo
 priority: medium
@@ -32,11 +32,34 @@ Out of scope: README badges (`TASK-39`), the README demo (`TASK-37`), other READ
 - [ ] `gh repo view Singletoned/sump --json description,homepageUrl,repositoryTopics` shows the same sentence, the PyPI homepage and the six topics, in any order.
 - [ ] `make check` passes.
 
+## Plan
+
+Add a unittest for the shared summary and demonstrate its failure; update the README and package metadata, set the authorized GitHub About fields, and run the project checks.
+
 ## Notes
 
 ### 2026-12-17T18:45:25Z friendly-dusky-dormouse
 
 Suggestion origin: /Users/singletoned/src/singletoned/cv
+
+### 2026-12-17T20:52:31Z youthful-silver-toad
+
+Decided: summary wording -> use the suggested sentence, because it accurately describes the transport and meets the length and punctuation requirements.
+
+### 2026-12-17T20:52:43Z youthful-silver-toad
+
+Before the metadata update, uv run python -m unittest tests.test_metadata failed because the README did not start with the project description.
+
+### 2026-12-17T20:55:13Z eager-dusky-eel
+
+Reviewed: Summary and public repository metadata match the requirements.
+1: pass - `python3 -m unittest tests.test_metadata` with the new test on the merge base failed with `AssertionError: False is not true`; the test passes in `make check` on this branch.
+2: pass - `gh repo view Singletoned/sump --json description,homepageUrl,repositoryTopics` returned the shared sentence, PyPI homepage and all six requested topics.
+3: pass - `make check` passed formatting, lint and 84 tests.
+
+## Summary
+
+Unified the README, package metadata and GitHub About description; set the PyPI homepage and six requested topics. The new metadata unittest failed before the change and make check passes.
 
 ## History
 
@@ -56,3 +79,14 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T18:59:17Z plan-loop cold-read → to-approve
 - 2026-12-17T19:02:42Z plan-loop: changed owner
 - 2026-12-17T20:39:15Z human to-approve → todo
+- 2026-12-17T20:52:07Z youthful-silver-toad todo → doing
+- 2026-12-17T20:52:18Z youthful-silver-toad: ran work with agent_command
+- 2026-12-17T20:52:30Z youthful-silver-toad: wrote the plan
+- 2026-12-17T20:52:31Z youthful-silver-toad: changed notes
+- 2026-12-17T20:52:43Z youthful-silver-toad: changed notes
+- 2026-12-17T20:53:11Z youthful-silver-toad: changed summary
+- 2026-12-17T20:53:24Z youthful-silver-toad: changed owner
+- 2026-12-17T20:53:24Z youthful-silver-toad doing → review
+- 2026-12-17T20:54:39Z eager-dusky-eel: ran review with agent_command
+- 2026-12-17T20:55:13Z eager-dusky-eel: changed notes
+- 2026-12-17T20:55:13Z eager-dusky-eel review → done
