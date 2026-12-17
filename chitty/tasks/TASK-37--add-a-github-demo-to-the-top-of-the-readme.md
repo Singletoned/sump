@@ -1,8 +1,9 @@
 ---
 title: Add a GitHub demo to the top of the README
-status: to-plan
+status: planning
 labels:
   - epic:public-repo
+  - owner:plan-loop
 priority: low
 created: 2026-12-17
 moved_from: TASK-GJD3MB
@@ -28,3 +29,5 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T18:46:26Z friendly-dusky-dormouse: changed priority
 - 2026-12-17T18:46:26Z friendly-dusky-dormouse backlog → to-plan
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-GJD3MB
+- 2026-12-17T19:24:39Z plan-loop: changed owner
+- 2026-12-17T19:24:39Z plan-loop to-plan → planning
