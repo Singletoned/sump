@@ -40,3 +40,10 @@ change, except a test the criterion marks as a regression test, which only has
 to pass.
 
 <!-- chitty:end -->
+
+## Changelog
+
+Add a line under `## [Unreleased]` in `CHANGELOG.md` for each change a user
+of sump would notice, under a Keep a Changelog heading (`Added`, `Changed`,
+`Deprecated`, `Removed`, `Fixed`, `Security`). `mate release` picks the next
+version from those headings.
