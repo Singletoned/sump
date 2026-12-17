@@ -17,7 +17,7 @@ The repository is public and promoted on Ed's CV, so visitors judge it from the 
 Make the top of `README.md` show sump working, in this order:
 
 1. The title and opening paragraph, as now.
-2. `## Demo`: a console transcript of a real run, as a fenced `console` block of about 15 lines. It shows a Python script calling `sump.init(project=...)` and raising an exception, then `sump list` showing the captured error, then `sump claim` and `sump acknowledge`. Run the commands with `SUMP_STATE_DIR="$PWD/tmp/demo"` (it must be absolute; `tmp/` is ignored) and paste their real output. Long JSON lines and the traceback may be cut with `…`, keeping the `claim_id` that `sump acknowledge` uses.
+2. `## Demo`: a console transcript of a real run, as a fenced `console` block of about 15 lines. It shows a Python script calling `sump.init(project=...)` and raising an exception, then `sump list` showing the captured error, then `sump claim` and `sump acknowledge`. Run the commands with `SUMP_STATE_DIR="$PWD/tmp/demo"` (it must be absolute; add `tmp/` to `.gitignore`, which does not ignore it yet) and paste their real output. Long JSON lines and the traceback may be cut with `…`, keeping the `claim_id` that `sump acknowledge` uses.
 3. `## Install`: the existing "Compatibility and installation" content (the `uv add sump` / `pip install sump` block and the compatibility line), renamed.
 4. `## Quick start`: the existing "Application setup" content, renamed.
 
@@ -54,3 +54,4 @@ Out of scope: rewriting other README sections, badges, the GitHub About box, and
 - 2026-12-17T19:26:12Z plan-loop: changed description, acceptance criteria
 - 2026-12-17T19:27:22Z plan-loop: replaced notes
 - 2026-12-17T19:27:22Z plan-loop cold-read → to-approve
+- 2026-12-17T19:27:37Z plan-loop: changed description, acceptance criteria
