@@ -10,6 +10,7 @@ from typing import Any
 
 from sentry_sdk.envelope import Envelope
 
+from sump._events import summarize_event
 from sump._grouping import group_key
 from sump._registry import (
     FILE_MODE,
@@ -116,12 +117,30 @@ def _write_claim_metadata(path: Path, metadata: dict[str, Any]) -> None:
         os.fsync(metadata_file.fileno())
 
 
+def event_variants(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Count distinct summary and tags pairs in first-occurrence order."""
+    variants: list[dict[str, Any]] = []
+    for event in events:
+        tags = event.get("tags", {})
+        if not isinstance(tags, dict):
+            raise TypeError("event tags must be a JSON object")
+        summary = summarize_event(event)
+        for variant in variants:
+            if variant["summary"] == summary and variant["tags"] == tags:
+                variant["count"] += 1
+                break
+        else:
+            variants.append({"summary": summary, "tags": tags, "count": 1})
+    return variants
+
+
 def _claim_response(
     project: str,
     metadata: dict[str, Any],
     occurrences: list[dict[str, Any]],
 ) -> dict[str, Any]:
     groups: dict[str, dict[str, Any]] = {}
+    group_events: dict[str, list[dict[str, Any]]] = {}
     for occurrence in occurrences:
         key = group_key(occurrence["event"])
         if key not in groups:
@@ -134,10 +153,13 @@ def _claim_response(
                 "occurrence": occurrence,
             }
         group = groups[key]
+        group_events.setdefault(key, []).append(occurrence["event"])
         group["count"] += 1
         group["last_captured_at"] = occurrence["captured_at"]
         group["occurrence_ids"].append(occurrence["occurrence_id"])
         group["occurrence"] = occurrence
+    for key, group in groups.items():
+        group["variants"] = event_variants(group_events[key])
     return {
         "schema_version": SCHEMA_VERSION,
         "project": project,

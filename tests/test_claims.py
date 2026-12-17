@@ -15,11 +15,59 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
+from hypothesis import given
+from hypothesis import strategies as st
 from sentry_sdk.envelope import Envelope, Item
 
-from sump._claims import CLAIM_METADATA_FILENAME, acknowledge_claim, claim_project
+from sump._claims import CLAIM_METADATA_FILENAME, acknowledge_claim, claim_project, event_variants
+from sump._events import summarize_event
 from sump._registry import ProjectRegistry, RegistryCorruptionError
 from sump.cli import main
+
+
+class VariantTests(unittest.TestCase):
+    @given(
+        st.lists(
+            st.tuples(
+                st.text(max_size=8),
+                st.text(min_size=1, max_size=8),
+                st.one_of(
+                    st.none(), st.dictionaries(st.text(max_size=4), st.text(max_size=4), max_size=3)
+                ),
+            ),
+            max_size=30,
+        )
+    )
+    def test_variants_match_first_seen_summary_and_tags(self, inputs) -> None:
+        events = []
+        for value, message, tags in inputs:
+            event = {"message": message}
+            if value:
+                event["exception"] = {"values": [{"type": "ValueError", "value": value}]}
+            if tags is not None:
+                event["tags"] = tags
+            events.append(event)
+        expected = []
+        for event in events:
+            pair = (summarize_event(event), event.get("tags", {}))
+            if pair not in expected:
+                expected.append(pair)
+        variants = event_variants(events)
+        self.assertEqual([(v["summary"], v["tags"]) for v in variants], expected)
+        self.assertEqual(sum(v["count"] for v in variants), len(events))
+        for variant in variants:
+            self.assertEqual(
+                variant["count"],
+                sum(
+                    summarize_event(event) == variant["summary"]
+                    and event.get("tags", {}) == variant["tags"]
+                    for event in events
+                ),
+            )
+
+    def test_non_object_tags_raise(self) -> None:
+        with self.assertRaises(TypeError):
+            event_variants([{"message": "error", "tags": None}])
 
 
 class ClaimTests(unittest.TestCase):
@@ -99,6 +147,32 @@ class ClaimTests(unittest.TestCase):
         metadata = json.loads((claim_directory / CLAIM_METADATA_FILENAME).read_text())
         self.assertEqual(metadata["claim_id"], result["claim_id"])
         self.assertEqual(metadata["project"], "example-app")
+
+    def test_claim_includes_distinct_group_variants(self) -> None:
+        registry = ProjectRegistry.from_environment("example-app")
+        for index, source in enumerate(("alpha", "beta")):
+            envelope = Envelope()
+            envelope.add_event(
+                {
+                    "exception": {"values": [{"type": "ValueError", "value": source}]},
+                    "tags": {"source": source},
+                }
+            )
+            filename = f"20260101T00000{index}.000000Z-{uuid.UUID(int=index + 1).hex}.envelope"
+            with patch("sump._registry._occurrence_filename", return_value=filename):
+                registry.store(envelope)
+        output = StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(["claim", "example-app"]), 0)
+        groups = json.loads(output.getvalue())["groups"]
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(
+            groups[0]["variants"],
+            [
+                {"summary": "ValueError: alpha", "tags": {"source": "alpha"}, "count": 1},
+                {"summary": "ValueError: beta", "tags": {"source": "beta"}, "count": 1},
+            ],
+        )
 
     def test_claim_contains_only_oldest_hundred_for_requested_project(self) -> None:
         first_capture = datetime(2026, 1, 1, tzinfo=timezone.utc)

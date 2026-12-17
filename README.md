@@ -115,6 +115,7 @@ A successful command writes one schema-version-2 JSON document to stdout. A non-
       "first_captured_at": "2026-02-03T04:00:00.000000Z",
       "last_captured_at": "2026-02-03T04:00:00.000000Z",
       "occurrence_ids": ["af085e126c9e4bd6a3de86313a6537ab"],
+      "variants": [{"summary": "Example failure", "tags": {}, "count": 1}],
       "occurrence": {
         "occurrence_id": "af085e126c9e4bd6a3de86313a6537ab",
         "captured_at": "2026-02-03T04:00:00.000000Z",
@@ -204,8 +205,16 @@ Claim documents contain:
 - `groups`: an oldest-first array containing no more than 100 groups.
 
 Each group contains `group_key`, `count`, `first_captured_at`, `last_captured_at`,
-`occurrence_ids` in capture order, and `occurrence`, the newest full record. Group
-size is unbounded. Each occurrence record contains:
+`occurrence_ids` in capture order, `variants`, and `occurrence`, the newest full
+record. `variants` lists each distinct event summary and tags object with its count,
+ordered by first occurrence. Missing tags become `{}`; non-object tags cause claims
+to fail until the event is removed. Group size is unbounded.
+
+To split a group by source, set Sentry's `scope.fingerprint` to
+`["{{ default }}", source]` when capturing the event. Sump replaces `{{ default }}`
+with the default group key, preserving normal grouping while separating sources.
+
+Each occurrence record contains:
 
 - `occurrence_id`: the stable lowercase UUID assigned at capture.
 - `captured_at`: the UTC capture timestamp assigned at capture.
