@@ -3,7 +3,6 @@ title: Claim group `variants` list distinct errors and tags
 status: to-approve
 labels:
   - claims
-  - owner:plan-loop
 priority: medium
 created: 2026-12-17
 moved_from: TASK-S76JNZ
@@ -65,3 +64,4 @@ Suggestion origin: circuitry
 - 2026-12-17T19:09:43Z plan-loop planning → cold-read
 - 2026-12-17T19:10:22Z plan-loop: changed description, acceptance criteria
 - 2026-12-17T19:10:22Z plan-loop cold-read → to-approve
+- 2026-12-17T19:10:43Z plan-loop: changed owner
