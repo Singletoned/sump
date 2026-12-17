@@ -21,7 +21,9 @@ from sump._registry import (
 )
 from sump._sdk import validate_project
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
+COMPACT_FRAME_LIMIT = 5
+COMPACT_FRAME_FIELDS = ("module", "filename", "function", "lineno", "in_app", "context_line")
 CLAIM_METADATA_VERSION = 1
 CLAIM_LIMIT = 100
 CLAIM_DURATION = timedelta(minutes=30)
@@ -134,6 +136,33 @@ def event_variants(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return variants
 
 
+def compact_occurrence(record: dict[str, Any]) -> dict[str, Any]:
+    """Project a stored occurrence onto the claim's compact representation."""
+    event = record["event"]
+    tags = event.get("tags", {})
+    if not isinstance(tags, dict):
+        raise TypeError("event tags must be a JSON object")
+    values = (event.get("exception") or {}).get("values") or []
+    last = values[-1] if values else None
+    frames = ((last.get("stacktrace") or {}).get("frames") or []) if last else []
+    logentry = event.get("logentry") or {}
+    return {
+        "occurrence_id": record["occurrence_id"],
+        "captured_at": record["captured_at"],
+        "message": logentry.get("formatted") or logentry.get("message") or event.get("message"),
+        "exception": {"type": last["type"], "value": last.get("value")} if last else None,
+        "frames": [
+            {key: frame[key] for key in COMPACT_FRAME_FIELDS if key in frame}
+            for frame in frames[-COMPACT_FRAME_LIMIT:]
+        ],
+        "tags": tags,
+        "attachments": [
+            {"filename": item["filename"], "content_type": item["content_type"]}
+            for item in record["attachments"]
+        ],
+    }
+
+
 def _claim_response(
     project: str,
     metadata: dict[str, Any],
@@ -160,6 +189,7 @@ def _claim_response(
         group["occurrence"] = occurrence
     for key, group in groups.items():
         group["variants"] = event_variants(group_events[key])
+        group["occurrence"] = compact_occurrence(group["occurrence"])
     return {
         "schema_version": SCHEMA_VERSION,
         "project": project,

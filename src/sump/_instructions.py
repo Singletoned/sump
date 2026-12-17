@@ -47,8 +47,8 @@ def integration_instructions() -> str:
         ## Process errors
         Inspect: `sump list PROJECT_SLUG` or `sump show PROJECT_SLUG OCCURRENCE_ID` (no claim).
         1. Run `sump claim PROJECT_SLUG`.
-        2. Read schema-version-2 JSON from stdout. A claim contains up to 100 oldest-first groups.
-           Read `variants` for distinct errors; inspect the newest `occurrence` and attachments.
+        2. Read schema-version-3 JSON: up to 100 groups. Read `variants` and compact `occurrence`;
+           use `sump show PROJECT_SLUG OCCURRENCE_ID` for full events or attachments.
         3. Diagnose the errors and save durable work
            in the affected project's tracker. If it uses Chitty, run `chitty guide` before
            creating or updating tickets.

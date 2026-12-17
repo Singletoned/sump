@@ -19,10 +19,85 @@ from hypothesis import given
 from hypothesis import strategies as st
 from sentry_sdk.envelope import Envelope, Item
 
-from sump._claims import CLAIM_METADATA_FILENAME, acknowledge_claim, claim_project, event_variants
+from sump._claims import (
+    CLAIM_METADATA_FILENAME,
+    acknowledge_claim,
+    claim_project,
+    compact_occurrence,
+    event_variants,
+)
 from sump._events import summarize_event
 from sump._registry import ProjectRegistry, RegistryCorruptionError
 from sump.cli import main
+
+
+class CompactOccurrenceTests(unittest.TestCase):
+    @given(
+        st.lists(st.integers(), max_size=20),
+        st.one_of(st.none(), st.dictionaries(st.text(max_size=4), st.text(max_size=4), max_size=3)),
+        st.one_of(st.none(), st.text()),
+        st.one_of(st.none(), st.text()),
+        st.one_of(st.none(), st.text()),
+        st.booleans(),
+        st.text(),
+    )
+    def test_projection_ignores_large_fields(
+        self, numbers, tags, message, formatted, log_message, has_exception, noise
+    ):
+        frames = [{"function": str(n), "lineno": n, "vars": noise} for n in numbers]
+        event = {
+            "message": message,
+            "logentry": {"formatted": formatted, "message": log_message},
+            "breadcrumbs": [noise],
+            "contexts": {"noise": noise},
+            "extra": noise,
+        }
+        if tags is not None:
+            event["tags"] = tags
+        if has_exception:
+            event["exception"] = {"values": [{"type": "Error", "stacktrace": {"frames": frames}}]}
+        record = {
+            "occurrence_id": "id",
+            "captured_at": "time",
+            "event": event,
+            "envelope_headers": {"noise": noise},
+            "attachments": [
+                {"filename": "a", "content_type": "text/plain", "content_base64": noise}
+            ],
+        }
+        result = compact_occurrence(record)
+        self.assertEqual(
+            set(result),
+            {
+                "occurrence_id",
+                "captured_at",
+                "message",
+                "exception",
+                "frames",
+                "tags",
+                "attachments",
+            },
+        )
+        self.assertEqual(
+            result["frames"],
+            [{"function": str(n), "lineno": n} for n in numbers[-5:]] if has_exception else [],
+        )
+        self.assertEqual(result["message"], formatted or log_message or message)
+        self.assertEqual(
+            result["exception"], {"type": "Error", "value": None} if has_exception else None
+        )
+        self.assertEqual(result["tags"], tags or {})
+        self.assertEqual(result["attachments"], [{"filename": "a", "content_type": "text/plain"}])
+        event.update(breadcrumbs=[], contexts={}, extra=None)
+        record["envelope_headers"] = {}
+        record["attachments"][0]["content_base64"] = "changed"
+        for frame in frames:
+            frame["vars"] = "changed"
+        self.assertEqual(compact_occurrence(record), result)
+
+    def test_invalid_tags(self):
+        with self.assertRaises(TypeError):
+            compact_occurrence({"event": {"tags": None}})
 
 
 class VariantTests(unittest.TestCase):
@@ -88,7 +163,13 @@ class ClaimTests(unittest.TestCase):
         attachment: bytes | None = None,
     ) -> Path:
         envelope = Envelope(headers={"event_id": f"event-{occurrence_number}"})
-        envelope.add_event({"message": message, "sequence": occurrence_number})
+        envelope.add_event(
+            {
+                "message": message,
+                "sequence": occurrence_number,
+                "breadcrumbs": [{"message": "crumb"}] * 100,
+            }
+        )
         if attachment is not None:
             envelope.add_item(
                 Item(
@@ -123,7 +204,7 @@ class ClaimTests(unittest.TestCase):
 
         result = json.loads(output.getvalue())
         self.assertEqual(exit_code, 0)
-        self.assertEqual(result["schema_version"], 2)
+        self.assertEqual(result["schema_version"], 3)
         self.assertEqual(result["project"], "example-app")
         self.assertIsInstance(result["claim_id"], str)
         self.assertIsInstance(result["claimed_at"], str)
@@ -133,13 +214,23 @@ class ClaimTests(unittest.TestCase):
         occurrence = result["groups"][0]["occurrence"]
         self.assertEqual(occurrence["occurrence_id"], uuid.UUID(int=8).hex)
         self.assertEqual(occurrence["captured_at"], "2026-01-02T03:04:05.006000Z")
-        self.assertEqual(occurrence["envelope_headers"], {"event_id": "event-7"})
-        self.assertEqual(occurrence["event"]["message"], "attached event")
+        self.assertNotIn("envelope_headers", occurrence)
+        self.assertNotIn("event", occurrence)
+        self.assertEqual(occurrence["message"], "attached event")
         self.assertEqual(len(occurrence["attachments"]), 1)
         attachment = occurrence["attachments"][0]
         self.assertEqual(attachment["filename"], "diagnostic.bin")
         self.assertEqual(attachment["content_type"], "application/octet-stream")
-        self.assertEqual(base64.b64decode(attachment["content_base64"]), b"binary contents")
+        self.assertNotIn("content_base64", attachment)
+        output = StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(["show", "example-app", occurrence["occurrence_id"]]), 0)
+        full = json.loads(output.getvalue())
+        self.assertEqual(full["event"]["message"], "attached event")
+        self.assertEqual(len(full["event"]["breadcrumbs"]), 100)
+        self.assertEqual(
+            base64.b64decode(full["attachments"][0]["content_base64"]), b"binary contents"
+        )
 
         claim_directory = (
             self.state_root / "projects" / "example-app" / "claimed" / result["claim_id"]
@@ -194,7 +285,10 @@ class ClaimTests(unittest.TestCase):
 
         self.assertEqual(len(result["groups"]), 100)
         self.assertEqual(
-            [group["occurrence"]["event"]["sequence"] for group in result["groups"]],
+            [
+                int(group["occurrence"]["message"].removeprefix("event-"))
+                for group in result["groups"]
+            ],
             list(range(100)),
         )
         example_pending = self.state_root / "projects" / "example-app" / "pending"
@@ -211,11 +305,11 @@ class ClaimTests(unittest.TestCase):
         groups = claim["groups"]
         self.assertEqual(len(groups), 100)
         self.assertEqual(
-            [g["occurrence"]["event"]["message"] for g in groups],
+            [g["occurrence"]["message"] for g in groups],
             [f"event-{i}" for i in range(100)],
         )
         self.assertEqual(groups[0]["count"], 2)
-        self.assertEqual(groups[0]["occurrence"]["event"]["sequence"], 101)
+        self.assertEqual(groups[0]["occurrence"]["occurrence_id"], uuid.UUID(int=102).hex)
         self.assertLess(groups[0]["first_captured_at"], groups[0]["last_captured_at"])
         ids = [item for group in groups for item in group["occurrence_ids"]]
         self.assertEqual(len(ids), len(set(ids)))
@@ -262,7 +356,7 @@ class ClaimTests(unittest.TestCase):
 
         self.assertEqual(redelivered_claim, original_claim)
         self.assertEqual(
-            [group["occurrence"]["event"]["message"] for group in redelivered_claim["groups"]],
+            [group["occurrence"]["message"] for group in redelivered_claim["groups"]],
             ["first event", "second event"],
         )
         pending_directory = self.state_root / "projects" / "example-app" / "pending"
@@ -354,10 +448,7 @@ class ClaimTests(unittest.TestCase):
                 self.assertEqual(list(claimed_directory.iterdir()), [])
                 recovered_claim = claim_project("example-app")
                 self.assertEqual(
-                    [
-                        group["occurrence"]["event"]["message"]
-                        for group in recovered_claim["groups"]
-                    ],
+                    [group["occurrence"]["message"] for group in recovered_claim["groups"]],
                     ["event-0", "event-1", "event-2"],
                 )
                 self.assertEqual(list(staging_directory.iterdir()), [])
@@ -371,7 +462,7 @@ class ClaimTests(unittest.TestCase):
         self.assertEqual(
             claim_project("empty-project"),
             {
-                "schema_version": 2,
+                "schema_version": 3,
                 "project": "empty-project",
                 "claim_id": None,
                 "claimed_at": None,

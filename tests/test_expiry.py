@@ -115,8 +115,8 @@ class ClaimExpiryTests(unittest.TestCase):
             [item["occurrence_ids"] for item in original_claim["groups"]],
         )
         self.assertEqual(
-            [item["occurrence"]["event"] for item in replacement_claim["groups"]],
-            [item["occurrence"]["event"] for item in original_claim["groups"]],
+            [item["occurrence"] for item in replacement_claim["groups"]],
+            [item["occurrence"] for item in original_claim["groups"]],
         )
 
         with (

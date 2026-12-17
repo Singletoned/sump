@@ -63,7 +63,7 @@ class ServerTests(unittest.TestCase):
 
         occurrences = [g["occurrence"] for g in json.loads(result.stdout)["groups"]]
         self.assertEqual(len(occurrences), 1)
-        self.assertEqual(occurrences[0]["event"]["message"], "hello")
+        self.assertEqual(occurrences[0]["message"], "hello")
 
     def test_rejected_requests_do_not_store(self) -> None:
         path = "/projects/example-app/envelopes"

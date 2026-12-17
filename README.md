@@ -99,11 +99,11 @@ The Markdown output tells an agent how to derive a stable project slug, install 
 sump claim example-app
 ```
 
-A successful command writes one schema-version-2 JSON document to stdout. A non-empty response contains the 100 oldest pending groups at most, including every pending occurrence in each group:
+A successful command writes one schema-version-3 JSON document to stdout. A non-empty response contains the 100 oldest pending groups at most, including every pending occurrence in each group:
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "project": "example-app",
   "claim_id": "15cc282473f74ef49d205f333e2d6592",
   "claimed_at": "2026-02-03T04:05:06Z",
@@ -119,15 +119,14 @@ A successful command writes one schema-version-2 JSON document to stdout. A non-
       "occurrence": {
         "occurrence_id": "af085e126c9e4bd6a3de86313a6537ab",
         "captured_at": "2026-02-03T04:00:00.000000Z",
-        "envelope_headers": {},
-        "event": {
-          "message": "Example failure"
-        },
+        "message": "Example failure",
+        "exception": null,
+        "frames": [],
+        "tags": {},
         "attachments": [
           {
             "filename": "diagnostic.txt",
-            "content_type": "text/plain",
-            "content_base64": "ZXhhbXBsZSBjb250ZW50cw=="
+            "content_type": "text/plain"
           }
         ]
       }
@@ -184,7 +183,7 @@ After acknowledgement, claim again to receive the next batch. When no occurrence
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "project": "example-app",
   "claim_id": null,
   "claimed_at": null,
@@ -193,11 +192,11 @@ After acknowledgement, claim again to receive the next batch. When no occurrence
 }
 ```
 
-## Claim schema version 2
+## Claim schema version 3
 
 Claim documents contain:
 
-- `schema_version`: integer `2`.
+- `schema_version`: integer `3`.
 - `project`: the requested project slug.
 - `claim_id`: a lowercase UUID string, or `null` for an empty result.
 - `claimed_at`: the UTC claim timestamp, or `null` for an empty result.
@@ -205,8 +204,11 @@ Claim documents contain:
 - `groups`: an oldest-first array containing no more than 100 groups.
 
 Each group contains `group_key`, `count`, `first_captured_at`, `last_captured_at`,
-`occurrence_ids` in capture order, `variants`, and `occurrence`, the newest full
-record. `variants` lists each distinct event summary and tags object with its count,
+`occurrence_ids` in capture order, `variants`, and `occurrence`, the newest compact
+record. It contains the ID, capture time, message, exception type and value, last five
+exception frames (selected source fields), tags, and attachment filenames and content
+types. Use `sump show PROJECT OCCURRENCE_ID` for full events and attachment contents.
+`variants` lists each distinct event summary and tags object with its count,
 ordered by first occurrence. Missing tags become `{}`; non-object tags cause claims
 to fail until the event is removed. Group size is unbounded.
 

@@ -99,9 +99,7 @@ class ConcurrentWriterTests(unittest.TestCase):
             if claim["claim_id"] is None:
                 break
             batch_sizes.append(len(claim["groups"]))
-            collected_messages.extend(
-                group["occurrence"]["event"]["message"] for group in claim["groups"]
-            )
+            collected_messages.extend(group["occurrence"]["message"] for group in claim["groups"])
             acknowledge_claim("concurrent-app", claim["claim_id"])
 
         self.assertEqual(batch_sizes, [100, 20])

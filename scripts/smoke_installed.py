@@ -63,7 +63,7 @@ def require(condition, message):
 
 
 def validate_claim(claim):
-    require(claim["schema_version"] == 2, "claim schema version changed")
+    require(claim["schema_version"] == 3, "claim schema version changed")
     require(claim["project"] == "wheel-smoke", "claim project changed")
     require(isinstance(claim["claim_id"], str), "claim ID is missing")
     require(isinstance(claim["claimed_at"], str), "claim timestamp is missing")
@@ -72,8 +72,7 @@ def validate_claim(claim):
     occurrence = claim["groups"][0]["occurrence"]
     require(isinstance(occurrence["occurrence_id"], str), "occurrence ID is missing")
     require(isinstance(occurrence["captured_at"], str), "capture timestamp is missing")
-    require(isinstance(occurrence["envelope_headers"], dict), "envelope headers are missing")
-    exception = occurrence["event"]["exception"]["values"][0]
+    exception = occurrence["exception"]
     require(exception["type"] == "RuntimeError", "captured exception type changed")
     require(
         exception["value"] == "installed wheel smoke exception",
@@ -147,7 +146,12 @@ def main():
         cli_claim = json.loads(
             run_for_output([sump_command, "claim", "wheel-smoke-cli"], root, environment)
         )
-        cli_event = cli_claim["groups"][0]["occurrence"]["event"]
+        occurrence_id = cli_claim["groups"][0]["occurrence"]["occurrence_id"]
+        cli_event = json.loads(
+            run_for_output(
+                [sump_command, "show", "wheel-smoke-cli", occurrence_id], root, environment
+            )
+        )["event"]
         require(cli_event["message"] == "installed wheel CLI bridge", "CLI bridge message changed")
         require(
             cli_event["contexts"]["sump"] == {"source": "smoke"},
@@ -212,7 +216,7 @@ def main():
         require(
             empty_claim
             == {
-                "schema_version": 2,
+                "schema_version": 3,
                 "project": "wheel-smoke",
                 "claim_id": None,
                 "claimed_at": None,

@@ -82,14 +82,18 @@ class CommandLineTests(unittest.TestCase):
                 ]
             )
             claimed = claim_project("example-app")
+            result = json.loads(output.getvalue())
+            output.seek(0)
+            output.truncate()
+            main(["show", "example-app", claimed["groups"][0]["occurrence"]["occurrence_id"]])
+            event = json.loads(output.getvalue())["event"]
 
-        result = json.loads(output.getvalue())
         self.assertEqual(exit_code, 0)
         self.assertRegex(result["event_id"], r"^[0-9a-f]{32}$")
-        self.assertEqual(claimed["groups"][0]["occurrence"]["event"]["message"], "SQLite I/O error")
-        self.assertEqual(claimed["groups"][0]["occurrence"]["event"]["environment"], "development")
+        self.assertEqual(event["message"], "SQLite I/O error")
+        self.assertEqual(event["environment"], "development")
         self.assertEqual(
-            claimed["groups"][0]["occurrence"]["event"]["contexts"]["sump"]["tool"],
+            event["contexts"]["sump"]["tool"],
             "ctx_batch_execute",
         )
 
@@ -122,7 +126,11 @@ class CommandLineTests(unittest.TestCase):
                 output.seek(0)
                 output.truncate()
                 main(["claim", "example-app"])
-            attachments = json.loads(output.getvalue())["groups"][0]["occurrence"]["attachments"]
+                occurrence = json.loads(output.getvalue())["groups"][0]["occurrence"]
+                output.seek(0)
+                output.truncate()
+                main(["show", "example-app", occurrence["occurrence_id"]])
+            attachments = json.loads(output.getvalue())["attachments"]
             self.assertEqual(
                 [
                     (item["filename"], base64.b64decode(item["content_base64"]))
