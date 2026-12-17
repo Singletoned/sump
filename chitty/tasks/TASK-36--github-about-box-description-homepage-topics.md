@@ -1,6 +1,6 @@
 ---
 title: 'GitHub About box: description, homepage, topics'
-status: to-approve
+status: todo
 labels:
   - epic:public-repo
 priority: medium
@@ -55,3 +55,4 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T18:56:12Z plan-loop: changed acceptance criteria
 - 2026-12-17T18:59:17Z plan-loop cold-read → to-approve
 - 2026-12-17T19:02:42Z plan-loop: changed owner
+- 2026-12-17T20:39:15Z human to-approve → todo
