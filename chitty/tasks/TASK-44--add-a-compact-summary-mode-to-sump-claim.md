@@ -1,8 +1,9 @@
 ---
 title: Add a compact summary mode to sump claim
-status: to-plan
+status: planning
 labels:
   - claims
+  - owner:plan-loop
 priority: medium
 created: 2026-12-17
 moved_from: TASK-ZQSGN8
@@ -38,3 +39,5 @@ Suggestion origin: circuitry
 - 2026-12-17T18:46:48Z friendly-dusky-dormouse: changed questions
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-ZQSGN8
 - 2026-12-17T18:52:06Z friendly-dusky-dormouse: changed questions
+- 2026-12-17T19:11:44Z plan-loop: changed owner
+- 2026-12-17T19:11:44Z plan-loop to-plan → planning
