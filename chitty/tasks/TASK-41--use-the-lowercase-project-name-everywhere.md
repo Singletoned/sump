@@ -1,6 +1,6 @@
 ---
 title: Use the lowercase project name everywhere
-status: todo
+status: done
 labels:
   - epic:public-repo
 priority: medium
@@ -20,8 +20,24 @@ Out of scope: Chitty tickets and Git history, and adding a lint rule that stops 
 
 ## Acceptance Criteria
 
-- [ ] `git grep -n -w Sump -- ':!chitty'` prints nothing.
-- [ ] `make check` passes.
+- [x] `git grep -n -w Sump -- ':!chitty'` prints nothing.
+- [x] `make check` passes.
+
+## Plan
+
+Replace the project name in the specified tracked text files, verify the repository-wide search is empty, and run the project checks.
+
+## Notes
+
+### 2026-12-17T20:59:14Z jolly-zinc-raven
+
+Reviewed: The complete diff contains the requested lowercase text changes.
+1: pass - `git grep -n -w Sump -- ':!chitty'` printed nothing (exit 1).
+2: pass - `make check` passed formatting, lint and all 84 tests.
+
+## Summary
+
+Lowercased the project name in documentation, instructions, docstrings and smoke test text. The requested search is empty and make check passes.
 
 ## History
 
@@ -42,3 +58,11 @@ Out of scope: Chitty tickets and Git history, and adding a lint rule that stops 
 - 2026-12-17T19:04:39Z plan-loop cold-read → to-approve
 - 2026-12-17T19:04:55Z plan-loop: changed owner
 - 2026-12-17T20:39:22Z human to-approve → todo
+- 2026-12-17T20:56:27Z mellow-dusky-yellowhammer todo → doing
+- 2026-12-17T20:56:43Z mellow-dusky-yellowhammer: ran work with agent_command
+- 2026-12-17T20:56:53Z mellow-dusky-yellowhammer: wrote the plan
+- 2026-12-17T20:57:26Z mellow-dusky-yellowhammer: changed owner, summary
+- 2026-12-17T20:57:26Z mellow-dusky-yellowhammer doing → review
+- 2026-12-17T20:58:46Z jolly-zinc-raven: ran review with agent_command
+- 2026-12-17T20:59:14Z jolly-zinc-raven: changed notes; ticked acceptance criteria
+- 2026-12-17T20:59:14Z jolly-zinc-raven review → done
