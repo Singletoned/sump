@@ -1,8 +1,9 @@
 ---
 title: Use the lowercase project name everywhere
-status: to-plan
+status: planning
 labels:
   - epic:public-repo
+  - owner:plan-loop
 priority: medium
 created: 2026-12-17
 moved_from: TASK-P23ZVT
@@ -28,3 +29,5 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T18:46:49Z friendly-dusky-dormouse: changed description
 - 2026-12-17T18:46:55Z friendly-dusky-dormouse: changed description
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-P23ZVT
+- 2026-12-17T19:03:43Z plan-loop: changed owner
+- 2026-12-17T19:03:43Z plan-loop to-plan → planning
