@@ -1,6 +1,6 @@
 ---
 title: 'Tidy top level: delete the old plan, move PROJECT.md to docs/'
-status: todo
+status: done
 labels:
   - epic:public-repo
 priority: medium
@@ -25,8 +25,24 @@ Out of scope: rewriting or updating `PROJECT.md`'s content, adding a link to it 
 
 ## Acceptance Criteria
 
-- [ ] `git ls-files IMPLEMENTATION_PLAN.md PROJECT.md docs/` prints only `docs/project.md`, and `git log --follow --oneline docs/project.md` includes commit `4d3ee76` ("Document Sump project vision").
-- [ ] `git grep -n -E 'PROJECT\.md|IMPLEMENTATION_PLAN' -- ':!chitty'` prints nothing, and `make check` passes.
+- [x] `git ls-files IMPLEMENTATION_PLAN.md PROJECT.md docs/` prints only `docs/project.md`, and `git log --follow --oneline docs/project.md` includes commit `4d3ee76` ("Document Sump project vision").
+- [x] `git grep -n -E 'PROJECT\.md|IMPLEMENTATION_PLAN' -- ':!chitty'` prints nothing, and `make check` passes.
+
+## Plan
+
+Move the living project statement unchanged to docs/project.md, delete the obsolete plan, then verify tracked paths, history, references and make check.
+
+## Notes
+
+### 2026-12-17T21:03:04Z calm-ebony-wren
+
+Reviewed: The move preserves the project statement and the obsolete plan is removed.
+1: pass - `git ls-files IMPLEMENTATION_PLAN.md PROJECT.md docs/` lists only `docs/project.md`; `git log --follow --oneline docs/project.md` includes `4d3ee76`; the diff shows a 100% rename.
+2: pass - `git grep -n -E 'PROJECT\.md|IMPLEMENTATION_PLAN' -- ':!chitty'` found no matches; `make check` passed formatting, lint and 84 tests.
+
+## Summary
+
+Moved the unchanged project statement to docs/project.md and deleted the obsolete implementation plan. Verified tracked paths, rename history, absence of references, and make check (84 tests).
 
 ## History
 
@@ -48,3 +64,11 @@ Out of scope: rewriting or updating `PROJECT.md`'s content, adding a link to it 
 - 2026-12-17T19:07:27Z plan-loop cold-read → to-approve
 - 2026-12-17T19:07:47Z plan-loop: changed owner
 - 2026-12-17T20:39:34Z human to-approve → todo
+- 2026-12-17T21:00:29Z mellow-fawn-urchin todo → doing
+- 2026-12-17T21:00:43Z mellow-fawn-urchin: ran work with agent_command
+- 2026-12-17T21:00:53Z mellow-fawn-urchin: wrote the plan
+- 2026-12-17T21:01:22Z mellow-fawn-urchin: changed owner, summary
+- 2026-12-17T21:01:22Z mellow-fawn-urchin doing → review
+- 2026-12-17T21:02:38Z calm-ebony-wren: ran review with agent_command
+- 2026-12-17T21:03:04Z calm-ebony-wren: changed notes; ticked acceptance criteria
+- 2026-12-17T21:03:04Z calm-ebony-wren review → done
