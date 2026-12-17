@@ -1,6 +1,6 @@
 ---
 title: Claim group `variants` list distinct errors and tags
-status: to-approve
+status: todo
 labels:
   - claims
 priority: medium
@@ -65,3 +65,4 @@ Suggestion origin: circuitry
 - 2026-12-17T19:10:22Z plan-loop: changed description, acceptance criteria
 - 2026-12-17T19:10:22Z plan-loop cold-read → to-approve
 - 2026-12-17T19:10:43Z plan-loop: changed owner
+- 2026-12-17T20:39:10Z human to-approve → todo
