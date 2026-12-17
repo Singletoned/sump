@@ -2,7 +2,27 @@
 
 A Sentry SDK transport that records Python errors in a machine-local registry for coding agents to collect. It replaces Sentry's network transport; it is not a production monitoring service and does not send events to hosted or self-hosted Sentry.
 
-## Compatibility and installation
+## Demo
+
+```console
+$ mkdir -p tmp/demo
+$ export SUMP_STATE_DIR="$PWD/tmp/demo"
+$ printf 'import sump\nsump.init(project="example-app")\nraise RuntimeError("Demo failure")\n' > tmp/demo.py
+$ python tmp/demo.py
+Traceback (most recent call last):
+  ...
+RuntimeError: Demo failure
+$ sump list example-app
+{"occurrences":[{"captured_at":"2026-12-17T21:22:36.156844Z","occurrence_id":"4f03c8a6a47144d487671a12173bb5ac","state":"pending","summary":"RuntimeError: Demo failure"}],"project":"example-app","schema_version":1}
+$ sump claim example-app
+{"claim_id":"9ebf3f35998c40208e8b5d7e0c4d8879", ...}
+$ sump acknowledge example-app 9ebf3f35998c40208e8b5d7e0c4d8879
+{"acknowledged":true,"claim_id":"9ebf3f35998c40208e8b5d7e0c4d8879","project":"example-app","schema_version":1}
+```
+
+Before acknowledging a real claim, save its groups as durable work in your tracker.
+
+## Install
 
 sump supports macOS and Linux, Python 3.10 or newer, and `sentry-sdk>=2.0.0,<3`. Its transport contract is tested against Sentry SDK 2.0.0 and the current version locked by this project.
 
@@ -14,31 +34,7 @@ uv add sump
 python -m pip install sump
 ```
 
-For sump development itself, clone the repository and run:
-
-```console
-make setup
-make check
-make build
-make smoke
-```
-
-Make targets use the checkout's `.venv`, even when another virtual environment is active, so separate worktrees do not share an editable installation. For direct `uv` commands, set `UV_PROJECT_ENVIRONMENT=.venv` if your shell overrides it.
-
-The [check workflow](.github/workflows/check.yml) runs `make check` and `make compatibility` on every push to `main` and every pull request.
-
-The [`Makefile`](Makefile) is intended to remain compatible with [mate](https://github.com/Singletoned/make-mate) while continuing to work with plain `make`.
-
-`make smoke` first runs the checks and build, then installs the wheel into a clean temporary Python 3.10 environment. It captures a real exception with socket connections prohibited and verifies claim, identical redelivery, acknowledgement, retained records, and the final empty result through the installed command.
-
-## Repository tickets
-
-sump tracks development work with Chitty in [`chitty/tasks/`](chitty/tasks/). With the `chitty`
-CLI installed, run `chitty guide` for the workflow, `chitty list` for active tickets, or
-`chitty list --all` to include deferred and completed tickets. Use `chitty check` to validate them.
-Chitty is not required to run sump.
-
-## Application setup
+## Quick start
 
 Initialize sump once with an explicit, stable project slug, then use normal `sentry_sdk` capture APIs and integrations:
 
@@ -267,6 +263,32 @@ Empty and relative overrides are rejected. Applications normally should not need
 Sentry events can contain source code, request values, user details, and attachment contents. sump creates managed directories with mode `0700` and records and lock files with mode `0600`, denying group and world access. Keep the registry local and do not place it in a shared or synchronized directory.
 
 Acknowledged envelopes and metadata are retained indefinitely for audit and debugging. Expired-claim metadata is also retained so stale acknowledgements remain identifiable. The alpha has no automatic cleanup, quota, or sump-specific attachment-size limit, so registry growth and available disk space remain the user's responsibility.
+
+## Development
+
+For sump development itself, clone the repository and run:
+
+```console
+make setup
+make check
+make build
+make smoke
+```
+
+Make targets use the checkout's `.venv`, even when another virtual environment is active, so separate worktrees do not share an editable installation. For direct `uv` commands, set `UV_PROJECT_ENVIRONMENT=.venv` if your shell overrides it.
+
+The [check workflow](.github/workflows/check.yml) runs `make check` and `make compatibility` on every push to `main` and every pull request.
+
+The [`Makefile`](Makefile) is intended to remain compatible with [mate](https://github.com/Singletoned/make-mate) while continuing to work with plain `make`.
+
+`make smoke` first runs the checks and build, then installs the wheel into a clean temporary Python 3.10 environment. It captures a real exception with socket connections prohibited and verifies claim, identical redelivery, acknowledgement, retained records, and the final empty result through the installed command.
+
+### Repository tickets
+
+sump tracks development work with Chitty in [`chitty/tasks/`](chitty/tasks/). With the `chitty`
+CLI installed, run `chitty guide` for the workflow, `chitty list` for active tickets, or
+`chitty list --all` to include deferred and completed tickets. Use `chitty check` to validate them.
+Chitty is not required to run sump.
 
 ## Releasing
 
