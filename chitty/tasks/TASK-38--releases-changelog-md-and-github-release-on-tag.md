@@ -3,7 +3,6 @@ title: 'Releases: CHANGELOG.md and GitHub Release on tag'
 status: to-approve
 labels:
   - epic:public-repo
-  - owner:plan-loop
 priority: low
 created: 2026-12-17
 moved_from: TASK-H2HZZV
@@ -60,3 +59,4 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T19:31:32Z plan-loop: changed description, acceptance criteria
 - 2026-12-17T19:32:23Z plan-loop: changed description, acceptance criteria
 - 2026-12-17T19:32:23Z plan-loop cold-read → to-approve
+- 2026-12-17T19:33:12Z plan-loop: changed owner
