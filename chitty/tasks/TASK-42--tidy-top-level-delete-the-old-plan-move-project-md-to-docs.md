@@ -3,7 +3,6 @@ title: 'Tidy top level: delete the old plan, move PROJECT.md to docs/'
 status: to-approve
 labels:
   - epic:public-repo
-  - owner:plan-loop
 priority: medium
 created: 2026-12-17
 moved_from: TASK-Q2T82R
@@ -47,3 +46,4 @@ Out of scope: rewriting or updating `PROJECT.md`'s content, adding a link to it 
 - 2026-12-17T19:06:42Z plan-loop planning → cold-read
 - 2026-12-17T19:07:27Z plan-loop: changed description, acceptance criteria
 - 2026-12-17T19:07:27Z plan-loop cold-read → to-approve
+- 2026-12-17T19:07:47Z plan-loop: changed owner
