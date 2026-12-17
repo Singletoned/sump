@@ -3,7 +3,6 @@ title: Use the lowercase project name everywhere
 status: to-approve
 labels:
   - epic:public-repo
-  - owner:plan-loop
 priority: medium
 created: 2026-12-17
 moved_from: TASK-P23ZVT
@@ -41,3 +40,4 @@ Out of scope: Chitty tickets and Git history, and adding a lint rule that stops 
 - 2026-12-17T19:04:13Z plan-loop: changed description
 - 2026-12-17T19:04:39Z plan-loop: changed description
 - 2026-12-17T19:04:39Z plan-loop cold-read → to-approve
+- 2026-12-17T19:04:55Z plan-loop: changed owner
