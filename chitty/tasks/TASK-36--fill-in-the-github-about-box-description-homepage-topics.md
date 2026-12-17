@@ -1,8 +1,9 @@
 ---
 title: 'Fill in the GitHub About box: description, homepage, topics'
-status: to-plan
+status: planning
 labels:
   - epic:public-repo
+  - owner:plan-loop
 priority: medium
 created: 2026-12-17
 moved_from: TASK-DD3Z6J
@@ -29,3 +30,5 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T18:46:26Z friendly-dusky-dormouse backlog → to-plan
 - 2026-12-17T18:46:51Z friendly-dusky-dormouse: changed description
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-DD3Z6J
+- 2026-12-17T18:55:07Z plan-loop: changed owner
+- 2026-12-17T18:55:07Z plan-loop to-plan → planning
