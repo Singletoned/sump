@@ -1,3 +1,7 @@
+override UV_PROJECT_ENVIRONMENT := $(CURDIR)/.venv
+override VIRTUAL_ENV := $(UV_PROJECT_ENVIRONMENT)
+export UV_PROJECT_ENVIRONMENT VIRTUAL_ENV
+
 PYTHON_WARNINGS := -W error::DeprecationWarning
 
 .PHONY: setup format test compatibility check build smoke release

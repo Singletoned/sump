@@ -23,6 +23,8 @@ make build
 make smoke
 ```
 
+Make targets use the checkout's `.venv`, even when another virtual environment is active, so separate worktrees do not share an editable installation. For direct `uv` commands, set `UV_PROJECT_ENVIRONMENT=.venv` if your shell overrides it.
+
 The [check workflow](.github/workflows/check.yml) runs `make check` and `make compatibility` on every push to `main` and every pull request.
 
 The [`Makefile`](Makefile) is intended to remain compatible with [mate](https://github.com/Singletoned/make-mate) while continuing to work with plain `make`.
