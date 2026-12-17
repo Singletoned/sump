@@ -4,8 +4,8 @@ status: done
 labels:
   - release
   - integration
+  - owner:singletoned
 priority: high
-owner: "@singletoned"
 depends_on:
   - TASK-4
   - TASK-13

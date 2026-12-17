@@ -3,8 +3,8 @@ title: Document the coding-agent collection workflow
 status: done
 labels:
   - documentation
+  - owner:singletoned
 priority: medium
-owner: "@singletoned"
 depends_on:
   - TASK-10
   - TASK-12

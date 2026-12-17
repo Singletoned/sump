@@ -4,8 +4,8 @@ status: done
 labels:
   - reliability
   - storage
+  - owner:singletoned
 priority: high
-owner: "@singletoned"
 depends_on:
   - TASK-10
   - TASK-11

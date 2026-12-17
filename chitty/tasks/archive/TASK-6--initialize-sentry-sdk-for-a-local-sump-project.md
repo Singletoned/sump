@@ -4,8 +4,8 @@ status: done
 labels:
   - core
   - sentry
+  - owner:singletoned
 priority: high
-owner: "@singletoned"
 depends_on:
   - TASK-5
 created: 2026-09-12

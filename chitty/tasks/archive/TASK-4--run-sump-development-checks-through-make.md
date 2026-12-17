@@ -3,8 +3,8 @@ title: Run Sump development checks through Make
 status: done
 labels:
   - tooling
+  - owner:singletoned
 priority: medium
-owner: "@singletoned"
 depends_on:
   - TASK-3
 created: 2026-09-12

@@ -5,8 +5,8 @@ labels:
   - bug
   - sdk
   - performance
+  - owner:singletoned
 priority: high
-owner: "@singletoned"
 created: 2026-09-22
 ---
 

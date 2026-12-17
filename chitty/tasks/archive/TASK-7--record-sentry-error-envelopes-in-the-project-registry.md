@@ -4,8 +4,8 @@ status: done
 labels:
   - core
   - storage
+  - owner:singletoned
 priority: high
-owner: "@singletoned"
 depends_on:
   - TASK-6
 created: 2026-09-12

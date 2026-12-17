@@ -3,8 +3,8 @@ title: Expose coding-agent guidance as --instructions
 status: done
 labels:
   - cli
+  - owner:singletoned
 priority: high
-owner: "@singletoned"
 created: 2026-09-21
 ---
 

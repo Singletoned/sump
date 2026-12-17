@@ -4,8 +4,8 @@ status: done
 labels:
   - cli
   - bug
+  - owner:singletoned
 priority: high
-owner: "@singletoned"
 created: 2026-09-13
 ---
 

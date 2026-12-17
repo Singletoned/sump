@@ -4,8 +4,8 @@ status: done
 labels:
   - packaging
   - cli
+  - owner:singletoned
 priority: high
-owner: "@singletoned"
 created: 2026-09-21
 ---
 
