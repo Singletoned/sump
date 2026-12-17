@@ -1,5 +1,7 @@
 # sump
 
+[![Check](https://img.shields.io/github/actions/workflow/status/Singletoned/sump/check.yml?branch=main)](https://github.com/Singletoned/sump/actions/workflows/check.yml) [![PyPI](https://img.shields.io/pypi/v/sump)](https://pypi.org/project/sump/) [![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2FSingletoned%2Fsump%2Fmain%2Fpyproject.toml)](https://github.com/Singletoned/sump/blob/main/pyproject.toml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Singletoned/sump/blob/main/LICENSE)
+
 A Sentry SDK transport that records Python errors in a machine-local registry for coding agents to collect. It replaces Sentry's network transport; it is not a production monitoring service and does not send events to hosted or self-hosted Sentry.
 
 ## Demo
