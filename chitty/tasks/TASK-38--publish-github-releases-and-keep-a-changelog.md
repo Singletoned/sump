@@ -1,8 +1,9 @@
 ---
 title: Publish GitHub Releases and keep a CHANGELOG
-status: to-plan
+status: planning
 labels:
   - epic:public-repo
+  - owner:plan-loop
 priority: low
 created: 2026-12-17
 moved_from: TASK-H2HZZV
@@ -37,3 +38,5 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T18:46:50Z friendly-dusky-dormouse: changed questions
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-H2HZZV
 - 2026-12-17T18:52:07Z friendly-dusky-dormouse: changed questions
+- 2026-12-17T19:29:01Z plan-loop: changed owner
+- 2026-12-17T19:29:01Z plan-loop to-plan → planning
