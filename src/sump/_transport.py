@@ -1,4 +1,4 @@
-"""Sentry transport configured for local Sump projects."""
+"""Sentry transport configured for local sump projects."""
 
 from typing import Any
 

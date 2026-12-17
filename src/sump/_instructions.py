@@ -4,12 +4,12 @@ from textwrap import dedent
 
 
 def integration_instructions() -> str:
-    """Return concise Sump integration and collection instructions."""
+    """Return concise sump integration and collection instructions."""
     return dedent(
         """\
-        # Use Sump in this project
+        # Use sump in this project
 
-        Sump captures Sentry errors locally for coding agents. It is for development only and
+        sump captures Sentry errors locally for coding agents. It is for development only and
         never sends events to Sentry.
 
         ## Integrate
@@ -19,7 +19,7 @@ def integration_instructions() -> str:
            user. Lowercase it, replace unsupported characters with hyphens, and keep it to 1-63
            letters, numbers, dots, underscores, or hyphens, starting and ending with a letter or
            number. Replace `PROJECT_SLUG` in every example below.
-        2. Install Sump in the application with `uv add sump`.
+        2. Install sump in the application with `uv add sump`.
         3. Replace the application's `sentry_sdk.init(...)` call with:
 
            ```python
@@ -32,11 +32,11 @@ def integration_instructions() -> str:
            )
            ```
 
-           Keep existing options and integrations except `dsn` and `transport`, which Sump owns.
-           Sump defaults event environment metadata to development and excludes stack-frame local
+           Keep existing options and integrations except `dsn` and `transport`, which sump owns.
+           sump defaults event environment metadata to development and excludes stack-frame local
            variables to keep claims compact. Pass `include_local_variables=True` only when full
            locals are worth the larger output. Keep using normal capture calls and integrations.
-        4. Initialize Sump once, early in startup. For a non-Python process that cannot use the
+        4. Initialize sump once, early in startup. For a non-Python process that cannot use the
            SDK, invoke `sump capture PROJECT_SLUG --message "..."` with `--context-json` set to a
            JSON object. Use repeatable `--attach PATH` to include files. Treat a non-zero exit
            as a capture failure.
@@ -66,11 +66,11 @@ def integration_instructions() -> str:
         claim ID and the old acknowledgement is stale. Reconcile duplicates with saved work.
         Treat command and registry errors as failures. Never acknowledge errors you did not process.
 
-        ## Report Sump issues
+        ## Report sump issues
 
         Look for room for improvement and needed features. Report each issue to the user with
         evidence, expected behavior, and the affected command or integration point. Include poor
         instructions, missing context or framework support, awkward output, unsafe behavior, and
-        manual work that should be automated. Do not silently work around a Sump problem.
+        manual work that should be automated. Do not silently work around a sump problem.
         """
     )

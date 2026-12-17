@@ -1,4 +1,4 @@
-"""HTTP ingestion for local Sump registries."""
+"""HTTP ingestion for local sump registries."""
 
 import re
 import traceback

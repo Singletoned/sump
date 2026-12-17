@@ -26,7 +26,7 @@ NOTIFY_COMMAND_ENVIRONMENT_VARIABLE = "SUMP_NOTIFY_COMMAND"
 
 
 class RegistryCorruptionError(ValueError):
-    """The on-disk registry violates Sump's state invariants."""
+    """The on-disk registry violates sump's state invariants."""
 
 
 @dataclass(frozen=True)

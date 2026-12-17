@@ -39,7 +39,7 @@ class _InitContext(AbstractContextManager["_InitContext"]):
 
 
 def init(project: str, **sentry_options: Any) -> _InitContext:
-    """Initialize the Sentry SDK with Sump's local-only transport."""
+    """Initialize the Sentry SDK with sump's local-only transport."""
     validate_project(project)
 
     conflicting_options = MANAGED_SENTRY_OPTIONS.intersection(sentry_options)

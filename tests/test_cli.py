@@ -1,4 +1,4 @@
-"""Tests for the Sump command-line entry point."""
+"""Tests for the sump command-line entry point."""
 
 import base64
 import errno

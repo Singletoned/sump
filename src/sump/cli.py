@@ -1,4 +1,4 @@
-"""Command-line interface for Sump."""
+"""Command-line interface for sump."""
 
 import argparse
 import json
@@ -104,7 +104,7 @@ def create_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Run the Sump command-line interface."""
+    """Run the sump command-line interface."""
     parser = create_parser()
     arguments = parser.parse_args(argv)
     if arguments.command == "serve":

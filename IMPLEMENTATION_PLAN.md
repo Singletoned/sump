@@ -2,17 +2,17 @@
 
 ## Project Context
 
-Sump is a local-development Python package that reuses the official Sentry Python SDK and its framework integrations while replacing network delivery with a durable machine-local error registry. Its primary consumer is a coding agent that claims errors for one project, creates durable tickets in the affected project's tracker, and then acknowledges the claim.
+sump is a local-development Python package that reuses the official Sentry Python SDK and its framework integrations while replacing network delivery with a durable machine-local error registry. Its primary consumer is a coding agent that claims errors for one project, creates durable tickets in the affected project's tracker, and then acknowledges the claim.
 
-The delivery contract is intentionally at-least-once: duplicate delivery is acceptable, but silently losing an error is not. Sump stores every error/message occurrence without grouping it.
+The delivery contract is intentionally at-least-once: duplicate delivery is acceptable, but silently losing an error is not. sump stores every error/message occurrence without grouping it.
 
 ## Current State
 
 - `PROJECT.md` records the approved project goals and boundaries.
 - At the start of the plan the repository contained project and task-tracker configuration but no Python package, build configuration, tests, or user documentation.
 - Two deferred integration tickets are now in Chitty:
-  - `TASK-1`: Capture unhandled Django request errors through Sump
-  - `TASK-2`: Capture unhandled Flask request errors through Sump
+  - `TASK-1`: Capture unhandled Django request errors through sump
+  - `TASK-2`: Capture unhandled Flask request errors through sump
 - The first release targets macOS and Linux with Python 3.10 or newer.
 - The first milestone is an installable local alpha, not a PyPI release.
 
@@ -69,7 +69,7 @@ The alpha is complete when this workflow works from an installed wheel, survives
 - Use `platformdirs` to resolve an OS-appropriate per-user state directory. Support `SUMP_STATE_DIR` as an advanced environment override for tests and isolated local environments; applications do not need to know the default path.
 - Restrict project identifiers to a documented lowercase ASCII slug format so project names are safe and unambiguous as directory names. Reject invalid identifiers rather than silently rewriting them.
 - Create registry directories with user-only permissions and files without group/world access because Sentry events can contain source, request, and user data.
-- Do not impose a Sump-specific envelope or attachment size limit in the alpha. Disk exhaustion must produce an explicit failure; retention and quotas are deferred.
+- Do not impose a sump-specific envelope or attachment size limit in the alpha. Disk exhaustion must produce an explicit failure; retention and quotas are deferred.
 - `stdout` is reserved for command JSON. Diagnostics and tracebacks go to `stderr`, and failures return a non-zero exit status.
 
 ## Phase 1: Deliver the Direct-Capture Vertical Slice
@@ -95,7 +95,7 @@ A locally installed package can capture direct Sentry error/message events, clai
 3. **Add application initialization**
    - Implement `sump.init(project: str, **sentry_options)` as a typed, concise wrapper around `sentry_sdk.init`.
    - Validate the required project slug.
-   - Reject caller-supplied `dsn` and `transport` options because v1 is local-only and must not silently send elsewhere or replace Sump's transport.
+   - Reject caller-supplied `dsn` and `transport` options because v1 is local-only and must not silently send elsewhere or replace sump's transport.
    - Forward all other Sentry options unchanged.
 
 4. **Write event envelopes durably**
@@ -202,10 +202,10 @@ All rename-based transitions stay within the same state root/filesystem. Capture
 
 ```python
 def init(project: str, **sentry_options: object) -> object:
-    """Initialize the Sentry SDK with Sump's local transport."""
+    """Initialize the Sentry SDK with sump's local transport."""
 ```
 
-The exact return annotation follows the installed `sentry_sdk.init` API. Sump does not wrap or re-export capture functions; callers use normal `sentry_sdk` APIs so existing integrations continue to behave normally.
+The exact return annotation follows the installed `sentry_sdk.init` API. sump does not wrap or re-export capture functions; callers use normal `sentry_sdk` APIs so existing integrations continue to behave normally.
 
 ### CLI Contract
 
@@ -262,7 +262,7 @@ References:
 
 The core work was organized into outcome-based tickets with dependencies, rather than one ticket per internal layer.
 
-1. **Install Sump and run its development checks**
+1. **Install sump and run its development checks**
    - Outcome: a clean checkout can be synced, checked, tested, and built using documented Make targets.
 
 2. **Capture Sentry error envelopes in a project registry**
@@ -291,8 +291,8 @@ The core work was organized into outcome-based tickets with dependencies, rather
 
 Deferred tasks already created:
 
-- `TASK-1`: Capture unhandled Django request errors through Sump (`backlog`)
-- `TASK-2`: Capture unhandled Flask request errors through Sump (`backlog`)
+- `TASK-1`: Capture unhandled Django request errors through sump (`backlog`)
+- `TASK-2`: Capture unhandled Flask request errors through sump (`backlog`)
 
 ## Testing and Validation
 

@@ -1,10 +1,10 @@
-# Sump
+# sump
 
 ## Problem Statement
 
 Coding agents working on local Python web applications need access to runtime errors so they can turn those errors into tickets in the affected project's tracker and fix them. Hosted Sentry is unnecessary for this development-only workflow, while application-specific log locations and formats make automated collection inconsistent.
 
-Sump provides a Sentry-like local error workflow: applications continue to use the Sentry Python SDK and its integrations, while events are recorded in a machine-local central registry that coding agents can consume reliably without applications knowing where that registry lives.
+sump provides a Sentry-like local error workflow: applications continue to use the Sentry Python SDK and its integrations, while events are recorded in a machine-local central registry that coding agents can consume reliably without applications knowing where that registry lives.
 
 ## Target Audience
 
@@ -50,7 +50,7 @@ The primary users are coding agents that inspect errors from locally running Pyt
 
 ## Success Criteria
 
-- A local Python web application can adopt Sump through a small Sentry-like initialization change and a stable project name.
+- A local Python web application can adopt sump through a small Sentry-like initialization change and a stable project name.
 - Exceptions captured through normal Sentry SDK APIs or supported framework integrations appear in the local registry with enough event context for a coding agent to diagnose them.
 - A collector requesting one project receives only that project's eligible, uncollected occurrences in a stable machine-readable form.
 - Successfully acknowledged occurrences do not appear in subsequent normal collections.

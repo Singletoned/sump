@@ -1,4 +1,4 @@
-"""Verify the complete Sump workflow from the built wheel."""
+"""Verify the complete sump workflow from the built wheel."""
 
 import json
 import os
@@ -20,7 +20,7 @@ network_attempts = []
 
 def reject_connection(*args, **kwargs):
     network_attempts.append({"args": repr(args), "kwargs": repr(kwargs)})
-    raise AssertionError("network connection attempted during Sump capture")
+    raise AssertionError("network connection attempted during sump capture")
 
 
 socket.create_connection = reject_connection

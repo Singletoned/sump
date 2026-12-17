@@ -1,12 +1,12 @@
-# Sump
+# sump
 
 A Sentry SDK transport that records Python errors in a machine-local registry for coding agents to collect. It replaces Sentry's network transport; it is not a production monitoring service and does not send events to hosted or self-hosted Sentry.
 
 ## Compatibility and installation
 
-Sump supports macOS and Linux, Python 3.10 or newer, and `sentry-sdk>=2.0.0,<3`. Its transport contract is tested against Sentry SDK 2.0.0 and the current version locked by this project.
+sump supports macOS and Linux, Python 3.10 or newer, and `sentry-sdk>=2.0.0,<3`. Its transport contract is tested against Sentry SDK 2.0.0 and the current version locked by this project.
 
-Install Sump from PyPI with uv or pip:
+Install sump from PyPI with uv or pip:
 
 ```console
 uv add sump
@@ -14,7 +14,7 @@ uv add sump
 python -m pip install sump
 ```
 
-For Sump development itself, clone the repository and run:
+For sump development itself, clone the repository and run:
 
 ```console
 make setup
@@ -31,14 +31,14 @@ The [`Makefile`](Makefile) is intended to remain compatible with [mate](https://
 
 ## Repository tickets
 
-Sump tracks development work with Chitty in [`chitty/tasks/`](chitty/tasks/). With the `chitty`
+sump tracks development work with Chitty in [`chitty/tasks/`](chitty/tasks/). With the `chitty`
 CLI installed, run `chitty guide` for the workflow, `chitty list` for active tickets, or
 `chitty list --all` to include deferred and completed tickets. Use `chitty check` to validate them.
-Chitty is not required to run Sump.
+Chitty is not required to run sump.
 
 ## Application setup
 
-Initialize Sump once with an explicit, stable project slug, then use normal `sentry_sdk` capture APIs and integrations:
+Initialize sump once with an explicit, stable project slug, then use normal `sentry_sdk` capture APIs and integrations:
 
 ```python
 import sentry_sdk
@@ -60,9 +60,9 @@ except RuntimeError:
 
 `sump serve` reads `SUMP_LISTEN=HOST:PORT` and accepts writes from anything that can reach it; bind to loopback (Docker Desktop on macOS reaches it through `host.docker.internal`) or the Docker bridge address on Linux.
 
-Project slugs contain 1–63 lowercase ASCII letters, numbers, dots, underscores, or hyphens and must begin and end with a letter or number. Sump rejects invalid slugs and caller-supplied `dsn` or `transport` options. When omitted, the Sentry `environment` defaults to `development`; pass an explicit value when another local environment label is useful. Sump also excludes stack-frame local variables by default to keep stored events and claim output compact; pass `include_local_variables=True` to opt into full locals. Storage failures propagate from synchronous capture calls rather than pretending an event was recorded.
+Project slugs contain 1–63 lowercase ASCII letters, numbers, dots, underscores, or hyphens and must begin and end with a letter or number. sump rejects invalid slugs and caller-supplied `dsn` or `transport` options. When omitted, the Sentry `environment` defaults to `development`; pass an explicit value when another local environment label is useful. sump also excludes stack-frame local variables by default to keep stored events and claim output compact; pass `include_local_variables=True` to opt into full locals. Storage failures propagate from synchronous capture calls rather than pretending an event was recorded.
 
-Sump stores message and error event envelopes, including attachments. Transactions, sessions, metrics, profiles, and check-ins are not collected.
+sump stores message and error event envelopes, including attachments. Transactions, sessions, metrics, profiles, and check-ins are not collected.
 
 ## Non-Python capture bridge
 
@@ -89,7 +89,7 @@ Generate a self-contained integration and collection prompt without needing to k
 sump --instructions
 ```
 
-The Markdown output tells an agent how to derive a stable project slug, install and initialize Sump, preserve existing Sentry integrations, claim and acknowledge errors safely, handle retries and duplicates, and report shortcomings or needed features to the user so they can be improved in Sump.
+The Markdown output tells an agent how to derive a stable project slug, install and initialize sump, preserve existing Sentry integrations, claim and acknowledge errors safely, handle retries and duplicates, and report shortcomings or needed features to the user so they can be improved in sump.
 
 ## Coding-agent collection workflow
 
@@ -151,9 +151,9 @@ If processing is interrupted, run the same claim command again:
 sump claim example-app
 ```
 
-For 30 minutes from `claimed_at`, Sump returns the same active `claim_id`, immutable timestamps, and ordered groups. Events captured after that claim was created stay pending for a later claim.
+For 30 minutes from `claimed_at`, sump returns the same active `claim_id`, immutable timestamps, and ordered groups. Events captured after that claim was created stay pending for a later claim.
 
-At `expires_at`, the claim is abandoned. Its occurrences become eligible immediately and the next claim returns them under a new claim ID. Delivery is therefore **at least once**: agents must tolerate duplicate occurrences, particularly after expiry or an uncertain interruption. Sump favors duplicates over silently losing captured errors.
+At `expires_at`, the claim is abandoned. Its occurrences become eligible immediately and the next claim returns them under a new claim ID. Delivery is therefore **at least once**: agents must tolerate duplicate occurrences, particularly after expiry or an uncertain interruption. sump favors duplicates over silently losing captured errors.
 
 ### 3. Acknowledge durable downstream work
 
@@ -180,7 +180,7 @@ Acknowledgement means the occurrences are durably represented downstream. Fixes 
 
 ### 4. Continue until empty
 
-After acknowledgement, claim again to receive the next batch. When no occurrence is eligible, Sump returns:
+After acknowledgement, claim again to receive the next batch. When no occurrence is eligible, sump returns:
 
 ```json
 {
@@ -211,7 +211,7 @@ ordered by first occurrence. Missing tags become `{}`; non-object tags cause cla
 to fail until the event is removed. Group size is unbounded.
 
 To split a group by source, set Sentry's `scope.fingerprint` to
-`["{{ default }}", source]` when capturing the event. Sump replaces `{{ default }}`
+`["{{ default }}", source]` when capturing the event. sump replaces `{{ default }}`
 with the default group key, preserving normal grouping while separating sources.
 
 Each occurrence record contains:
@@ -258,11 +258,11 @@ For isolated development or tests, set an absolute override before starting the 
 export SUMP_STATE_DIR=/absolute/path/to/isolated-sump-state
 ```
 
-Empty and relative overrides are rejected. Applications normally should not need this setting; the shared default location is intentionally hidden behind Sump.
+Empty and relative overrides are rejected. Applications normally should not need this setting; the shared default location is intentionally hidden behind sump.
 
-Sentry events can contain source code, request values, user details, and attachment contents. Sump creates managed directories with mode `0700` and records and lock files with mode `0600`, denying group and world access. Keep the registry local and do not place it in a shared or synchronized directory.
+Sentry events can contain source code, request values, user details, and attachment contents. sump creates managed directories with mode `0700` and records and lock files with mode `0600`, denying group and world access. Keep the registry local and do not place it in a shared or synchronized directory.
 
-Acknowledged envelopes and metadata are retained indefinitely for audit and debugging. Expired-claim metadata is also retained so stale acknowledgements remain identifiable. The alpha has no automatic cleanup, quota, or Sump-specific attachment-size limit, so registry growth and available disk space remain the user's responsibility.
+Acknowledged envelopes and metadata are retained indefinitely for audit and debugging. Expired-claim metadata is also retained so stale acknowledgements remain identifiable. The alpha has no automatic cleanup, quota, or sump-specific attachment-size limit, so registry growth and available disk space remain the user's responsibility.
 
 ## Releasing
 
@@ -278,4 +278,4 @@ The command updates `pyproject.toml` and `uv.lock`, runs compatibility and smoke
 
 ## License
 
-Sump is released under the [MIT License](LICENSE).
+sump is released under the [MIT License](LICENSE).

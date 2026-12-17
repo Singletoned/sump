@@ -1,4 +1,4 @@
-"""Summaries of Sentry event data, independent of Sump storage."""
+"""Summaries of Sentry event data, independent of sump storage."""
 
 from typing import Any
 
