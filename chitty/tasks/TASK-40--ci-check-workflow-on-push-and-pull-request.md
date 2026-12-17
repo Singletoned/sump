@@ -1,6 +1,6 @@
 ---
 title: CI check workflow on push and pull request
-status: todo
+status: done
 labels:
   - epic:public-repo
 priority: high
@@ -23,9 +23,26 @@ No property test suits: this is a fixed configuration file with no code. Out of 
 
 ## Acceptance Criteria
 
-- [ ] `actionlint .github/workflows/check.yml` exits 0, and the file has the triggers, permissions, pinned actions and the two `make` steps described above.
-- [ ] `README.md` names the check workflow and links to `.github/workflows/check.yml`.
-- [ ] Regression: `make check` and `make compatibility` pass locally.
+- [x] `actionlint .github/workflows/check.yml` exits 0, and the file has the triggers, permissions, pinned actions and the two `make` steps described above.
+- [x] `README.md` names the check workflow and links to `.github/workflows/check.yml`.
+- [x] Regression: `make check` and `make compatibility` pass locally.
+
+## Plan
+
+Mirror the release workflow setup and security settings in a push and pull request check workflow, document it beside the development commands, then run actionlint and both make targets.
+
+## Notes
+
+### 2026-12-17T20:44:10Z vivid-maroon-gannet
+
+Reviewed: Workflow and documentation meet the requirements.
+1: pass - `actionlint .github/workflows/check.yml` exits 0; inspected workflow against release setup, triggers, permissions, action pins, Python version and make steps.
+2: pass - inspected `README.md`; the linked check workflow sentence names both commands and triggers.
+3: pass - `make check && make compatibility` exits 0; 80 check tests and both 11-test compatibility runs pass.
+
+## Summary
+
+Added the check workflow and documented its triggers and commands. actionlint, make check, and make compatibility pass locally; a GitHub run requires a push.
 
 ## History
 
@@ -45,3 +62,12 @@ No property test suits: this is a fixed configuration file with no code. Out of 
 - 2026-12-17T18:53:45Z plan-loop cold-read → to-approve
 - 2026-12-17T18:54:05Z plan-loop: changed owner
 - 2026-12-17T20:38:26Z human to-approve → todo
+- 2026-12-17T20:40:35Z tidy-indigo-wren todo → doing
+- 2026-12-17T20:40:49Z tidy-indigo-wren: ran work with agent_command
+- 2026-12-17T20:41:00Z tidy-indigo-wren: wrote the plan
+- 2026-12-17T20:41:28Z tidy-indigo-wren: changed summary
+- 2026-12-17T20:41:36Z tidy-indigo-wren: changed owner
+- 2026-12-17T20:41:36Z tidy-indigo-wren doing → review
+- 2026-12-17T20:43:12Z vivid-maroon-gannet: ran review with agent_command
+- 2026-12-17T20:44:10Z vivid-maroon-gannet: changed notes; ticked acceptance criteria
+- 2026-12-17T20:44:10Z vivid-maroon-gannet review → done
