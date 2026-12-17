@@ -20,7 +20,9 @@ Related: TASK-44 (compact claim output) changes the same group record.
 
 ## Questions
 
-- [ ] How should a claim show differences inside a group? A) list the distinct exception values and tags in each group, with counts, and document `scope.fingerprint` in the README (recommended: nothing is hidden and groups stay stable); B) only document `scope.fingerprint` and fix it in circuitry; C) add the exception value to `group_key` (splits groups whenever a message contains data such as dates).
+- [x] How should a claim show differences inside a group? A) list the distinct exception values and tags in each group, with counts, and document `scope.fingerprint` in the README (recommended: nothing is hidden and groups stay stable); B) only document `scope.fingerprint` and fix it in circuitry; C) add the exception value to `group_key` (splits groups whenever a message contains data such as dates).
+
+  A: list the distinct exception values and tags in each group, with counts, and document `scope.fingerprint` in the README.
 
 ## Notes
 
@@ -37,3 +39,4 @@ Suggestion origin: circuitry
 - 2026-12-17T18:46:47Z friendly-dusky-dormouse: changed description
 - 2026-12-17T18:46:48Z friendly-dusky-dormouse: changed questions
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-S76JNZ
+- 2026-12-17T18:52:06Z friendly-dusky-dormouse: changed questions

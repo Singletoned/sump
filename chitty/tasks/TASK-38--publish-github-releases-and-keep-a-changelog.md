@@ -16,7 +16,9 @@ Commit messages are mostly Chitty bookkeeping (`chitty: edit TASK-...`), so note
 
 ## Questions
 
-- [ ] Where should release notes come from? A) a hand-kept `CHANGELOG.md`, with the release step copying the new version's section into the GitHub Release (recommended: simple and readable, one more step at release time); B) generate them from the summaries of Chitty tickets done since the last tag; C) GitHub's generated notes from commits (noisy here).
+- [x] Where should release notes come from? A) a hand-kept `CHANGELOG.md`, with the release step copying the new version's section into the GitHub Release (recommended: simple and readable, one more step at release time); B) generate them from the summaries of Chitty tickets done since the last tag; C) GitHub's generated notes from commits (noisy here).
+
+  A: a hand-kept `CHANGELOG.md`; the release step copies the new version section into the GitHub Release.
 
 ## Notes
 
@@ -34,3 +36,4 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T18:46:50Z friendly-dusky-dormouse: changed description
 - 2026-12-17T18:46:50Z friendly-dusky-dormouse: changed questions
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-H2HZZV
+- 2026-12-17T18:52:07Z friendly-dusky-dormouse: changed questions

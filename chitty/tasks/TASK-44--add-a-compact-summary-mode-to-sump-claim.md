@@ -18,7 +18,9 @@ Related: TASK-43 also changes what a group shows. Plan them together. `src/sump/
 
 ## Questions
 
-- [ ] Should `sump claim` print the compact summary by default, with `sump show <occurrence_id>` for the full event (recommended: agents are the main users and no flag is added), or keep today's output and add a `--summary` flag?
+- [x] Should `sump claim` print the compact summary by default, with `sump show <occurrence_id>` for the full event (recommended: agents are the main users and no flag is added), or keep today's output and add a `--summary` flag?
+
+  Compact summary by default, with `sump show <occurrence_id>` for the full event; no flag.
 
 ## Notes
 
@@ -35,3 +37,4 @@ Suggestion origin: circuitry
 - 2026-12-17T18:46:48Z friendly-dusky-dormouse: changed description
 - 2026-12-17T18:46:48Z friendly-dusky-dormouse: changed questions
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-ZQSGN8
+- 2026-12-17T18:52:06Z friendly-dusky-dormouse: changed questions
