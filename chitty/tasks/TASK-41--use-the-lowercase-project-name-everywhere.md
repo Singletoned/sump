@@ -1,6 +1,6 @@
 ---
 title: Use the lowercase project name everywhere
-status: to-approve
+status: todo
 labels:
   - epic:public-repo
 priority: medium
@@ -41,3 +41,4 @@ Out of scope: Chitty tickets and Git history, and adding a lint rule that stops 
 - 2026-12-17T19:04:39Z plan-loop: changed description
 - 2026-12-17T19:04:39Z plan-loop cold-read → to-approve
 - 2026-12-17T19:04:55Z plan-loop: changed owner
+- 2026-12-17T20:39:22Z human to-approve → todo
