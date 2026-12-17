@@ -12,7 +12,7 @@ class ProjectSummaryTests(unittest.TestCase):
         self.assertIsNotNone(match, "project description not found")
         description = match.group(1)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        opening = re.search(r"\A# sump\s*\n\s*([^\n]+)", readme, re.IGNORECASE)
+        opening = re.search(r"\A# sump\s*\n\s*(?:\[!\[[^\n]+\n\s*)?([^\n]+)", readme, re.IGNORECASE)
         self.assertIsNotNone(opening, "README opening paragraph not found")
         self.assertTrue(opening.group(1).startswith(description))
         self.assertTrue(description.endswith("."))
