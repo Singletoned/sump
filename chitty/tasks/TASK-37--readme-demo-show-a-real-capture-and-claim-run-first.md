@@ -1,6 +1,6 @@
 ---
 title: 'README demo: show a real capture-and-claim run first'
-status: to-approve
+status: todo
 labels:
   - epic:public-repo
   - untestable
@@ -55,3 +55,4 @@ Out of scope: rewriting other README sections, badges, the GitHub About box, and
 - 2026-12-17T19:27:22Z plan-loop cold-read → to-approve
 - 2026-12-17T19:27:37Z plan-loop: changed description, acceptance criteria
 - 2026-12-17T19:27:59Z plan-loop: changed owner
+- 2026-12-17T20:40:22Z human to-approve → todo
