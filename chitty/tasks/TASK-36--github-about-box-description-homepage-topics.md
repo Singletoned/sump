@@ -3,7 +3,6 @@ title: 'GitHub About box: description, homepage, topics'
 status: to-approve
 labels:
   - epic:public-repo
-  - owner:plan-loop
 priority: medium
 created: 2026-12-17
 moved_from: TASK-DD3Z6J
@@ -55,3 +54,4 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T18:56:12Z plan-loop: changed description, acceptance criteria
 - 2026-12-17T18:56:12Z plan-loop: changed acceptance criteria
 - 2026-12-17T18:59:17Z plan-loop cold-read → to-approve
+- 2026-12-17T19:02:42Z plan-loop: changed owner
