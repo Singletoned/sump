@@ -2,7 +2,7 @@
 title: Isolate test environments across worktrees
 status: todo
 created: 2026-12-17
-provisional: true
+moved_from: TASK-JSZNFM
 ---
 
 ## Description
@@ -12,3 +12,4 @@ During TASK-44 review, running `make check` while a detached base worktree was c
 ## History
 
 - 2026-12-17T21:09:58Z jolly-navy-toad → todo
+- 2026-12-17T21:10:25Z jolly-navy-toad: renumbered from TASK-JSZNFM

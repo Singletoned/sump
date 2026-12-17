@@ -66,7 +66,7 @@ Decided: empty formatted or logentry messages fall through to the next message s
 Reviewed: compact claim projection and full-event access meet the criteria.
 1: pass - `uv run python -m unittest tests.test_claims.CompactOccurrenceTests` passed; applying the test diff to the base with an identity projection failed `test_projection_ignores_large_fields` on the incorrect keys.
 2: pass - `uv run python -m unittest tests.test_claims.ClaimTests.test_claim_command_returns_versioned_event_and_attachment_json` passed; the same test on the base failed with `AssertionError: 2 != 3`.
-3: pass - README and instructions describe schema 3 and show; sequential `make check` and `make smoke` passed. Initially both checks failed `tests.test_server.ServerTests.test_event_and_non_event` with `KeyError: 'message'` while detached base worktree setup and checks ran concurrently; the same input subsequently passed. The shared environment cross-worktree issue is filed as TASK-JSZNFM.
+3: pass - README and instructions describe schema 3 and show; sequential `make check` and `make smoke` passed. Initially both checks failed `tests.test_server.ServerTests.test_event_and_non_event` with `KeyError: 'message'` while detached base worktree setup and checks ran concurrently; the same input subsequently passed. The shared environment cross-worktree issue is filed as TASK-46.
 
 ## Summary
 
