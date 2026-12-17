@@ -1,6 +1,6 @@
 [project]
 name = "sump"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Sentry SDK transport that records Python errors in a machine-local registry for coding agents to collect."
 readme = "README.md"
 requires-python = ">=3.10"

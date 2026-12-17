@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 
 - Accept Sentry envelopes over HTTP and support attachments in the capture bridge.
