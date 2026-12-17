@@ -1,6 +1,6 @@
 ---
 title: 'Releases: CHANGELOG.md and GitHub Release on tag'
-status: todo
+status: done
 labels:
   - epic:public-repo
 priority: low
@@ -24,9 +24,9 @@ Out of scope: creating the GitHub Release for the existing `v0.1.0` tag (TASK-45
 
 ## Acceptance Criteria
 
-- [ ] A Hypothesis property test of the section parser in a new `tests/test_changelog.py` shows that, for generated changelogs with several distinct versions and arbitrary body lines that do not start with `## `, the parser returns each version's body with surrounding blank lines trimmed, and fails loudly for a version with no section or an empty one.
-- [ ] A test in `tests/test_release.py` `ReleaseCommandTests` shows `release.sh` exits non-zero, with the repository, tags and remote unchanged and neither `compatibility` nor `smoke` run, when `CHANGELOG.md` lacks the version's section. The existing tests keep passing once their fixture repository has a matching section.
-- [ ] `actionlint .github/workflows/release.yml` passes, and the new job needs `publish`, is the only job with `contents: write`, and passes the script's output to `gh release create`, with `--prerelease` for `a`/`b`/`rc` tags; `python3 scripts/changelog_section.py 0.1.0` prints the `0.1.0` notes.
+- [x] A Hypothesis property test of the section parser in a new `tests/test_changelog.py` shows that, for generated changelogs with several distinct versions and arbitrary body lines that do not start with `## `, the parser returns each version's body with surrounding blank lines trimmed, and fails loudly for a version with no section or an empty one.
+- [x] A test in `tests/test_release.py` `ReleaseCommandTests` shows `release.sh` exits non-zero, with the repository, tags and remote unchanged and neither `compatibility` nor `smoke` run, when `CHANGELOG.md` lacks the version's section. The existing tests keep passing once their fixture repository has a matching section.
+- [x] `actionlint .github/workflows/release.yml` passes, and the new job needs `publish`, is the only job with `contents: write`, and passes the script's output to `gh release create`, with `--prerelease` for `a`/`b`/`rc` tags; `python3 scripts/changelog_section.py 0.1.0` prints the `0.1.0` notes.
 
 ## Questions
 
@@ -34,11 +34,30 @@ Out of scope: creating the GitHub Release for the existing `v0.1.0` tag (TASK-45
 
   A: a hand-kept `CHANGELOG.md`; the release step copies the new version section into the GitHub Release.
 
+## Plan
+
+Add a pure changelog section parser and property tests, integrate validation into release preparation, document shipped changes and release workflow, then test and lint the release pipeline.
+
 ## Notes
 
 ### 2026-12-17T18:45:25Z friendly-dusky-dormouse
 
 Suggestion origin: /Users/singletoned/src/singletoned/cv
+
+### 2026-12-17T21:18:24Z lively-coral-toad
+
+Verified the missing-section release test against the original release script: it failed because the old command returned 0. The new parser has no pre-existing implementation.
+
+### 2026-12-17T21:20:44Z upbeat-navy-badger
+
+Reviewed: release workflow and complete branch diff checked; `make check` passed 89 tests.
+1: pass - `tests.test_changelog.ChangelogTests.test_extracts_each_generated_section` passed in `make check`; replacing the parser return with `fault injected` in a detached worktree failed with `AssertionError: 'fault injected' != '0'`.
+2: pass - `tests.test_release.ReleaseCommandTests.test_release_rejects_missing_changelog_before_mutation` passed in `make check`; restoring the base `scripts/release.sh` in a detached worktree failed with `AssertionError: 0 == 0`.
+3: pass - `actionlint .github/workflows/release.yml` passed; `python3 scripts/changelog_section.py 0.1.0` printed the release notes. The workflow job needs `publish`, alone has `contents: write`, and passes the notes file and prerelease flag to `gh release create`.
+
+## Summary
+
+Added a hand-kept changelog, section parser with property tests, release preflight validation, and a GitHub Release job after PyPI publication. Verified make check and actionlint; existing v0.1.0 GitHub Release remains a separate human task.
 
 ## History
 
@@ -61,3 +80,13 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T19:32:23Z plan-loop cold-read → to-approve
 - 2026-12-17T19:33:12Z plan-loop: changed owner
 - 2026-12-17T20:39:56Z human to-approve → todo
+- 2026-12-17T21:16:41Z lively-coral-toad todo → doing
+- 2026-12-17T21:16:56Z lively-coral-toad: ran work with agent_command
+- 2026-12-17T21:17:04Z lively-coral-toad: wrote the plan
+- 2026-12-17T21:18:24Z lively-coral-toad: changed notes
+- 2026-12-17T21:18:25Z lively-coral-toad: changed summary
+- 2026-12-17T21:18:35Z lively-coral-toad: changed owner
+- 2026-12-17T21:18:35Z lively-coral-toad doing → review
+- 2026-12-17T21:19:55Z upbeat-navy-badger: ran review with agent_command
+- 2026-12-17T21:20:44Z upbeat-navy-badger: changed notes; ticked acceptance criteria
+- 2026-12-17T21:20:44Z upbeat-navy-badger review → done
