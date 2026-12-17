@@ -1,6 +1,6 @@
 ---
 title: Compact `sump claim` groups; full event via `sump show`
-status: todo
+status: done
 labels:
   - claims
 priority: medium
@@ -37,9 +37,9 @@ Out of scope: the notification payload, `sump list` and `sump show` output, clai
 
 ## Acceptance Criteria
 
-- [ ] A Hypothesis property test in `tests/test_claims.py` (for example `CompactOccurrenceTests`) calls the pure compact function with generated occurrence records that vary breadcrumbs, contexts, extra, envelope headers, `content_base64`, tags (present or absent), message and logentry, exception (present or absent), and frame count (0 to 20, with extra frame fields such as `vars`). It shows that the result has exactly the listed keys, that `frames` equals the last `min(5, n)` frames reduced to the kept fields, and that changing only left-out fields does not change the result.
-- [ ] A test in `tests/test_claims.py` `ClaimTests` stores an occurrence with many breadcrumbs and an attachment, runs `sump claim`, and shows `schema_version` 3, a group `occurrence` with no `event`, `envelope_headers` or `content_base64`, and that `sump show` with that `occurrence_id` still prints the full event, breadcrumbs included.
-- [ ] `README.md` documents claim schema version 3 and the compact `occurrence`, `sump --instructions` points agents to `sump show` for the full event, and `make check` and `make smoke` pass.
+- [x] A Hypothesis property test in `tests/test_claims.py` (for example `CompactOccurrenceTests`) calls the pure compact function with generated occurrence records that vary breadcrumbs, contexts, extra, envelope headers, `content_base64`, tags (present or absent), message and logentry, exception (present or absent), and frame count (0 to 20, with extra frame fields such as `vars`). It shows that the result has exactly the listed keys, that `frames` equals the last `min(5, n)` frames reduced to the kept fields, and that changing only left-out fields does not change the result.
+- [x] A test in `tests/test_claims.py` `ClaimTests` stores an occurrence with many breadcrumbs and an attachment, runs `sump claim`, and shows `schema_version` 3, a group `occurrence` with no `event`, `envelope_headers` or `content_base64`, and that `sump show` with that `occurrence_id` still prints the full event, breadcrumbs included.
+- [x] `README.md` documents claim schema version 3 and the compact `occurrence`, `sump --instructions` points agents to `sump show` for the full event, and `make check` and `make smoke` pass.
 
 ## Questions
 
@@ -47,11 +47,30 @@ Out of scope: the notification payload, `sump list` and `sump show` output, clai
 
   Compact summary by default, with `sump show <occurrence_id>` for the full event; no flag.
 
+## Plan
+
+Implement a pure compact occurrence projection and schema version 3; add property and CLI coverage, adapt existing full-event consumers to show, update documentation and instructions, then run formatting, checks and smoke.
+
 ## Notes
 
 ### 2026-12-17T18:45:25Z friendly-dusky-dormouse
 
 Suggestion origin: circuitry
+
+### 2026-12-17T21:06:35Z eager-white-newt
+
+Decided: empty formatted or logentry messages fall through to the next message source, consistent with existing event summaries. Before-fix evidence: running the claim tests against the original claims module with an identity compact function failed, including schema version 2 instead of 3 and the projection property.
+
+### 2026-12-17T21:10:11Z jolly-navy-toad
+
+Reviewed: compact claim projection and full-event access meet the criteria.
+1: pass - `uv run python -m unittest tests.test_claims.CompactOccurrenceTests` passed; applying the test diff to the base with an identity projection failed `test_projection_ignores_large_fields` on the incorrect keys.
+2: pass - `uv run python -m unittest tests.test_claims.ClaimTests.test_claim_command_returns_versioned_event_and_attachment_json` passed; the same test on the base failed with `AssertionError: 2 != 3`.
+3: pass - README and instructions describe schema 3 and show; sequential `make check` and `make smoke` passed. Initially both checks failed `tests.test_server.ServerTests.test_event_and_non_event` with `KeyError: 'message'` while detached base worktree setup and checks ran concurrently; the same input subsequently passed. The shared environment cross-worktree issue is filed as TASK-JSZNFM.
+
+## Summary
+
+Claim responses now use schema 3 with compact occurrences; full events and attachments remain available through show. Updated property and CLI tests, documentation, instructions, and installed-wheel smoke. make check and make smoke pass.
 
 ## History
 
@@ -77,3 +96,13 @@ Suggestion origin: circuitry
 - 2026-12-17T19:23:14Z plan-loop cold-read → to-approve
 - 2026-12-17T19:23:38Z plan-loop: changed owner
 - 2026-12-17T20:39:45Z human to-approve → todo
+- 2026-12-17T21:04:22Z eager-white-newt todo → doing
+- 2026-12-17T21:04:35Z eager-white-newt: ran work with agent_command
+- 2026-12-17T21:04:44Z eager-white-newt: wrote the plan
+- 2026-12-17T21:06:35Z eager-white-newt: changed notes
+- 2026-12-17T21:06:56Z eager-white-newt: changed summary
+- 2026-12-17T21:07:09Z eager-white-newt: changed owner
+- 2026-12-17T21:07:09Z eager-white-newt doing → review
+- 2026-12-17T21:08:27Z jolly-navy-toad: ran review with agent_command
+- 2026-12-17T21:10:11Z jolly-navy-toad: changed notes; ticked acceptance criteria
+- 2026-12-17T21:10:11Z jolly-navy-toad review → done
