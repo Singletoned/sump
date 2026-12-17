@@ -296,13 +296,13 @@ Chitty is not required to run sump.
 
 Releases are published from version tags by [the GitHub Actions release workflow](.github/workflows/release.yml). The repository must have a `pypi` environment and a matching PyPI Trusted Publisher for the `release.yml` workflow. No PyPI token is stored in GitHub.
 
-Add entries under `Unreleased` in `CHANGELOG.md` as changes land. To release, run this from a clean `main` branch that contains `origin/main`:
+Add entries under `Unreleased` in `CHANGELOG.md` as changes land, under Keep a Changelog headings (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`). To release, run this from a clean `main` branch that contains `origin/main`:
 
 ```console
-mate release 0.1.1
+mate release
 ```
 
-The command files the `Unreleased` entries under the new version with today's date (unless `CHANGELOG.md` already has a section for it), updates `pyproject.toml` and `uv.lock`, runs compatibility and smoke verification, creates the release commit and annotated tag, then atomically pushes `main`, including any unpushed commits, and the tag. A failed release restores the original local changelog, version, commit, and tag. The GitHub workflow verifies the distributions again before publishing, gives OIDC permission only to the publish job, and creates a GitHub Release using the changelog section.
+The command picks the next version from those headings: `Fixed` or `Security` alone bump the patch version, any other heading bumps the minor version, and from 1.0.0 `Removed` bumps the major version. Give a version, such as `mate release 0.3.0rc1`, to choose it yourself. It then files the `Unreleased` entries under the new version with today's date (unless `CHANGELOG.md` already has a section for it), updates `pyproject.toml` and `uv.lock`, runs compatibility and smoke verification, creates the release commit and annotated tag, then atomically pushes `main`, including any unpushed commits, and the tag. A failed release restores the original local changelog, version, commit, and tag. The GitHub workflow verifies the distributions again before publishing, gives OIDC permission only to the publish job, and creates a GitHub Release using the changelog section.
 
 ## License
 

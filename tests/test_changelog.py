@@ -5,7 +5,7 @@ import unittest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from scripts.changelog_section import changelog_section, release_changelog
+from scripts.changelog_section import changelog_section, next_version, release_changelog
 
 RELEASE_DATE = "2026-12-17"
 
@@ -70,3 +70,49 @@ class ChangelogTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "no section"),
             ):
                 release_changelog(changelog, "1.1.0", RELEASE_DATE)
+
+
+MINOR_HEADINGS = ("Added", "Changed", "Deprecated", "Removed")
+PATCH_HEADINGS = ("Fixed", "Security")
+
+
+def unreleased(headings):
+    body = "".join(f"### {heading}\n\n- Entry\n\n" for heading in headings)
+    return f"# Changelog\n\n## [Unreleased]\n\n{body}## [0.1.0] - 2026-01-01\n\n- Old\n"
+
+
+versions = st.tuples(*(st.integers(min_value=0, max_value=50) for _ in range(3)))
+headings = st.lists(st.sampled_from(MINOR_HEADINGS + PATCH_HEADINGS), min_size=1, unique=True)
+
+
+class NextVersionTests(unittest.TestCase):
+    @given(versions, headings)
+    def test_bumps_by_the_most_significant_change(self, version, chosen):
+        major, minor, patch = version
+        current = f"{major}.{minor}.{patch}"
+        result = next_version(current, unreleased(chosen))
+        if major >= 1 and "Removed" in chosen:
+            expected = f"{major + 1}.0.0"
+        elif set(chosen) & set(MINOR_HEADINGS):
+            expected = f"{major}.{minor + 1}.0"
+        else:
+            expected = f"{major}.{minor}.{patch + 1}"
+        self.assertEqual(result, expected)
+
+    def test_rejects_nothing_to_release(self):
+        for changelog in (unreleased([]), "# Changelog\n"):
+            with (
+                self.subTest(changelog=changelog),
+                self.assertRaisesRegex(ValueError, "Unreleased"),
+            ):
+                next_version("0.1.0", changelog)
+
+    def test_rejects_unknown_headings_and_loose_entries(self):
+        loose = "# Changelog\n\n## [Unreleased]\n\n- Entry\n"
+        for changelog in (unreleased(["Improved"]), loose):
+            with self.subTest(changelog=changelog), self.assertRaisesRegex(ValueError, "heading"):
+                next_version("0.1.0", changelog)
+
+    def test_rejects_a_prerelease_current_version(self):
+        with self.assertRaisesRegex(ValueError, "give the version"):
+            next_version("0.2.0rc1", unreleased(["Fixed"]))

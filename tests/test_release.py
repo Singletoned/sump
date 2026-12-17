@@ -156,6 +156,21 @@ class ReleaseCommandTests(unittest.TestCase):
         self.assertEqual(self._git_output("rev-parse", "HEAD^"), local_commit)
         self.assertEqual(self._remote_output("rev-parse", "refs/heads/main"), release_commit)
 
+    def test_release_without_a_version_bumps_from_the_unreleased_entries(self) -> None:
+        changelog = self.repository / "CHANGELOG.md"
+        changelog.write_text(
+            "# Changelog\n\n## [Unreleased]\n\n### Fixed\n\n- A fix\n\n" + changelog.read_text()
+        )
+        self._git("commit", "-am", "Add unreleased fix")
+        self._git("push", "origin", "main")
+
+        completed = self._release(None)
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("release: releasing 0.1.1", completed.stdout)
+        self.assertEqual(self._git_output("tag", "--list", "v*"), "v0.1.1")
+        self.assertIn('version = "0.1.1"', (self.repository / "pyproject.toml").read_text())
+
     def test_release_moves_unreleased_entries_into_the_release_commit(self) -> None:
         changelog = self.repository / "CHANGELOG.md"
         changelog.write_text(
@@ -256,7 +271,7 @@ fi
         make.chmod(executable)
 
     def _release(
-        self, version: str, fail_target: str | None = None
+        self, version: str | None, fail_target: str | None = None
     ) -> subprocess.CompletedProcess[str]:
         environment = os.environ.copy()
         environment["PATH"] = f"{self.bin_directory}{os.pathsep}{environment['PATH']}"
@@ -264,7 +279,7 @@ fi
         if fail_target is not None:
             environment["RELEASE_TEST_FAIL_TARGET"] = fail_target
         return subprocess.run(
-            [RELEASE_SCRIPT, version],
+            [RELEASE_SCRIPT] if version is None else [RELEASE_SCRIPT, version],
             cwd=self.repository,
             env=environment,
             capture_output=True,

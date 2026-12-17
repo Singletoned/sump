@@ -6,20 +6,26 @@ fail() {
     exit 1
 }
 
-if [ "$#" -ne 1 ] || [ -z "$1" ]; then
-    fail "usage: mate release VERSION"
+if [ "$#" -gt 1 ]; then
+    fail "usage: mate release [VERSION]"
 fi
 
-version=$1
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+# Without a VERSION, bump the current one as the Unreleased changelog entries require.
+if [ -n "${1:-}" ]; then
+    version=$1
+else
+    version=$(python3 "$script_dir/changelog_section.py" --next "$(uv version --short)")
+fi
 tag="v${version}"
+printf 'release: releasing %s\n' "$version"
 
 printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+((a|b|rc)[0-9]+)?$' ||
     fail "VERSION must be X.Y.Z, X.Y.ZaN, X.Y.ZbN, or X.Y.ZrcN"
 
 [ "$(git branch --show-current)" = "main" ] || fail "release must run on the main branch"
 [ -z "$(git status --porcelain)" ] || fail "working tree must be clean"
-
-script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
 if git rev-parse --verify --quiet "refs/tags/${tag}" >/dev/null; then
     fail "tag ${tag} already exists locally"

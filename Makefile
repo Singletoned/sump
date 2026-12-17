@@ -31,6 +31,6 @@ build: ## Build wheel and source distributions
 smoke: check build ## Verify the installed wheel's no-network workflow
 	uv run python scripts/smoke_installed.py $$(ls dist/sump-*.whl)
 
-# args: version
-release: ## Create, verify, and push a versioned release
+# args: version?=
+release: ## Release the next version (from the changelog) or the given one
 	./scripts/release.sh "$(VERSION)"
