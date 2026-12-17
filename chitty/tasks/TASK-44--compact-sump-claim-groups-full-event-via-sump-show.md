@@ -3,7 +3,6 @@ title: Compact `sump claim` groups; full event via `sump show`
 status: to-approve
 labels:
   - claims
-  - owner:plan-loop
 priority: medium
 depends_on:
   - TASK-43
@@ -76,3 +75,4 @@ Suggestion origin: circuitry
 - 2026-12-17T19:23:05Z plan-loop: changed description
 - 2026-12-17T19:23:09Z plan-loop: changed description
 - 2026-12-17T19:23:14Z plan-loop cold-read → to-approve
+- 2026-12-17T19:23:38Z plan-loop: changed owner
