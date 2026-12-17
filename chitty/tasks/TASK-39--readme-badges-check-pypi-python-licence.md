@@ -1,6 +1,6 @@
 ---
 title: 'README badges: check, PyPI, Python, licence'
-status: to-approve
+status: todo
 labels:
   - epic:public-repo
   - untestable
@@ -41,3 +41,4 @@ Out of scope: pushing `main`. GitHub does not have `check.yml` yet, so the check
 - 2026-12-17T20:53:07Z plan-loop planning → cold-read
 - 2026-12-17T20:53:30Z plan-loop cold-read → to-approve
 - 2026-12-17T20:53:45Z plan-loop: changed owner
+- 2026-12-17T21:44:35Z human to-approve → todo
