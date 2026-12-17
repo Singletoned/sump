@@ -1,8 +1,9 @@
 ---
 title: 'Add README badges: CI, PyPI version, Python versions, licence'
-status: to-plan
+status: planning
 labels:
   - epic:public-repo
+  - owner:plan-loop
 priority: medium
 depends_on:
   - TASK-40
@@ -29,3 +30,5 @@ Suggestion origin: /Users/singletoned/src/singletoned/cv
 - 2026-12-17T18:46:25Z friendly-dusky-dormouse backlog → to-plan
 - 2026-12-17T18:46:49Z friendly-dusky-dormouse: changed description
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-MBKQWD
+- 2026-12-17T20:52:28Z plan-loop: changed owner
+- 2026-12-17T20:52:28Z plan-loop to-plan → planning
