@@ -22,3 +22,9 @@ archive = "move" # or "delete"; retain completed files or delete them
 [agent_commands]
 # Unrestricted inside the worktree, as in Chitty's config; `git push` stays denied.
 claude = "claude -p {prompt} --model haiku --permission-mode bypassPermissions --disallowedTools 'Bash(git push *)'"
+
+# Planner sessions for `chitty run --mode plan`, as in Chitty's own config.
+[plan_commands]
+start = "claude --model opus --permission-mode bypassPermissions --disallowedTools 'Bash(git push *)' --session-id {session} -p {prompt}"
+resume = "claude --model opus --permission-mode bypassPermissions --disallowedTools 'Bash(git push *)' --resume {session} -p {prompt}"
+join = "claude --model opus --permission-mode bypassPermissions --disallowedTools 'Bash(git push *)' --resume {session}"
