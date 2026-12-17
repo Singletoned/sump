@@ -20,7 +20,6 @@ printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+((a|b|rc)[0-9]+)?$' 
 [ -z "$(git status --porcelain)" ] || fail "working tree must be clean"
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-python3 "$script_dir/changelog_section.py" "$version" >/dev/null
 
 if git rev-parse --verify --quiet "refs/tags/${tag}" >/dev/null; then
     fail "tag ${tag} already exists locally"
@@ -29,7 +28,9 @@ fi
 git fetch --no-tags origin
 start_head=$(git rev-parse HEAD)
 remote_head=$(git rev-parse refs/remotes/origin/main)
-[ "$start_head" = "$remote_head" ] || fail "main must match origin/main before release"
+# Local commits ahead of origin/main are pushed with the release.
+git merge-base --is-ancestor "$remote_head" "$start_head" ||
+    fail "main must contain origin/main before release; pull first"
 
 current_version=$(uv version --short)
 
@@ -55,6 +56,9 @@ rollback() {
 }
 trap rollback EXIT
 
+python3 "$script_dir/changelog_section.py" --release "$version" "$(date -u +%Y-%m-%d)"
+python3 "$script_dir/changelog_section.py" "$version" >/dev/null
+
 if [ "$version" != "$current_version" ]; then
     uv version "$version"
     [ "$(uv version --short)" = "$version" ] ||
@@ -62,7 +66,7 @@ if [ "$version" != "$current_version" ]; then
 
     for changed_path in $(git status --porcelain | cut -c4-); do
         case "$changed_path" in
-            pyproject.toml|uv.lock) ;;
+            pyproject.toml|uv.lock|CHANGELOG.md) ;;
             *) fail "version update unexpectedly changed ${changed_path}" ;;
         esac
     done
@@ -73,7 +77,7 @@ fi
 make compatibility
 make smoke
 
-git add pyproject.toml uv.lock
+git add pyproject.toml uv.lock CHANGELOG.md
 git commit --allow-empty -m "Release ${tag}"
 git tag --annotate "$tag" --message "Release ${tag}"
 git push --atomic origin main "$tag"

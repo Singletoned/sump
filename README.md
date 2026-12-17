@@ -296,13 +296,13 @@ Chitty is not required to run sump.
 
 Releases are published from version tags by [the GitHub Actions release workflow](.github/workflows/release.yml). The repository must have a `pypi` environment and a matching PyPI Trusted Publisher for the `release.yml` workflow. No PyPI token is stored in GitHub.
 
-Move the relevant `Unreleased` entries into a non-empty version section in `CHANGELOG.md` and commit it. Then create and push a release from a clean, synchronized `main` branch:
+Add entries under `Unreleased` in `CHANGELOG.md` as changes land. To release, run this from a clean `main` branch that contains `origin/main`:
 
 ```console
 mate release 0.1.1
 ```
 
-The command updates `pyproject.toml` and `uv.lock`, runs compatibility and smoke verification, creates the release commit and annotated tag, then atomically pushes `main` and the tag. A failed release restores the original local version, commit, and tag. The GitHub workflow verifies the distributions again before publishing, gives OIDC permission only to the publish job, and creates a GitHub Release using the changelog section.
+The command files the `Unreleased` entries under the new version with today's date (unless `CHANGELOG.md` already has a section for it), updates `pyproject.toml` and `uv.lock`, runs compatibility and smoke verification, creates the release commit and annotated tag, then atomically pushes `main`, including any unpushed commits, and the tag. A failed release restores the original local changelog, version, commit, and tag. The GitHub workflow verifies the distributions again before publishing, gives OIDC permission only to the publish job, and creates a GitHub Release using the changelog section.
 
 ## License
 

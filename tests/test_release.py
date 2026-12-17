@@ -123,19 +123,55 @@ class ReleaseCommandTests(unittest.TestCase):
         self.assertEqual(self._git_output("tag", "--list", "v0.2.0"), "")
         self.assertFalse(self.command_log.exists())
 
-    def test_release_rejects_a_dirty_or_unsynchronized_main_branch(self) -> None:
+    def test_release_rejects_a_dirty_or_diverged_main_branch(self) -> None:
         (self.repository / "pyproject.toml").write_text('version = "dirty"\n')
         dirty = self._release("0.2.0")
         self.assertNotEqual(dirty.returncode, 0)
         self.assertIn("working tree must be clean", dirty.stderr)
 
         self._git("restore", "pyproject.toml")
+        self._git("checkout", "-b", "diverged")
+        (self.repository / "remote-change.txt").write_text("remote\n")
+        self._git("add", "remote-change.txt")
+        self._git("commit", "-m", "Remote change")
+        self._git("push", "origin", "diverged:main")
+        self._git("checkout", "main")
+        (self.repository / "local-change.txt").write_text("local\n")
+        self._git("add", "local-change.txt")
+        self._git("commit", "-m", "Local change")
+        diverged = self._release("0.2.0")
+        self.assertNotEqual(diverged.returncode, 0)
+        self.assertIn("main must contain origin/main", diverged.stderr)
+
+    def test_release_pushes_local_commits_ahead_of_origin(self) -> None:
         (self.repository / "local-change.txt").write_text("ahead\n")
         self._git("add", "local-change.txt")
         self._git("commit", "-m", "Local change")
-        ahead = self._release("0.2.0")
-        self.assertNotEqual(ahead.returncode, 0)
-        self.assertIn("must match origin/main", ahead.stderr)
+        local_commit = self._git_output("rev-parse", "HEAD")
+
+        completed = self._release("0.2.0")
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        release_commit = self._git_output("rev-parse", "HEAD")
+        self.assertEqual(self._git_output("rev-parse", "HEAD^"), local_commit)
+        self.assertEqual(self._remote_output("rev-parse", "refs/heads/main"), release_commit)
+
+    def test_release_moves_unreleased_entries_into_the_release_commit(self) -> None:
+        changelog = self.repository / "CHANGELOG.md"
+        changelog.write_text(
+            "# Changelog\n\n## [Unreleased]\n\n- New thing\n\n" + changelog.read_text()
+        )
+        self._git("commit", "-am", "Add unreleased entry")
+        self._git("push", "origin", "main")
+
+        completed = self._release("0.3.0")
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        released = self._git_output("show", "v0.3.0:CHANGELOG.md")
+        self.assertRegex(
+            released, r"## \[Unreleased\]\n\n## \[0\.3\.0\] - \d{4}-\d{2}-\d{2}\n\n- New thing\n"
+        )
+        self.assertEqual(self._git_output("status", "--porcelain"), "")
 
     def _fresh_repository(self):
         test_case = self
