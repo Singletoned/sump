@@ -1,8 +1,9 @@
 ---
 title: Sump groups errors from different sources into one group
-status: to-plan
+status: planning
 labels:
   - claims
+  - owner:plan-loop
 priority: medium
 created: 2026-12-17
 moved_from: TASK-S76JNZ
@@ -40,3 +41,5 @@ Suggestion origin: circuitry
 - 2026-12-17T18:46:48Z friendly-dusky-dormouse: changed questions
 - 2026-12-17T18:47:04Z friendly-dusky-dormouse: renumbered from TASK-S76JNZ
 - 2026-12-17T18:52:06Z friendly-dusky-dormouse: changed questions
+- 2026-12-17T19:08:49Z plan-loop: changed owner
+- 2026-12-17T19:08:49Z plan-loop to-plan → planning
