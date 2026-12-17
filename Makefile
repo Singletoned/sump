@@ -26,7 +26,7 @@ check: ## Check formatting, lint, and tests
 	uv run python $(PYTHON_WARNINGS) -m unittest discover -s tests
 
 build: ## Build wheel and source distributions
-	uv build
+	uv build --clear
 
 smoke: check build ## Verify the installed wheel's no-network workflow
 	uv run python scripts/smoke_installed.py $$(ls dist/sump-*.whl)
