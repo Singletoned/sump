@@ -3,7 +3,6 @@ title: CI check workflow on push and pull request
 status: to-approve
 labels:
   - epic:public-repo
-  - owner:plan-loop
 priority: high
 created: 2026-12-17
 moved_from: TASK-NGKVM3
@@ -44,3 +43,4 @@ No property test suits: this is a fixed configuration file with no code. Out of 
 - 2026-12-17T18:53:05Z plan-loop planning → cold-read
 - 2026-12-17T18:53:45Z plan-loop: changed description
 - 2026-12-17T18:53:45Z plan-loop cold-read → to-approve
+- 2026-12-17T18:54:05Z plan-loop: changed owner
